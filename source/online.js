@@ -42,7 +42,7 @@ async function run() {
     if (m.v === v + 1 && G?.B && field && !document.hidden) for (const x of m.g.turns) await show(x.from, x.item ? thing(x.item).name : x.code === 'hit' ? '' : G.B.units[x.from].special, x.t, x.out);
     if (!me) break;                                           // left while it played
     G = m.g; v = m.v; heard = m.at; chosen = {code: 'hit'}; mySeat = G.players.findIndex(p => p.id === me.me);
-    if (mySeat < 0) { forget('You were taken off that game.'); break; }
+    if (mySeat < 0) { forget(me.left ? '' : 'You were taken off that game.'); break; }
     $('nudge').hidden = true;
     if (page !== 'game') continue;
     if (sheet) old === G.step ? drawSheet() : $('sheet').close();
@@ -109,7 +109,7 @@ const acts = {
     try { if (navigator.share) return await navigator.share({title: 'CLASH', text: `${player(mySeat)} wants to fight. The code is ${me.game}.`, url}); await navigator.clipboard.writeText(url); toast('Link copied. Paste it to your friends.'); }
     catch (e) { if (e.name !== 'AbortError') toast(url); }
   },
-  async leave() { if (!await ask('Leave this game?', 'Leave')) return; send('cut', {id: me.me}).then(() => me && forget()); },
+  async leave() { if (!await ask('Leave this game?', 'Leave')) return; me.left = true; send('cut', {id: me.me}).then(() => me && forget()); },
   cutPlayer(d) { send('cut', {id: G.players[d.p].id}); },
   rollFormat() { send(G.step === 'names' ? 'start' : 'reroll'); },
   toDice() { send('dice'); },
