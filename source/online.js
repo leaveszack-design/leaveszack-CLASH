@@ -66,7 +66,7 @@ function forget(text) {
   if ($('sheet').open) $('sheet').close(); page = 'home'; draw(true); if (text) toast(text);
 }
 async function board_() {
-  try { data.games = (await call({do: 'board'})).board.map(r => ({step: 'done', players: r.names.map(name => ({name})), winner: r.winner, updated: Date.parse(r.played_at)})); if (page !== 'tiers' && !playing) draw(); } catch {}
+  try { data.games = (await call({do: 'board'})).board.map(r => ({step: 'done', players: r.names.map(name => ({name})), winner: r.winner, updated: Date.parse(r.played_at)})); if ($('board')) $('board').innerHTML = winners(); else if (page === 'game' && !playing) draw(); } catch {}
 }
 // Others get a few seconds to veto the pick before this one. If they do, this one is off.
 function hold(go) {
@@ -77,11 +77,12 @@ function hold(go) {
 }
 
 /* Screens the shared phone doesn't have */
+const winners = () => played().length ? boardList() : '<p class="small">Whoever wins shows up here, by name.</p>';
 const home = () => `<header class="head"><h1 class="logo">CLASH<i></i></h1>${noteHTML()}</header><div class="spread" aria-hidden="true">${DECK.fighters.filter(c => c.url && c.tag !== 'army').sort((a, b) => TIERS[tierOf(b)][1] - TIERS[tierOf(a)][1]).slice(0, 3).map(c => hero(c, TIERS[tierOf(c)][0], esc(cardOf(c).special))).join('')}</div>
 <p style="text-align:center;margin-top:22px">Draft five cards each, fight over the items, then battle it out. Two to four people, everyone on their own phone.</p>
 ${me ? '<button class="go wide" id="resume" data-do="resume">Back to your game</button>' : ''}<label for="nm">Your name</label><input id="nm" maxlength="24" autocomplete="off" value="${esc($('nm')?.value ?? kept('name') ?? '')}" placeholder="Same one every time, so your wins add up">
-${link ? `<button class="go wide" id="joinLink" data-do="join" data-game="${link}">Join ${host || 'the game'}</button><button class="quiet" data-do="unlink">Start your own instead</button>` : `<button class="${me ? '' : 'go '}wide" id="host" data-do="host">Start a game</button><label for="cd">Got a code from a friend?</label><div class="nm"><input id="cd" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Four letters" value="${esc($('cd')?.value ?? '')}"><button id="joinCode" data-do="join">Join</button></div>`}
-<h2>Leaderboard</h2>${played().length ? boardList() : '<p class="small">Whoever wins shows up here, by name.</p>'}
+${link ? `<button class="go wide" id="joinLink" data-do="join" data-game="${link}">Join ${esc(host) || 'the game'}</button><button class="quiet" data-do="unlink">Start your own instead</button>` : `<button class="${me ? '' : 'go '}wide" id="host" data-do="host">Start a game</button><label for="cd">Got a code from a friend?</label><div class="nm"><input id="cd" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Four letters" value="${esc($('cd')?.value ?? '')}"><button id="joinCode" data-do="join">Join</button></div>`}
+<h2>Leaderboard</h2><div id="board">${winners()}</div>
 <button class="wide" id="toTiers" data-do="go" data-to="tiers">See the cards and power tiers</button>`;
 steps.names = () => `<section class="big" style="padding-top:5vh"><p class="lab">Your code</p><h2 class="code">${esc(me.game)}</h2><p>Send your friends the link, or read them the code.</p></section><button class="${G.players.length > 1 ? '' : 'go '}wide" style="margin-top:0" id="share1" data-do="share">Send the link</button>
 <h2>Who’s in (${G.players.length} of 4)</h2>${G.players.map((p, i) => `<div class="nm ${SIDE[i]}"><p>${esc(p.name)}${i === mySeat ? '<small>You</small>' : ''}</p>${mySeat === 0 && i ? `<button class="icon" data-do="cutPlayer" data-p="${i}" aria-label="Remove ${esc(p.name)}">${ICON.cut}</button>` : ''}</div>`).join('')}
@@ -151,5 +152,5 @@ setInterval(() => {
 
 if (me && (!link || link === me.game)) sit(me); else {
   draw(true); board_();
-  if (link) call({do: 'look', game: link}).then(r => { if (r.none || r.g.step !== 'names') { link = ''; toast(r.none ? 'That game is gone.' : 'That game already started.'); } else host = `${esc(r.g.players[0].name)}’s game`; if (page === 'home') draw(); }).catch(e => toast(e.message));
+  if (link) call({do: 'look', game: link}).then(r => { if (page !== 'home') return; if (r.none || r.g.step !== 'names') { link = ''; toast(r.none ? 'That game is gone.' : 'That game already started.'); draw(); } else if ($('joinLink')) $('joinLink').textContent = `Join ${host = r.g.players[0].name + '’s game'}`; }).catch(e => toast(e.message));
 }
