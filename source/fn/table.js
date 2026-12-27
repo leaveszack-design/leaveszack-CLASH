@@ -1,50 +1,56 @@
 // One online card game, as the server sees it. Phones only say what they want to do; this decides whether it happens.
-import {FORMATS, TEAM, MOVES, cardOf, fits, canUse, powerOf, newBattle, takeTurn, targets, charged, standings} from './rules.js';
+import {FORMATS, WAYS, MOVES, MOST, bossOf, upOf, together, picks, kinds, unpick, trade, fair, draftable, fits, canUse, powerOf, newBattle, takeTurn, targets, charged, chances, standings} from './rules.js';
 import {DECK} from './deck.js';
 
+export const APP = 3;                      // goes up when an open page from before an update couldn't play with this one. Those get told to refresh
+export const CREW = 6;                     // the most people in a game
 export const WAIT = 45e3, VETO = 5e3;      // how long someone can go quiet before the game plays for them, and how long a pick can be vetoed before the next one
 export class Nope extends Error {}         // a no with a reason worth showing on the phone
 const need = (ok, text) => { if (!ok) throw new Nope(text); };
-const TURN = 'It’s not your turn.', LATE = 'Someone got there first.', SOON = 'Give the others a second to veto.';
-const any = l => l[Math.floor(Math.random() * l.length)];
-const mixed = l => l.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
-const called = id => [...DECK.fighters, ...DECK.items].find(x => x.id === id).name;
+const TURN = 'It’s not your turn.', LATE = 'Someone got there first.', SOON = 'Give the others a second to veto.', HOST = 'Only whoever is first on the list can do that.', SLOW = 'That’s a lot of tries. Wait a few minutes.';
+// Every coin flip on the server comes from the same source as its keys, so nobody can work out the next one.
+const dice = n => crypto.getRandomValues(new Uint32Array(1))[0] % n;
+const any = l => l[dice(l.length)];
+const mixed = l => l.map(x => [dice(2 ** 32 - 1), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+const CARDS = draftable(DECK.fighters), CARD = new Map(DECK.fighters.map(c => [c.id, c])), called = id => [...DECK.fighters, ...DECK.items].find(x => x.id === id).name, all = ids => new Intl.ListFormat('en').format(ids.map(called));
 
-const seat = (id, name) => ({id, name, roll: 0, team: [], items: [], veto: true, vote: ''});
-const lobby = players => ({step: 'names', players, format: '', order: [], pick: 0, out: [], last: null, trade: 0, offer: null, maps: [], place: '', say: '', turns: [], count: 0});
-const whose = g => { const n = g.players.length, r = Math.floor(g.pick / n), j = g.pick % n; return g.order[r % 2 ? n - 1 - j : j]; };   // the order snakes
-const pool = g => { const rule = FORMATS[g.format][2][Math.floor(g.pick / g.players.length)], gone = new Set([...g.players.flatMap(p => p.team), ...g.out]); return DECK.fighters.filter(c => fits(rule, c) && !gone.has(c.id)); };
-const offered = g => DECK.items.filter(x => g.players.some(p => p.team.some(id => canUse(x.id, id))) && !g.players.some(p => p.items.includes(x.id)));
-const open = (g, p, now) => g.last && now - g.at < VETO && g.players.some((x, i) => i !== g.last.p && i !== p && x.veto && !x.away);     // someone other than p, who is up next, can still veto the last pick
+const seat = (id, name, squad) => ({id, name, squad, roll: 0, team: [], items: [], veto: true, vote: ''});
+const lobby = players => ({step: 'names', players, raid: false, locked: false, format: '', order: [], pick: 0, out: [], last: null, trade: 0, offer: null, maps: [], place: '', say: '', turns: [], count: 0, off: []});
+const up = g => picks(g)[g.pick];          // whose pick it is, and what it has to be
+const taken = g => new Set([...g.players.flatMap(p => [...p.team, ...p.items]), ...g.out]);
+const pool = g => { const {rule} = up(g), gone = taken(g); return CARDS.filter(c => fits(rule, c) && !gone.has(c.id)); };
+const offered = g => { const gone = taken(g); return DECK.items.filter(x => !gone.has(x.id) && g.players.some(p => p.team.some(id => canUse(x.id, id)))); };
+const open = (g, p, now) => g.last && now - g.at < VETO && g.players.some((x, i) => i !== p && !together(g, i, g.last.p) && x.veto && !x.away);     // someone other than p, who is up next, can still veto the last pick
+// Where the game is. A phone sends this along with a move, so one meant for a turn that's over (a double tap, a slow connection, a copy of an old request) never counts for the next one.
+export const mark = g => [g.step, g.pick, g.trade, g.count].join('.');
 
 // The seats the game is waiting on. When anyone may tap the button, it's waiting on nobody in particular.
 export function waiting(g) {
-  const all = g.players.map((_, i) => i);
-  return {dice: () => all.filter(i => !g.players[i].roll), draft: () => [whose(g)], items: () => [whose(g)], trade: () => [g.offer ? g.offer.to : g.order[g.trade]],
-    map: () => all.filter(i => !g.players[i].vote), battle: () => [g.B.units[g.B.now].p]}[g.step]?.() || [];
+  const every = g.players.map((_, i) => i);
+  return {dice: () => every.filter(i => !g.players[i].roll), draft: () => [up(g).p], items: () => [up(g).p], trade: () => [g.offer ? g.offer.to : g.order[g.trade]],
+    map: () => every.filter(i => !g.players[i].vote), battle: () => [g.B.units[g.B.now].p]}[g.step]?.() || [];
 }
-function format(g) {                       // every rule needs a card for each pick, and one more each in case it gets vetoed
-  const n = g.players.length;
-  g.format = any(Object.keys(FORMATS).filter(k => k !== g.format && FORMATS[k][2].every(r => DECK.fighters.filter(c => fits(r, c)).length >= n * (FORMATS[k][2].filter(y => y === r).length + 1)))); g.step = 'format';
+function format(g) {
+  const can = kinds(g.players.length, g.raid, CARDS), other = can.filter(k => k !== g.format);
+  g.format = any(other.length ? other : can); g.step = 'format';
 }
-function after(g) {                        // a pick is done: whose turn is it, or is this part over?
-  const n = g.players.length;
-  if (g.step === 'draft' && g.pick < n * TEAM) return;
-  if (g.step === 'draft') { g.step = 'items'; if (offered(g).length) return; }
-  if (offered(g).length && g.pick < n * (TEAM + 2)) return;
-  g.step = 'trade';
+const maps = g => Object.assign(g, {offer: null, maps: mixed(DECK.places).slice(0, 3).map(c => c.id), step: 'map'});
+// A pick is done: whose turn is it, or is this part over? Nobody trades with a boss.
+function after(g) {
+  const x = up(g);
+  if (x && x.rule !== 'item') g.step = 'draft'; else if (x && offered(g).length) g.step = 'items'; else if (bossOf(g) == null) Object.assign(g, {step: 'trade', trade: 0}); else maps(g);
 }
-function onward(g) {                       // the next person's trade, or the map
-  g.offer = null; if (++g.trade < g.players.length) return;
-  g.maps = mixed(DECK.places).slice(0, 3).map(c => c.id); g.step = 'map';
-}
+function onward(g) { g.offer = g.last = null; if (++g.trade === g.players.length) maps(g); }      // the next person's trade, or the map
 function finish(g) {
-  const {left, winner} = standings(g.B, g.players.length), by = [...g.B.units].sort((a, b) => b.dealt - a.dealt);
-  Object.assign(g, {step: 'done', left, winner, top: by.slice(0, 3).map(u => ({id: u.id, p: u.p, n: u.dealt})), best: by.find(u => winner == null || u.p === winner).id}); delete g.B;
+  const {left, won} = standings(g.B, g.players.length), by = [...g.B.units].sort((a, b) => b.dealt - a.dealt), best = by.find(u => !won.length || won.includes(u.p));
+  Object.assign(g, {step: 'done', left, won, top: by.slice(0, 3).map(u => ({id: u.id, p: u.p, n: u.dealt})), best: best.id, star: best.p}); delete g.B;
 }
 
 const DO = {
-  start(g) { need(g.step === 'names', LATE); need(g.players.length > 1, 'You need at least two people.'); format(g); },
+  start(g, p, {raid}) {
+    need(g.step === 'names', LATE); need(!p, HOST); g.raid = raid === true;
+    need(g.players.length > (g.raid ? 2 : 1), g.raid ? 'A boss needs at least two people to fight.' : 'You need at least two people.'); need(g.raid || g.players.length <= MOST, `That’s only for up to ${MOST} people. Fight a boss instead.`); format(g);
+  },
   reroll(g) { need(g.step === 'format', LATE); format(g); },
   dice(g) { need(g.step === 'format', LATE); g.step = 'dice'; },
   roll(g, p) {
@@ -54,42 +60,43 @@ const DO = {
   },
   draft(g) { need(g.step === 'dice' && g.order.length, LATE); g.step = 'draft'; },
   take(g, p, {id}, now) {
-    need(g.step === 'draft' && whose(g) === p, TURN); need(!open(g, p, now), SOON); need(pool(g).some(c => c.id === id), 'That card can’t be picked now.');
+    need(g.step === 'draft' && up(g).p === p, TURN); need(!open(g, p, now), SOON); need(pool(g).some(c => c.id === id), 'That card can’t be picked now.');
     g.players[p].team.push(id); g.last = {p, id}; g.pick++; after(g);
   },
-  veto(g, p) {
-    const l = g.last, me = g.players[p]; need(l && l.p !== p && me.veto && ['draft', 'items'].includes(g.step), 'Too late to veto that one.');
-    const t = g.players[l.p]; t.team = t.team.filter(id => id !== l.id); g.out.push(l.id); me.veto = false; g.last = null; g.pick--; g.step = 'draft'; g.say = `${me.name} vetoed ${called(l.id)}.`;
-  },
   item(g, p, {id}, now) {
-    need(g.step === 'items' && whose(g) === p, TURN); need(!open(g, p, now), SOON);
-    if (id) { need(offered(g).some(x => x.id === id), 'That item is taken.'); g.players[p].items.push(id); }
-    g.last = null; g.pick++; after(g);
+    need(g.step === 'items' && up(g).p === p, TURN); need(!open(g, p, now), SOON); need(!id || offered(g).some(x => x.id === id), 'That item is taken.');
+    if (id) g.players[p].items.push(id);
+    g.last = id ? {p, id} : null; g.pick++; after(g);
   },
-  offer(g, p, {give, to, get}) {
-    need(g.step === 'trade' && !g.offer && g.order[g.trade] === p, TURN);
-    need(g.players[p].team.includes(give) && to !== p && g.players[to]?.team.includes(get), 'That trade doesn’t work any more.');
-    g.offer = {from: p, to, give, get, sent: true};
+  veto(g, p) {                             // everyone against a boss has one veto between them
+    const l = g.last; need(l && g.players[p].veto && !together(g, l.p, p) && ['draft', 'items', 'trade', 'map'].includes(g.step), 'Too late to veto that one.');
+    g.players.forEach((x, i) => { if (together(g, i, p)) x.veto = false; x.vote = ''; }); unpick(g); Object.assign(g, {offer: null, maps: [], say: `${g.players[p].name} vetoed ${called(l.id)}.`}); after(g);
+  },
+  offer(g, p, {give, to, get}, now) {
+    need(g.step === 'trade' && !g.offer && g.order[g.trade] === p, TURN); need(!open(g, p, now), SOON);
+    need([give, get].every(l => Array.isArray(l) && l.length < 3) && to !== p && Number.isInteger(to) && g.players[to] && fair(g.players[p], g.players[to], give, get), 'That trade doesn’t work any more.');
+    g.offer = {from: p, to, give, get, sent: true}; g.last = null;
   },
   answer(g, p, {yes}) {
     const o = g.offer; need(g.step === 'trade' && o?.to === p, TURN);
-    const a = g.players[o.from].team, b = g.players[p].team;
-    if (yes) { a[a.indexOf(o.give)] = o.get; b[b.indexOf(o.get)] = o.give; }
-    g.say = yes ? `${g.players[p].name} took the deal. ${called(o.give)} for ${called(o.get)}.` : `${g.players[p].name} said no deal.`; onward(g);
+    if (yes === true) trade(g.players[o.from], g.players[p], o.give, o.get);
+    g.say = yes === true ? `${g.players[p].name} took the deal. ${all(o.give)} for ${all(o.get)}.` : `${g.players[p].name} said no deal.`; onward(g);
   },
-  pass(g, p) { need(g.step === 'trade' && !g.offer && g.order[g.trade] === p, TURN); onward(g); },
-  vote(g, p, {id}) {
-    const me = g.players[p]; need(g.step === 'map' && !me.vote && g.maps.includes(id), LATE); me.vote = id;
+  pass(g, p, _, now) { need(g.step === 'trade' && !g.offer && g.order[g.trade] === p, TURN); need(!open(g, p, now), SOON); onward(g); },
+  vote(g, p, {id}, now) {
+    const me = g.players[p]; need(g.step === 'map' && !me.vote && g.maps.includes(id), LATE); need(!open(g, p, now), SOON); me.vote = id; g.last = null;
     if (g.players.some(x => !x.vote)) return;
-    const count = m => g.players.filter(x => x.vote === m).length, top = Math.max(...g.maps.map(count));
-    Object.assign(g, {place: any(g.maps.filter(m => count(m) === top)), last: null, step: 'battle', B: newBattle(g.players.map(x => x.team.map(c => cardOf(DECK.fighters.find(f => f.id === c)))))});   // a tie is a coin flip
+    const count = m => g.players.filter(x => x.vote === m).length, top = Math.max(...g.maps.map(count)), boss = bossOf(g);
+    g.place = any(g.maps.filter(m => count(m) === top));      // a tie is a coin flip
+    Object.assign(g, {step: 'battle', B: newBattle(g.players.map(x => x.team.map(c => CARD.get(c))), {raid: boss != null && {p: boss, up: upOf(g)}, place: g.place, find: id => CARD.get(id)})});
   },
   strike(g, p, {code, t, item}) {
-    const B = g.B, u = g.step === 'battle' && B.units[B.now]; need(u && u.p === p, TURN);
-    if (item) need(g.players[p].items.includes(item) && !B.used.includes(item) && canUse(item, u.id), 'That item can’t be used here.');
+    const B = g.B, u = g.step === 'battle' && B.units[B.now], way = !item && Object.hasOwn(WAYS, code); need(u && u.p === p, TURN);
+    if (item) need(g.players.some((x, i) => together(g, i, p) && x.items.includes(item)) && !B.used.includes(item) && canUse(item, u.id), 'That item can’t be used here.');
+    else if (way) need(chances(B, u).includes(code), 'They can’t do that yet.');
     else need(code === 'hit' || code === u.code && charged(u), 'That move isn’t ready yet.');
     const move = item ? powerOf(item) : code, from = B.now;
-    if (MOVES[move].aim) need(targets(B, u, move).some(v => v.i === t), 'They can’t be hit right now.'); else t = null;
+    if (!way && MOVES[move].aim) need(targets(B, u, move).some(v => v.i === t), 'They can’t be hit right now.'); else t = null;
     g.turns.push({n: ++g.count, from, code: move, item: item || '', t, out: takeTurn(B, move, t, item || undefined)});
     if (B.over) finish(g);
   },
@@ -98,53 +105,73 @@ const DO = {
     const w = waiting(g).filter(i => i !== p && !g.players[i].away); need(w.length && now - g.at >= WAIT, 'Give them a little longer.');
     w.forEach(i => g.players[i].away = true); g.say = `${w.map(i => g.players[i].name).join(' and ')} went quiet, so the game plays for them until they’re back.`;
   },
-  again(g, p) {                            // everyone back to the lobby, after a game or instead of finishing one
-    need(g.step !== 'names', LATE); const say = g.step === 'done' ? '' : `${g.players[p].name} called that game off.`, players = g.players.map(x => seat(x.id, x.name));
+  // Everyone back to the lobby: right away after a game, or once more than half of the people who are here want to call one off.
+  again(g, p) {
+    need(g.step !== 'names', LATE); const me = g.players[p], here = g.players.filter(x => !x.away), off = [...new Set([...g.off || [], me.id])].filter(id => here.some(x => x.id === id));
+    if (g.step !== 'done' && off.length * 2 <= here.length) { g.off = off; g.say = `${me.name} wants to call this game off. That’s ${off.length} of ${here.length}, and it takes more than half.`; return; }
+    const say = g.step === 'done' ? '' : `${me.name} called that game off.`, players = g.players.map(x => seat(x.id, x.name, x.squad || ''));
     for (const k of Object.keys(g)) delete g[k];
     Object.assign(g, lobby(players), {say});
   },
-  cut(g, p, {id}) { need(g.step === 'names', LATE); need(!p || g.players[p].id === id, 'Only whoever is first on the list can do that.'); g.players = g.players.filter(x => x.id !== id); },
+  cut(g, p, {id}) { need(g.step === 'names', LATE); need(!p || g.players[p].id === id, HOST); g.players = g.players.filter(x => x.id !== id); },
+  lock(g, p) { need(g.step === 'names', LATE); need(!p, HOST); g.locked = !g.locked; },
+  name(g, p, {squad}) { g.players[p].squad = clean(squad); },
 };
+const TIMED = ['take', 'item', 'offer', 'answer', 'pass', 'strike'];      // these have to be meant for the turn they arrive in
+const ASIDE = ['name', 'lock', 'again'];                                  // and these don't restart anyone's clock
 // What the game does for someone who isn't there.
-function idle(g, w) {
+function idle(g) {
   return {dice: () => ({do: 'roll'}), draft: () => ({do: 'take', id: any(pool(g)).id}), items: () => ({do: 'item', id: ''}), trade: () => g.offer ? {do: 'answer', yes: false} : {do: 'pass'}, map: () => ({do: 'vote', id: any(g.maps)}),
     battle: () => ({do: 'strike', code: 'hit', t: targets(g.B, g.B.units[g.B.now], 'hit').sort((a, b) => a.hp - b.hp)[0].i})}[g.step]();
 }
 export function play(g, p, a, now) {
-  need(Object.hasOwn(DO, a.do), 'That’s not a move.');
-  g.turns = []; g.say = ''; delete g.players[p].away;
+  need(Object.hasOwn(DO, a.do), 'That’s not a move.'); need(!TIMED.includes(a.do) || a.on === mark(g), 'The game moved on before that got there.');
+  const {step} = g; g.say = ''; g.turns = g.turns.slice(-8); delete g.players[p].away;         // a few turns stay on, for a phone that missed one
   DO[a.do](g, p, a, now);
   // shortcut: a pick made for someone who's away closes the veto on the pick before it. Matters only if people start vetoing around someone who left.
-  for (let w; (w = waiting(g).find(i => g.players[i].away)) != null;) { const m = idle(g, w); DO[m.do](g, w, m, Infinity); }
-  g.at = now;
+  for (let w; (w = waiting(g).find(i => g.players[i].away)) != null;) { const m = idle(g); DO[m.do](g, w, m, Infinity); }
+  if (!ASIDE.includes(a.do) || g.step !== step) g.at = now;
 }
 
-const clean = t => String(t ?? '').replace(/\s+/g, ' ').trim().slice(0, 24);
-const id6 = () => Math.random().toString(36).slice(2, 8), letters = () => Array.from({length: 4}, () => any([...'BCDFGHJKLMNPQRSTVWXZ'])).join('');   // no vowels, so no words
-// One request from a phone: what to do (do), which game, and the seat it says it has (me) with that seat's key. db keeps the games; a save only goes through if nobody else saved first, and then this tries again on top of theirs.
+// Names are plain text: no invisible or backwards characters, no stacks of accents, 24 characters at most.
+const clean = t => typeof t !== 'string' ? '' : [...t.slice(0, 200).normalize('NFC').replace(/[\p{C}\p{Z}\s]+/gu, ' ').replace(/(\p{M}{2})\p{M}+/gu, '$1').trim()].slice(0, 24).join('').trim();
+const same = (a, b) => a.normalize('NFKC').toLowerCase() === b.normalize('NFKC').toLowerCase();
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+export const hash = async t => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)));
+const id6 = () => hex(crypto.getRandomValues(new Uint8Array(4))), letters = () => Array.from({length: 4}, () => any([...'BCDFGHJKLMNPQRSTVWXZ'])).join('');   // no vowels, so no words
+// One request from a phone: what to do (do), which game, and the seat it says it has (me) with that seat's key. Only a hash of each key is kept.
+// db keeps the games. A save only goes through if nobody else saved first, and then this tries again on top of theirs. db.knock counts tries from one address and says whether there are any left.
 export async function handle(b, db, now = Date.now()) {
+  need(b && typeof b === 'object' && !Array.isArray(b), 'That’s not a move.');
+  if (b.a !== APP) throw Object.assign(new Nope('The game just got an update. Refresh the page to keep playing.'), {old: true});
   if (b.do === 'board') return {board: await db.board()};
+  const fresh = async () => { const me = id6(), key = crypto.randomUUID(); return {me, key, lock: await hash(key)}; };
   if (b.do === 'new') {
-    const name = clean(b.name), me = id6(), key = crypto.randomUUID(), g = {...lobby([seat(me, name)]), at: now}; need(name, 'Type your name first.');
-    need(await db.tidy() < 200, 'Too many games are going right now. Try again in a bit.');
-    for (let i = 0; i < 9; i++) { const code = letters(); if (await db.add(code, g, {[me]: key})) return {game: code, me, key, g, v: 1, t: now}; }
+    const name = clean(b.name); need(name, 'Type your name first.'); need(await db.knock('new', 8, 10), SLOW); need(await db.tidy() < 200, 'Too many games are going right now. Try again in a bit.');
+    const {me, key, lock} = await fresh(), g = {...lobby([seat(me, name, clean(b.squad))]), at: now};
+    for (let i = 0; i < 9; i++) { const code = letters(), row = await db.add(code, g, {[me]: lock}); if (row) return {game: code, me, key, wire: row.wire, g, v: 1, t: now}; }
   }
+  const code = typeof b.game === 'string' && b.game.length === 4 ? b.game.toUpperCase() : '', locked = typeof b.key === 'string' && b.key.length < 80 ? await hash(b.key) : '';
   for (let i = 0; i < 9 && b.do !== 'new'; i++) {
-    const row = await db.get(String(b.game ?? '').toUpperCase());
+    const row = await db.get(code), {state: g, keys = {}, version, wire} = row || {}, p = row && typeof b.me === 'string' && Object.hasOwn(keys, b.me) && keys[b.me] === locked ? g.players.findIndex(x => x.id === b.me) : -1;
+    // Anyone without a seat is guessing until proven otherwise. After too many wrong codes, right ones stop working too.
+    if (p < 0) need(await db.knock('guess', 20, 10, row ? 0 : 1), SLOW);
     if (!row) { need(b.do === 'look', 'There’s no game with that code.'); return {none: true}; }
-    const {state: g, keys, version} = row, p = b.key && keys[b.me] === b.key ? g.players.findIndex(x => x.id === b.me) : -1, step = g.step; let mine = {};
+    const step = g.step; let mine = {};
     if (b.do === 'join') {
-      const name = clean(b.name); need(name, 'Type your name first.'); need(g.step === 'names', 'That game already started.'); need(g.players.length < 4, 'That game is full.');
-      need(!g.players.some(x => x.name.toLowerCase() === name.toLowerCase()), 'Someone in there already has that name.');
-      mine = {me: id6(), key: crypto.randomUUID()}; g.players.push(seat(mine.me, name)); keys[mine.me] = mine.key; g.say = ''; g.at = now;
-    } else if (b.do === 'look') {
-      if (p < 0 || !g.players[p].away) return version === b.v ? {v: version} : {g, v: version, t: now};
-      delete g.players[p].away; g.turns = [];              // back from being quiet
-    } else { need(p >= 0, 'You’re not in that game any more.'); play(g, p, b, now); }
-    if (!g.players.length) { await db.drop(row.code); return {none: true}; }
-    if (await db.save(row.code, version, g, keys)) {
-      if (g.step === 'done' && step !== 'done') await db.record({names: g.players.map(x => x.name), winner: g.winner, format: g.format, place: g.place, best: g.best});
-      return {g, v: version + 1, t: now, game: row.code, ...mine};
+      const name = clean(b.name); need(name, 'Type your name first.'); need(await db.knock('join', 30, 10), SLOW); need(g.step === 'names', 'That game already started.'); need(!g.locked, 'That game is locked.'); need(g.players.length < CREW, 'That game is full.');
+      need(!g.players.some(x => same(x.name, name)), 'Someone in there already has that name.');
+      const {lock, ...seated} = await fresh(); mine = seated; g.players.push(seat(mine.me, name, clean(b.squad))); keys[mine.me] = lock; g.say = ''; g.at = now;
+    } else if (p < 0) { need(b.do === 'look', 'You’re not in that game any more.'); return b.me ? {out: true} : {host: g.players[0].name, open: g.step === 'names' && !g.locked && g.players.length < CREW}; }      // a link says whose game it is, and nothing else about it
+    else if (b.do === 'look') {
+      if (!g.players[p].away) return version === b.v ? {v: version} : {g, v: version, t: now, wire};
+      delete g.players[p].away; g.say = '';                // back from being quiet
+    } else play(g, p, b, now);
+    if (!g.players.length) { await db.drop(code); return {none: true}; }
+    for (const id in keys) if (!g.players.some(x => x.id === id)) delete keys[id];      // a seat someone was taken off stops working
+    if (await db.save(code, version, g, keys)) {
+      if (g.step === 'done' && step !== 'done') await db.record({names: g.players.map(x => x.name), won: g.won, format: g.format, place: g.place, best: g.best});
+      return {g, v: version + 1, t: now, game: code, wire, ...mine};
     }
   }
   throw new Nope('That didn’t go through. Try again.');
