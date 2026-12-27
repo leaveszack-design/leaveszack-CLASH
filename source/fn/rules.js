@@ -1,122 +1,168 @@
 // Copied from CLASH by build.mjs. Change it there.
 /* ---- Card game: the cards and the rules. Nothing in here touches the page. ---- */
 
-// Everyone's card: power tier, build, speed, basic move, special move, and what the special does.
+// Everyone's card: power tier, build, speed, basic move, special move, what the special does, and what the two moves sound like.
 // Build: T is tough, G hits hard but breaks, S helps the team, B is in between. First pass, from the comics; a tier picked in the app wins over the one here.
-const KIT = Object.fromEntries(`ant-man|mid|B|64|Shrinking punch|Giant-Man stomp|stun
-black-panther|mid|B|74|Vibranium claws|Kinetic burst|chain
-black-widow|street|G|76|Stinger shot|Widow’s Bite|stun
-captain-america|mid|T|66|Shield throw|Avengers Assemble|rally
-captain-marvel|heavy|B|80|Photon blast|Going Binary|big
-falcon|street|B|72|Wing strike|Redwing|pierce
-hawkeye|street|G|70|Quick arrow|Exploding arrow|chain
-hulk|god|T|40|Smash|Madder and madder|rage
-iron-man|heavy|B|68|Repulsor|Unibeam|pierce
-quicksilver|mid|G|99|Speed punch|Blur|flurry
-scarlet-witch|god|G|58|Hex bolt|Chaos wave|all
-sentry|god|B|72|Sun punch|Million Exploding Suns|big
-spider-man|mid|B|85|Web punch|Webbed up|stun
-thor|god|B|62|Hammer throw|Chain lightning|all
-vision|heavy|B|60|Solar beam|Phase strike|pierce
-war-machine|heavy|B|48|Shoulder cannon|Everything at once|wild
-wasp|mid|G|82|Stinger blast|Gone tiny|hide
-daredevil|street|B|78|Billy club|Radar sense|hide
-doctor-strange|god|G|56|Mystic bolt|Crimson Bands|stun
-silver-surfer|god|B|95|Cosmic bolt|Power Cosmic|chain
-human-torch|heavy|G|77|Fireball|Nova Flame|burn
-invisible-woman|heavy|S|54|Force push|Force field|guard
-mister-fantastic|mid|T|50|Stretch punch|Tied in knots|slow
-the-thing|heavy|T|34|Rocky punch|Clobberin’ Time|big
-adam-warlock|god|B|71|Cosmic punch|Cocoon|raise
-blurp|street|T|44|Nibble|Eats everything|drain
-cosmo|mid|S|59|Mind shove|Moved with her mind|guard
-drax|heavy|T|42|Knife slash|The Destroyer|rage
-gamora|mid|G|81|Sword slash|Deadliest in the galaxy|finish
-groot|heavy|T|30|Branch smash|I am Groot|wall
-kraglin|street|B|52|Blaster shot|Whistling arrow|chain
-mantis|mid|S|51|Quick kick|Go to sleep|stun
-nebula|mid|B|65|Baton strike|Rebuilt|rage
-phyla-vell|heavy|B|67|Energy blast|Quantum burst|all
-rocket|mid|G|73|Blaster shot|The big gun|pierce
-star-lord|mid|B|69|Element guns|Dance-off|weak
-yondu|mid|B|63|Blaster shot|Yaka arrow|wild
-namor|heavy|B|61|Trident|Tidal wave|all
-original-human-torch|heavy|B|57|Flame burst|Inferno|burn
-spitfire|mid|G|93|Quick jab|Blitz|flurry
-union-jack|street|B|60|Pistol shot|Silver dagger|finish
-winter-soldier|street|B|75|Metal punch|One shot|pierce
-ghost-rider|heavy|B|58|Chain whip|Penance Stare|weak
-iron-fist|street|B|80|Kung fu strike|The Iron Fist|big
-luke-cage|street|T|39|Haymaker|Unbreakable|wall
-moon-knight|street|B|68|Crescent dart|Fist of Khonshu|flurry
-punisher|street|G|55|Rifle burst|No mercy|wild
-venom|heavy|T|56|Symbiote slam|We are hungry|drain
-angel|mid|G|84|Diving strike|Metal wings|chain
-beast|mid|B|70|Claw swipe|Doctor McCoy|heal
-colossus|heavy|T|36|Steel punch|Fastball Special|big
-cyclops|mid|B|62|Optic blast|Visor off|all
-deadpool|mid|B|79|Katana slash|Maximum effort|flurry
-gambit|mid|G|74|Bo staff|52 pickup|wild
-iceman|heavy|B|53|Ice shard|Deep freeze|slow
-jean-grey|god|G|64|Mind blast|Phoenix fire|burn
-nightcrawler|mid|G|90|Sword slash|Bamf|hide
-professor-x|heavy|S|45|Mind blast|Mind control|mind
-rogue|heavy|B|55|Power punch|Borrowed powers|copy
-storm|heavy|B|70|Wind gust|Lightning strike|chain
-wolverine|mid|B|71|Claw slash|Berserker rage|rage
-abomination|heavy|T|38|Slam|Gamma crush|big
-apocalypse|god|T|43|Energy blast|Only the strong survive|finish
-baron-zemo|street|B|61|Sword cut|Turned on each other|mind
-bullseye|street|G|73|Thrown knife|Never misses|pierce
-carnage|heavy|G|66|Tendril slash|Maximum Carnage|wild
-doctor-doom|heavy|B|54|Gauntlet blast|Kneel before Doom|weak
-doctor-octopus|mid|B|57|Tentacle strike|Four arms at once|flurry
-dormammu|god|B|47|Dark flame|Dark Dimension|burn
-galactus|god|T|25|Cosmic ray|Devour|drain
-green-goblin|mid|G|76|Glider slash|Pumpkin bombs|chain
-hela|god|G|65|Necroblades|Queen of the dead|raise
-juggernaut|heavy|T|32|Shoulder charge|Unstoppable|pierce
-kang|heavy|B|69|Future blast|Time loop|slow
-killmonger|mid|B|72|Blade strike|Burn it all|finish
-kingpin|street|T|35|Crushing punch|My city|rally
-loki|heavy|G|75|Dagger throw|Scepter|mind
-magneto|heavy|B|49|Metal storm|Master of magnetism|stun
-mister-sinister|mid|B|58|Energy beam|Gene theft|drain
-mystique|mid|G|75|Pistol shot|Shapeshift|copy
-red-skull|mid|B|52|Pistol shot|Dust of Death|burn
-sabretooth|mid|B|68|Claw swipe|Fresh meat|drain
-thanos|god|T|46|Titan punch|The Mad Titan|big
-ultron|heavy|B|63|Energy blast|Encephalo-beam|stun
-nick-fury|street|S|62|Pistol shot|Helicarrier strike|all
-maria-hill|street|B|64|Pistol shot|On my mark|rally
-phil-coulson|street|S|56|Stun gun|Energy shield|guard
-melinda-may|street|B|79|Spinning kick|The Cavalry|flurry
-quake|heavy|B|65|Shockwave|Earthquake|all
-fitz|street|S|48|Drone zap|Night-night gun|stun
-simmons|street|S|50|Field scalpel|Antidote|cure
-mack|street|T|41|Shotgun blast|Shotgun-axe|big
-yo-yo|street|G|97|Quick punch|There and back|hide
-mockingbird|street|B|74|Staff strike|Twin staves|chain
-lance-hunter|street|G|58|Pistol shot|Lucky shot|pierce
-sharon-carter|street|B|67|Pistol shot|Undercover|finish
-aim|mid|S|45|Energy rifles|Mad science|weak
-asgardian-warriors|heavy|T|46|Swords|Shield wall|guard
-atlantean-army|mid|B|55|Spears|The sea rises|all
-brood|mid|B|66|Stingers|Infection|burn
-chitauri|mid|B|60|Energy staffs|The whole swarm|wild
-doombots|mid|T|44|Blasters|For Doom|wall
-dora-milaje|mid|B|77|Spear strike|Wakanda forever|rally
-frost-giants|heavy|T|33|Ice clubs|Frozen solid|slow
-hydra|street|B|51|Rifles|Two more take its place|raise
-iron-legion|mid|B|64|Repulsors|Air strike|all
-kree|mid|B|59|Blasters|The Accuser’s hammer|big
-nova-corps|mid|B|78|Nova blast|Blockade|stun
-outriders|mid|G|72|Claws|Swarm|flurry
-sentinels|heavy|T|37|Mega blast|Adapts to you|copy
-shield-agents|street|B|57|Rifles|Backup’s here|guard
-skrulls|mid|B|63|Blasters|Any face|copy
-the-hand|street|G|81|Shuriken|Ambush|finish
-ultron-drones|mid|B|61|Blasters|Repair swarm|cure`.split('\n').map(l => { const [id, ...k] = l.split('|'); return [id, k]; }));
+const KIT = Object.fromEntries(`ant-man|mid|B|64|Shrinking punch|Giant-Man stomp|stun|shrink|stomp
+black-panther|mid|B|74|Vibranium claws|Kinetic burst|chain|claw|shockwave
+black-widow|street|G|76|Stinger shot|Widow’s Bite|stun|blaster|zap
+captain-america|mid|T|66|Shield throw|Avengers Assemble|rally|shield|assemble
+captain-marvel|heavy|B|80|Photon blast|Going Binary|big|photon|cosmic
+falcon|street|B|72|Wing strike|Redwing|pierce|wings|missiles
+hawkeye|street|G|70|Quick arrow|Exploding arrow|chain|arrow|boomarrow
+hulk|god|T|40|Smash|Madder and madder|rage|smash|rage
+iron-man|heavy|B|68|Repulsor|Unibeam|pierce|repulsor|unibeam
+quicksilver|mid|G|99|Speed punch|Blur|flurry|zip|blur
+scarlet-witch|god|G|58|Hex bolt|Chaos wave|all|hex|chaos
+sentry|god|B|72|Sun punch|Million Exploding Suns|big|punch|boom
+spider-man|mid|B|85|Web punch|Webbed up|stun|web|webs
+thor|god|B|62|Hammer throw|Chain lightning|all|hammer|storm
+vision|heavy|B|60|Solar beam|Phase strike|pierce|beam|glitch
+war-machine|heavy|B|48|Shoulder cannon|Everything at once|wild|cannon|missiles
+wasp|mid|G|82|Stinger blast|Gone tiny|hide|blaster|shrink
+daredevil|street|B|78|Billy club|Radar sense|hide|staff|sonar
+doctor-strange|god|G|56|Mystic bolt|Crimson Bands|stun|mystic|chains
+silver-surfer|god|B|95|Cosmic bolt|Power Cosmic|chain|photon|cosmic
+human-torch|heavy|G|77|Fireball|Nova Flame|burn|fire|inferno
+invisible-woman|heavy|S|54|Force push|Force field|guard|shockwave|shieldup
+mister-fantastic|mid|T|50|Stretch punch|Tied in knots|slow|stretch|goo
+the-thing|heavy|T|34|Rocky punch|Clobberin’ Time|big|rock|smash
+adam-warlock|god|B|71|Cosmic punch|Cocoon|raise|photon|wish
+blurp|street|T|44|Nibble|Eats everything|drain|bite|devour
+cosmo|mid|S|59|Mind shove|Moved with her mind|guard|mind|bark
+drax|heavy|T|42|Knife slash|The Destroyer|rage|knife|rage
+gamora|mid|G|81|Sword slash|Deadliest in the galaxy|finish|sword|katana
+groot|heavy|T|30|Branch smash|I am Groot|wall|groot|grow
+kraglin|street|B|52|Blaster shot|Whistling arrow|chain|blaster|yaka
+mantis|mid|S|51|Quick kick|Go to sleep|stun|kick|mind
+nebula|mid|B|65|Baton strike|Rebuilt|rage|staff|servo
+phyla-vell|heavy|B|67|Energy blast|Quantum burst|all|photon|shockwave
+rocket|mid|G|73|Blaster shot|The big gun|pierce|blaster|cannon
+star-lord|mid|B|69|Element guns|Dance-off|weak|blaster|funk
+yondu|mid|B|63|Blaster shot|Yaka arrow|wild|blaster|yaka
+namor|heavy|B|61|Trident|Tidal wave|all|spear|wave
+original-human-torch|heavy|B|57|Flame burst|Inferno|burn|fire|inferno
+spitfire|mid|G|93|Quick jab|Blitz|flurry|zip|blur
+union-jack|street|B|60|Pistol shot|Silver dagger|finish|pistol|knife
+winter-soldier|street|B|75|Metal punch|One shot|pierce|steel|sniper
+ghost-rider|heavy|B|58|Chain whip|Penance Stare|weak|chains|curse
+iron-fist|street|B|80|Kung fu strike|The Iron Fist|big|jab|chi
+luke-cage|street|T|39|Haymaker|Unbreakable|wall|punch|steel
+moon-knight|street|B|68|Crescent dart|Fist of Khonshu|flurry|knife|flurry
+punisher|street|G|55|Rifle burst|No mercy|wild|rifle|shotgun
+venom|heavy|T|56|Symbiote slam|We are hungry|drain|goo|devour
+angel|mid|G|84|Diving strike|Metal wings|chain|wings|sword
+beast|mid|B|70|Claw swipe|Doctor McCoy|heal|claw|heal
+colossus|heavy|T|36|Steel punch|Fastball Special|big|steel|smash
+cyclops|mid|B|62|Optic blast|Visor off|all|beam|unibeam
+deadpool|mid|B|79|Katana slash|Maximum effort|flurry|katana|twoguns
+gambit|mid|G|74|Bo staff|52 pickup|wild|staff|cards
+iceman|heavy|B|53|Ice shard|Deep freeze|slow|ice|freeze
+jean-grey|god|G|64|Mind blast|Phoenix fire|burn|mind|phoenix
+nightcrawler|mid|G|90|Sword slash|Bamf|hide|sword|bamf
+professor-x|heavy|S|45|Mind blast|Mind control|mind|mind|control
+rogue|heavy|B|55|Power punch|Borrowed powers|copy|punch|borrow
+storm|heavy|B|70|Wind gust|Lightning strike|chain|wind|lightning
+wolverine|mid|B|71|Claw slash|Berserker rage|rage|metalclaw|rage
+abomination|heavy|T|38|Slam|Gamma crush|big|smash|stomp
+apocalypse|god|T|43|Energy blast|Only the strong survive|finish|beam|quake
+baron-zemo|street|B|61|Sword cut|Turned on each other|mind|sword|control
+bullseye|street|G|73|Thrown knife|Never misses|pierce|knife|arrow
+carnage|heavy|G|66|Tendril slash|Maximum Carnage|wild|whip|roar
+doctor-doom|heavy|B|54|Gauntlet blast|Kneel before Doom|weak|repulsor|hex
+doctor-octopus|mid|B|57|Tentacle strike|Four arms at once|flurry|servo|scrap
+dormammu|god|B|47|Dark flame|Dark Dimension|burn|fire|curse
+galactus|god|T|25|Cosmic ray|Devour|drain|cosmic|devour
+green-goblin|mid|G|76|Glider slash|Pumpkin bombs|chain|sword|bombs
+hela|god|G|65|Necroblades|Queen of the dead|raise|katana|necro
+juggernaut|heavy|T|32|Shoulder charge|Unstoppable|pierce|stomp|smash
+kang|heavy|B|69|Future blast|Time loop|slow|photon|timewarp
+killmonger|mid|B|72|Blade strike|Burn it all|finish|knife|inferno
+kingpin|street|T|35|Crushing punch|My city|rally|punch|march
+loki|heavy|G|75|Dagger throw|Scepter|mind|knife|control
+magneto|heavy|B|49|Metal storm|Master of magnetism|stun|steel|scrap
+mister-sinister|mid|B|58|Energy beam|Gene theft|drain|beam|gas
+mystique|mid|G|75|Pistol shot|Shapeshift|copy|pistol|borrow
+red-skull|mid|B|52|Pistol shot|Dust of Death|burn|pistol|gas
+sabretooth|mid|B|68|Claw swipe|Fresh meat|drain|claw|bite
+thanos|god|T|46|Titan punch|The Mad Titan|big|smash|quake
+ultron|heavy|B|63|Energy blast|Encephalo-beam|stun|photon|robot
+nick-fury|street|S|62|Pistol shot|Helicarrier strike|all|pistol|jets
+maria-hill|street|B|64|Pistol shot|On my mark|rally|pistol|march
+phil-coulson|street|S|56|Stun gun|Energy shield|guard|zap|shieldup
+melinda-may|street|B|79|Spinning kick|The Cavalry|flurry|kick|flurry
+quake|heavy|B|65|Shockwave|Earthquake|all|shockwave|quake
+fitz|street|S|48|Drone zap|Night-night gun|stun|zap|blaster
+simmons|street|S|50|Field scalpel|Antidote|cure|knife|gas
+mack|street|T|41|Shotgun blast|Shotgun-axe|big|shotgun|axe
+yo-yo|street|G|97|Quick punch|There and back|hide|zip|blur
+mockingbird|street|B|74|Staff strike|Twin staves|chain|staff|flurry
+lance-hunter|street|G|58|Pistol shot|Lucky shot|pierce|pistol|sniper
+sharon-carter|street|B|67|Pistol shot|Undercover|finish|pistol|knife
+aim|mid|S|45|Energy rifles|Mad science|weak|blaster|gas
+asgardian-warriors|heavy|T|46|Swords|Shield wall|guard|sword|shield
+atlantean-army|mid|B|55|Spears|The sea rises|all|spear|wave
+brood|mid|B|66|Stingers|Infection|burn|swarm|goo
+chitauri|mid|B|60|Energy staffs|The whole swarm|wild|blaster|swarm
+doombots|mid|T|44|Blasters|For Doom|wall|blaster|robot
+dora-milaje|mid|B|77|Spear strike|Wakanda forever|rally|spear|march
+frost-giants|heavy|T|33|Ice clubs|Frozen solid|slow|ice|freeze
+hydra|street|B|51|Rifles|Two more take its place|raise|rifle|march
+iron-legion|mid|B|64|Repulsors|Air strike|all|repulsor|jets
+kree|mid|B|59|Blasters|The Accuser’s hammer|big|blaster|hammer
+nova-corps|mid|B|78|Nova blast|Blockade|stun|photon|shockwave
+outriders|mid|G|72|Claws|Swarm|flurry|claw|roar
+sentinels|heavy|T|37|Mega blast|Adapts to you|copy|unibeam|robot
+shield-agents|street|B|57|Rifles|Backup’s here|guard|rifle|march
+skrulls|mid|B|63|Blasters|Any face|copy|blaster|borrow
+the-hand|street|G|81|Shuriken|Ambush|finish|knife|bamf
+ultron-drones|mid|B|61|Blasters|Repair swarm|cure|blaster|servo
+kate-bishop|street|G|73|Quick draw|Trick arrows|wild|arrow|boomarrow
+wiccan|heavy|S|57|Lightning bolt|Say it till it’s true|cure|lightning|spell
+hulkling|heavy|T|51|Claw slash|Excelsior|big|claw|sword
+patriot|street|B|67|Throwing stars|First one in|rally|knife|assemble
+iron-lad|heavy|B|66|Armor blast|Rewind|raise|repulsor|timewarp
+stature|mid|T|45|Giant kick|Madder means bigger|rage|kick|grow
+speed|mid|G|98|Drive-by punch|Shake it apart|pierce|zip|boom
+young-vision|mid|B|59|Solar beam|Walks through walls|hide|beam|glitch
+kid-loki|mid|G|70|Dagger toss|Trust me|mind|knife|hex
+america-chavez|heavy|B|76|Flying punch|Star portal|stun|punch|portal
+marvel-boy|mid|B|83|Twin pistols|White run|flurry|twoguns|blur
+prodigy|street|S|54|Borrowed kung fu|Knows what you know|copy|kick|borrow
+ms-marvel|mid|B|61|Giant fist|Embiggen|big|stretch|grow
+ironheart|mid|B|67|Repulsor blast|Overload|chain|repulsor|shockwave
+the-void|god|B|58|Shadow tendrils|Nothing but a shadow|finish|goo|void
+god-emperor-doom|god|T|49|Wave of his hand|Doom is law|pierce|hex|necro
+dark-phoenix|god|B|57|Cosmic fire|Eats a star|drain|fire|phoenix
+onslaught|god|T|42|Psychic blast|Every mind at once|mind|mind|control
+infinity-ultron|god|B|63|Mind Stone beam|All six stones|wild|beam|cosmic
+world-breaker-hulk|god|T|36|Thunderclap|Breaks the world|all|shockwave|quake
+strange-supreme|god|G|55|Dark tentacles|Takes your power|copy|mystic|borrow
+king-thor|god|T|41|Necrosword|The last storm|chain|katana|storm
+god-of-stories|god|S|60|Green magic|Holds time together|cure|spell|wish
+maestro|heavy|T|37|Crushing fist|Trophy room|finish|smash|stomp
+red-hulk|heavy|T|35|Heat punch|Boiling over|burn|punch|inferno
+cosmic-ghost-rider|heavy|B|71|Hellfire shotgun|Cosmic hellfire|chain|shotgun|phoenix
+superior-iron-man|heavy|B|68|Liquid metal blade|Perfection for a price|weak|sword|glitch
+hulkbuster|heavy|T|39|Steel haymaker|Piston hammer|flurry|steel|pistons
+mighty-thor|heavy|B|67|Hammer strike|Mjolnir in pieces|wild|hammer|lightning
+the-maker|heavy|B|52|Stretched blade|A thousand years ahead|slow|stretch|timewarp
+hydra-supreme|heavy|T|62|Shield strike|Hail HYDRA|rally|shield|march
+white-vision|heavy|B|60|Cold beam|Diamond hard|wall|beam|steel
+red-goblin|heavy|G|72|Burning claws|Carnage bombs|burn|claw|bombs
+old-man-logan|mid|T|53|Claw slash|One last fight|finish|metalclaw|rage
+miles-morales|mid|B|84|Web kick|Venom blast|stun|web|lightning
+ghost-spider|mid|G|86|Spin kick|Drum solo|flurry|kick|drums
+spider-man-2099|mid|G|82|Talon slash|Paralyzing bite|slow|claw|bite
+black-suit-spider-man|mid|B|83|Black web punch|The suit takes over|rage|web|goo
+captain-carter|mid|T|65|Shield slam|Behind the shield|guard|shield|shieldup
+sylvie|mid|G|80|Sword strike|Enchanted|mind|sword|control
+he-who-remains|mid|S|50|TemPad trick|Already saw it|hide|portal|timewarp
+spider-man-noir|street|B|74|Revolver shot|Out of the dark|hide|pistol|webs
+ronin|street|G|77|Katana cut|Nothing left to lose|finish|katana|sword
+alligator-loki|street|T|40|Chomp|Bites your hand off|weak|bite|gator
+throg|street|B|74|Tiny hammer|Frog of Thunder|chain|tink|croak
+my4yq6da3b6h|mid|T|58|Sonic spears|Energy shields|guard|spear|shieldup`.split('\n').map(l => { const [id, ...k] = l.split('|'); return [id, k]; }));
 const TIERS = {god: ['God', 200, 40], heavy: ['Heavy', 150, 31], mid: ['Mid', 110, 24], street: ['Street', 80, 18]};   // name, health, power
 const BUILD = {T: [1.25, .85], G: [.82, 1.2], S: [1.25, .9], B: [1, 1]};
 const TEAM = 5, ROUNDS = 10;
@@ -161,9 +207,9 @@ const MOVES = {
 };
 // Items: what they do, and who has used them in the comics (Vision’s hammer moment is from the movies). Anything he adds himself works for anyone.
 const GEAR = {
-  mjolnir: ['bolt', 'thor captain-america storm vision loki black-widow'],
-  'infinity-gauntlet': ['snap', 'thanos nebula adam-warlock gamora iron-man captain-america hulk black-panther mister-fantastic doctor-doom deadpool'],
-  'cosmic-cube': ['wish', 'red-skull thanos namor captain-america doctor-doom adam-warlock deadpool winter-soldier maria-hill aim'],
+  mjolnir: ['bolt', 'thor captain-america storm vision loki black-widow mighty-thor king-thor throg hydra-supreme'],
+  'infinity-gauntlet': ['snap', 'thanos nebula adam-warlock gamora iron-man captain-america hulk black-panther mister-fantastic doctor-doom deadpool infinity-ultron'],
+  'cosmic-cube': ['wish', 'red-skull thanos namor captain-america doctor-doom adam-warlock deadpool winter-soldier maria-hill aim hydra-supreme'],
   darkhold: ['curse', 'scarlet-witch doctor-strange doctor-doom iron-man wasp spider-man'],
   'muramasa-blade': ['sever', 'wolverine cyclops the-hand'],
   'ultimate-nullifier': ['nullify', 'galactus mister-fantastic human-torch silver-surfer captain-america star-lord'],

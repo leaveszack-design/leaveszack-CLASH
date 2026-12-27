@@ -11,6 +11,7 @@ const full_ = {fighters: shelf('fighters').map(c => ({...pick(c, 'id', 'name', '
 fs.writeFileSync('fn/deck.js', `// His roster, as of the last build.\nexport const DECK = ${JSON.stringify({fighters: full_.fighters.map(c => pick(c, 'id', 'name', 'tag', 'tier')), items: full_.items.map(c => pick(c, 'id', 'name')), places: full_.places.map(c => pick(c, 'id'))})};\n`);
 console.log('rules:', names.length, 'names. deck:', full_.fighters.length, full_.items.length, full_.places.length);
 if (!fs.existsSync('online.js')) process.exit();
+fs.copyFileSync('/home/claude/clash/sounds.mp3', 'page/sounds.mp3');
 
 // ---- the page: whatever online.js uses out of CLASH, and whatever that uses in turn
 const own = fs.readFileSync('online.js', 'utf8'), ids = node => { const out = new Set(); full(node, n => { if (n.type === 'Identifier') out.add(n.name); }); return out; };

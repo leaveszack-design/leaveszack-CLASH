@@ -39,7 +39,7 @@ async function run() {
     for (let k = 0; finger && k < 20; k++) await pause(50);   // never swap the screen out from under a tap
     const m = queue.shift(), old = G?.step, field = document.querySelector('.arena');
     if (!me || m.v <= v) continue;
-    if (m.v === v + 1 && G?.B && field && !document.hidden) for (const x of m.g.turns) await show(x.from, x.item ? thing(x.item).name : x.code === 'hit' ? '' : G.B.units[x.from].special, x.t, x.out);
+    if (m.v === v + 1 && G?.B && field && !document.hidden) for (const x of m.g.turns) await show(x.from, x, x.t, x.out);
     if (!me) break;                                           // left while it played
     G = m.g; v = m.v; heard = m.at; chosen = {code: 'hit'}; mySeat = G.players.findIndex(p => p.id === me.me);
     if (mySeat < 0) { forget(me.left ? '' : 'You were taken off that game.'); break; }
@@ -49,7 +49,8 @@ async function run() {
     if (old && G.say) toast(G.say);
     if (old !== G.step) scrollTo(0, 0);
     draw(old !== G.step);
-    if (G.step === 'done' && old === 'battle') { board_(); if (G.winner != null) reveal({kind: 'mvp', ids: [G.best], side: G.winner, word: 'MVP', sub: () => `${player(G.winner)}’s team`, line: `<b>${esc(player(G.winner))} wins</b>`, from: 'g-go'}); }
+    if (G.step === 'battle' && old) old !== 'battle' ? sound('start', .6) : G.B.now != null && may(G.B.units[G.B.now].p) && sound('turn', .2);
+    if (G.step === 'done' && old === 'battle') { board_(); if (G.winner != null) sound(G.winner === mySeat ? 'win' : 'lose'); if (G.winner != null) reveal({kind: 'mvp', ids: [G.best], side: G.winner, word: 'MVP', sub: () => `${player(G.winner)}’s team`, line: `<b>${esc(player(G.winner))} wins</b>`, from: 'g-go'}); }
   }
   playing = false;
 }
@@ -83,7 +84,7 @@ const home = () => `<header class="head"><h1 class="logo">CLASH<i></i></h1>${not
 ${me ? '<button class="go wide" id="resume" data-do="resume">Back to your game</button>' : ''}<label for="nm">Your name</label><input id="nm" maxlength="24" autocomplete="off" value="${esc($('nm')?.value ?? kept('name') ?? '')}" placeholder="Same one every time, so your wins add up">
 ${link ? `<button class="go wide" id="joinLink" data-do="join" data-game="${link}">Join ${esc(host) || 'the game'}</button><button class="quiet" data-do="unlink">Start your own instead</button>` : `<button class="${me ? '' : 'go '}wide" id="host" data-do="host">Start a game</button><label for="cd">Got a code from a friend?</label><div class="nm"><input id="cd" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Four letters" value="${esc($('cd')?.value ?? '')}"><button id="joinCode" data-do="join">Join</button></div>`}
 <h2>Leaderboard</h2><div id="board">${winners()}</div>
-<button class="wide" id="toTiers" data-do="go" data-to="tiers">See the cards and power tiers</button>`;
+<button class="wide" id="toTiers" data-do="go" data-to="tiers">See the cards and power tiers</button><p class="small" style="margin-top:28px">Emblems adapted from icons by Lorc, Delapouite and contributors at <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a>, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>.</p>`;
 steps.names = () => `<section class="big" style="padding-top:5vh"><p class="lab">Your code</p><h2 class="code">${esc(me.game)}</h2><p>Send your friends the link, or read them the code.</p></section><button class="${G.players.length > 1 ? '' : 'go '}wide" style="margin-top:0" id="share1" data-do="share">Send the link</button>
 <h2>Who’s in (${G.players.length} of 4)</h2>${G.players.map((p, i) => `<div class="nm ${SIDE[i]}"><p>${esc(p.name)}${i === mySeat ? '<small>You</small>' : ''}</p>${mySeat === 0 && i ? `<button class="icon" data-do="cutPlayer" data-p="${i}" aria-label="Remove ${esc(p.name)}">${ICON.cut}</button>` : ''}</div>`).join('')}
 <button class="go wide" id="g-go" data-do="rollFormat" ${G.players.length > 1 ? '' : 'disabled'}>${G.players.length > 1 ? 'See what we’re playing' : 'Waiting for someone to join'}</button><button class="quiet" data-do="leave">Leave</button>`;
@@ -130,6 +131,7 @@ const acts = {
   noTrade() { send('pass'); },
   vote(d) { send('vote', {id: d.id}); },
   move(d) { chosen = {code: d.code, item: d.item}; draw(); },
+  hush(d, b) { flipSound(b); },
   strike(d) { if (!playing) send('strike', {code: chosen.code, item: chosen.item, t: d.i == null ? null : +d.i}); },
   nudge() { send('nudge'); },
   rematch() { send('again'); },
@@ -137,7 +139,7 @@ const acts = {
   back() { $('sheet').close(); },
   endReveal() { $('reveal').close(); },
 };
-document.addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (b) acts[b.dataset.do](b.dataset, b); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-do]'); wake(); if (b) acts[b.dataset.do](b.dataset, b); });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('#cd')) $('joinCode').click(); });
 $('sheet').addEventListener('close', () => { sheet = null; });
 $('reveal').addEventListener('close', e => { e.target.innerHTML = ''; });
