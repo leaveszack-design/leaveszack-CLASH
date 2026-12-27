@@ -3,224 +3,224 @@
 
 // Everyone's card: power tier, build, speed, basic move, special move, what the special does, and what the two moves sound like.
 // Build: T is tough, G hits hard but breaks, S helps the team, B is in between. First pass, from the comics; a tier picked in the app wins over the one here.
-const KIT = Object.fromEntries(`ant-man|mid|B|64|Shrinking punch|Giant-Man stomp|stun|shrink|stomp
-black-panther|mid|B|74|Vibranium claws|Kinetic burst|chain|claw|shockwave
-black-widow|street|G|76|Stinger shot|Widow’s Bite|stun|blaster|zap
-captain-america|mid|T|66|Shield throw|Avengers Assemble|rally|shield|assemble
-captain-marvel|heavy|B|80|Photon blast|Going Binary|big|photon|cosmic
-falcon|street|B|72|Wing strike|Redwing|pierce|wings|missiles
-hawkeye|street|G|70|Quick arrow|Exploding arrow|chain|arrow|boomarrow
-hulk|god|T|40|Smash|Madder and madder|rage|smash|rage
-iron-man|heavy|B|68|Repulsor|Unibeam|pierce|repulsor|unibeam
-quicksilver|mid|G|99|Speed punch|Blur|flurry|zip|blur
-scarlet-witch|god|G|58|Hex bolt|Chaos wave|all|hex|chaos
-sentry|god|B|72|Sun punch|Million Exploding Suns|big|punch|boom
-spider-man|mid|B|85|Web punch|Webbed up|stun|web|webs
-thor|god|B|62|Hammer throw|Chain lightning|all|hammer|storm
-vision|heavy|B|60|Solar beam|Phase strike|pierce|beam|glitch
-war-machine|heavy|B|48|Shoulder cannon|Everything at once|wild|cannon|missiles
-wasp|mid|G|82|Stinger blast|Gone tiny|hide|blaster|shrink
-daredevil|street|B|78|Billy club|Radar sense|hide|staff|sonar
-doctor-strange|god|G|56|Mystic bolt|Crimson Bands|stun|mystic|chains
-silver-surfer|god|B|95|Cosmic bolt|Power Cosmic|chain|photon|cosmic
-human-torch|heavy|G|77|Fireball|Nova Flame|burn|fire|inferno
-invisible-woman|heavy|S|54|Force push|Force field|guard|shockwave|shieldup
-mister-fantastic|mid|T|50|Stretch punch|Tied in knots|slow|stretch|goo
-the-thing|heavy|T|34|Rocky punch|Clobberin’ Time|big|rock|smash
-adam-warlock|god|B|71|Cosmic punch|Cocoon|raise|photon|wish
-blurp|street|T|44|Nibble|Eats everything|drain|bite|devour
-cosmo|mid|S|59|Mind shove|Moved with her mind|guard|mind|bark
-drax|heavy|T|42|Knife slash|The Destroyer|rage|knife|rage
-gamora|mid|G|81|Sword slash|Deadliest in the galaxy|finish|sword|katana
-groot|heavy|T|30|Branch smash|I am Groot|wall|groot|grow
-kraglin|street|B|52|Blaster shot|Whistling arrow|chain|blaster|yaka
-mantis|mid|S|51|Quick kick|Go to sleep|stun|kick|mind
-nebula|mid|B|65|Baton strike|Rebuilt|rage|staff|servo
-phyla-vell|heavy|B|67|Energy blast|Quantum burst|all|photon|shockwave
-rocket|mid|G|73|Blaster shot|The big gun|pierce|blaster|cannon
-star-lord|mid|B|69|Element guns|Dance-off|weak|blaster|funk
-yondu|mid|B|63|Blaster shot|Yaka arrow|wild|blaster|yaka
-namor|heavy|B|61|Trident|Tidal wave|all|spear|wave
-original-human-torch|heavy|B|57|Flame burst|Inferno|burn|fire|inferno
-spitfire|mid|G|93|Quick jab|Blitz|flurry|zip|blur
-union-jack|street|B|60|Pistol shot|Silver dagger|finish|pistol|knife
-winter-soldier|street|B|75|Metal punch|One shot|pierce|steel|sniper
-ghost-rider|heavy|B|58|Chain whip|Penance Stare|weak|chains|curse
-iron-fist|street|B|80|Kung fu strike|The Iron Fist|big|jab|chi
-luke-cage|street|T|39|Haymaker|Unbreakable|wall|punch|steel
-moon-knight|street|B|68|Crescent dart|Fist of Khonshu|flurry|knife|flurry
-punisher|street|G|55|Rifle burst|No mercy|wild|rifle|shotgun
-venom|heavy|T|56|Symbiote slam|We are hungry|drain|goo|devour
-angel|mid|G|84|Diving strike|Metal wings|chain|wings|sword
-beast|mid|B|70|Claw swipe|Doctor McCoy|heal|claw|heal
-colossus|heavy|T|36|Steel punch|Fastball Special|big|steel|smash
-cyclops|mid|B|62|Optic blast|Visor off|all|beam|unibeam
-deadpool|mid|B|79|Katana slash|Maximum effort|flurry|katana|twoguns
-gambit|mid|G|74|Bo staff|52 pickup|wild|staff|cards
-iceman|heavy|B|53|Ice shard|Deep freeze|slow|ice|freeze
-jean-grey|god|G|64|Mind blast|Phoenix fire|burn|mind|phoenix
-nightcrawler|mid|G|90|Sword slash|Bamf|hide|sword|bamf
-professor-x|heavy|S|45|Mind blast|Mind control|mind|mind|control
-rogue|heavy|B|55|Power punch|Borrowed powers|copy|punch|borrow
-storm|heavy|B|70|Wind gust|Lightning strike|chain|wind|lightning
-wolverine|mid|B|71|Claw slash|Berserker rage|rage|metalclaw|rage
-abomination|heavy|T|38|Slam|Gamma crush|big|smash|stomp
-apocalypse|god|T|43|Energy blast|Only the strong survive|finish|beam|quake
-baron-zemo|street|B|61|Sword cut|Turned on each other|mind|sword|control
-bullseye|street|G|73|Thrown knife|Never misses|pierce|knife|arrow
-carnage|heavy|G|66|Tendril slash|Maximum Carnage|wild|whip|roar
-doctor-doom|heavy|B|54|Gauntlet blast|Kneel before Doom|weak|repulsor|hex
-doctor-octopus|mid|B|57|Tentacle strike|Four arms at once|flurry|servo|scrap
-dormammu|god|B|47|Dark flame|Dark Dimension|burn|fire|curse
-galactus|god|T|25|Cosmic ray|Devour|drain|cosmic|devour
-green-goblin|mid|G|76|Glider slash|Pumpkin bombs|chain|sword|bombs
-hela|god|G|65|Necroblades|Queen of the dead|raise|katana|necro
-juggernaut|heavy|T|32|Shoulder charge|Unstoppable|pierce|stomp|smash
-kang|heavy|B|69|Future blast|Time loop|slow|photon|timewarp
-killmonger|mid|B|72|Blade strike|Burn it all|finish|knife|inferno
-kingpin|street|T|35|Crushing punch|My city|rally|punch|march
-loki|heavy|G|75|Dagger throw|Scepter|mind|knife|control
-magneto|heavy|B|49|Metal storm|Master of magnetism|stun|steel|scrap
-mister-sinister|mid|B|58|Energy beam|Gene theft|drain|beam|gas
-mystique|mid|G|75|Pistol shot|Shapeshift|copy|pistol|borrow
-red-skull|mid|B|52|Pistol shot|Dust of Death|burn|pistol|gas
-sabretooth|mid|B|68|Claw swipe|Fresh meat|drain|claw|bite
-thanos|god|T|46|Titan punch|The Mad Titan|big|smash|quake
-ultron|heavy|B|63|Energy blast|Encephalo-beam|stun|photon|robot
-nick-fury|street|S|62|Pistol shot|Helicarrier strike|all|pistol|jets
-maria-hill|street|B|64|Pistol shot|On my mark|rally|pistol|march
-phil-coulson|street|S|56|Stun gun|Energy shield|guard|zap|shieldup
-melinda-may|street|B|79|Spinning kick|The Cavalry|flurry|kick|flurry
-quake|heavy|B|65|Shockwave|Earthquake|all|shockwave|quake
-fitz|street|S|48|Drone zap|Night-night gun|stun|zap|blaster
-simmons|street|S|50|Field scalpel|Antidote|cure|knife|gas
-mack|street|T|41|Shotgun blast|Shotgun-axe|big|shotgun|axe
-yo-yo|street|G|97|Quick punch|There and back|hide|zip|blur
-mockingbird|street|B|74|Staff strike|Twin staves|chain|staff|flurry
-lance-hunter|street|G|58|Pistol shot|Lucky shot|pierce|pistol|sniper
-sharon-carter|street|B|67|Pistol shot|Undercover|finish|pistol|knife
-aim|mid|S|45|Energy rifles|Mad science|weak|blaster|gas
-asgardian-warriors|heavy|T|46|Swords|Shield wall|guard|sword|shield
-atlantean-army|mid|B|55|Spears|The sea rises|all|spear|wave
-brood|mid|B|66|Stingers|Infection|burn|swarm|goo
-chitauri|mid|B|60|Energy staffs|The whole swarm|wild|blaster|swarm
-doombots|mid|T|44|Blasters|For Doom|wall|blaster|robot
-dora-milaje|mid|B|77|Spear strike|Wakanda forever|rally|spear|march
-frost-giants|heavy|T|33|Ice clubs|Frozen solid|slow|ice|freeze
-hydra|street|B|51|Rifles|Two more take its place|raise|rifle|march
-iron-legion|mid|B|64|Repulsors|Air strike|all|repulsor|jets
-kree|mid|B|59|Blasters|The Accuser’s hammer|big|blaster|hammer
-nova-corps|mid|B|78|Nova blast|Blockade|stun|photon|shockwave
-outriders|mid|G|72|Claws|Swarm|flurry|claw|roar
-sentinels|heavy|T|37|Mega blast|Adapts to you|copy|unibeam|robot
-shield-agents|street|B|57|Rifles|Backup’s here|guard|rifle|march
-skrulls|mid|B|63|Blasters|Any face|copy|blaster|borrow
-the-hand|street|G|81|Shuriken|Ambush|finish|knife|bamf
-ultron-drones|mid|B|61|Blasters|Repair swarm|cure|blaster|servo
-kate-bishop|street|G|73|Quick draw|Trick arrows|wild|arrow|boomarrow
-wiccan|heavy|S|57|Lightning bolt|Say it till it’s true|cure|lightning|spell
-hulkling|heavy|T|51|Claw slash|Excelsior|big|claw|sword
-patriot|street|B|67|Throwing stars|First one in|rally|knife|assemble
-iron-lad|heavy|B|66|Armor blast|Rewind|raise|repulsor|timewarp
-stature|mid|T|45|Giant kick|Madder means bigger|rage|kick|grow
-speed|mid|G|98|Drive-by punch|Shake it apart|pierce|zip|boom
-young-vision|mid|B|59|Solar beam|Walks through walls|hide|beam|glitch
-kid-loki|mid|G|70|Dagger toss|Trust me|mind|knife|hex
-america-chavez|heavy|B|76|Flying punch|Star portal|stun|punch|portal
-marvel-boy|mid|B|83|Twin pistols|White run|flurry|twoguns|blur
-prodigy|street|S|54|Borrowed kung fu|Knows what you know|copy|kick|borrow
-ms-marvel|mid|B|61|Giant fist|Embiggen|big|stretch|grow
-ironheart|mid|B|67|Repulsor blast|Overload|chain|repulsor|shockwave
-the-void|god|B|58|Shadow tendrils|Nothing but a shadow|finish|goo|void
-god-emperor-doom|god|T|49|Wave of his hand|Doom is law|pierce|hex|necro
-dark-phoenix|god|B|57|Cosmic fire|Eats a star|drain|fire|phoenix
-onslaught|god|T|42|Psychic blast|Every mind at once|mind|mind|control
-infinity-ultron|god|B|63|Mind Stone beam|All six stones|wild|beam|cosmic
-world-breaker-hulk|god|T|36|Thunderclap|Breaks the world|all|shockwave|quake
-strange-supreme|god|G|55|Dark tentacles|Takes your power|copy|mystic|borrow
-king-thor|god|T|41|Necrosword|The last storm|chain|katana|storm
-god-of-stories|god|S|60|Green magic|Holds time together|cure|spell|wish
-maestro|heavy|T|37|Crushing fist|Trophy room|finish|smash|stomp
-red-hulk|heavy|T|35|Heat punch|Boiling over|burn|punch|inferno
-cosmic-ghost-rider|heavy|B|71|Hellfire shotgun|Cosmic hellfire|chain|shotgun|phoenix
-superior-iron-man|heavy|B|68|Liquid metal blade|Perfection for a price|weak|sword|glitch
-hulkbuster|heavy|T|39|Steel haymaker|Piston hammer|flurry|steel|pistons
-mighty-thor|heavy|B|67|Hammer strike|Mjolnir in pieces|wild|hammer|lightning
-the-maker|heavy|B|52|Stretched blade|A thousand years ahead|slow|stretch|timewarp
-hydra-supreme|heavy|T|62|Shield strike|Hail HYDRA|rally|shield|march
-white-vision|heavy|B|60|Cold beam|Diamond hard|wall|beam|steel
-red-goblin|heavy|G|72|Burning claws|Carnage bombs|burn|claw|bombs
-old-man-logan|mid|T|53|Claw slash|One last fight|finish|metalclaw|rage
-miles-morales|mid|B|84|Web kick|Venom blast|stun|web|lightning
-ghost-spider|mid|G|86|Spin kick|Drum solo|flurry|kick|drums
-spider-man-2099|mid|G|82|Talon slash|Paralyzing bite|slow|claw|bite
-black-suit-spider-man|mid|B|83|Black web punch|The suit takes over|rage|web|goo
-captain-carter|mid|T|65|Shield slam|Behind the shield|guard|shield|shieldup
-sylvie|mid|G|80|Sword strike|Enchanted|mind|sword|control
-he-who-remains|mid|S|50|TemPad trick|Already saw it|hide|portal|timewarp
-spider-man-noir|street|B|74|Revolver shot|Out of the dark|hide|pistol|webs
-ronin|street|G|77|Katana cut|Nothing left to lose|finish|katana|sword
-alligator-loki|street|T|40|Chomp|Bites your hand off|weak|bite|gator
-throg|street|B|74|Tiny hammer|Frog of Thunder|chain|tink|croak
-my4yq6da3b6h|mid|T|58|Sonic spears|Energy shields|guard|spear|shieldup
-shuri|mid|S|63|Gauntlet blast|Kimoyo beads|heal|repulsor|heal
-okoye|street|G|79|Spear sweep|Vibranium throw|pierce|staff|spear
-mbaku|mid|T|47|War club|Jabari battle cry|rally|smash|roar
-nakia|street|G|77|Ring blades|Deep cover|hide|knife|zip
-wkabi|street|T|52|Border axe|War rhino|chain|axe|stomp
-odin|god|T|44|Gungnir|Takes your powers away|weak|spear|curse
-valkyrie|heavy|G|73|Dragonfang|Ride of the Valkyries|flurry|sword|wings
-lady-sif|mid|B|69|Sword and shield|Goddess of war|big|sword|shield
-heimdall|heavy|T|54|Hofund|Sees everything|pierce|sword|portal
-beta-ray-bill|heavy|T|61|Stormbreaker|Worthy too|chain|hammer|storm
-jane-foster|street|S|51|Science gear|Doctor Foster|heal|zap|heal
-yelena-belova|street|G|81|Twin batons|Widow’s dive|flurry|staff|kick
-red-guardian|mid|T|44|Shield bash|Old war story|rally|shield|march
-us-agent|mid|B|63|Shield slam|By any means|finish|shield|smash
-ghost|mid|G|75|Phase punch|Out of phase|hide|glitch|void
-taskmaster|street|B|72|Stolen moves|Seen it once|copy|shield|borrow
-thunderbolt-ross|street|T|39|Service pistol|Calls in the army|wild|pistol|rifle
-ikaris|heavy|G|79|Eye beams|Dive from orbit|big|beam|unibeam
-sersi|mid|S|53|Matter shift|Turned to petals|stun|mystic|spell
-thena|heavy|G|83|Cosmic blade|Lost in battle|rage|sword|rage
-gilgamesh|heavy|T|42|Cosmic fists|Nobody gets past|wall|smash|steel
-makkari|mid|G|99|Speed punch|Sonic boom|chain|zip|boom
-druig|mid|S|56|Mind push|Everybody stop|mind|mind|control
-black-bolt|god|B|65|Electron punch|One word|all|zap|shockwave
-medusa|mid|B|71|Hair whip|Wrapped up|stun|whip|stretch
-karnak|street|G|78|Precise strike|Finds the flaw|pierce|jab|crunch
-gorgon|mid|T|46|Hoof kick|Seismic stomp|slow|kick|quake
-lockjaw|mid|T|59|Chomp|Fetch|raise|bite|bark
-crystal|heavy|S|60|Fire and wind|All four elements|wild|fire|storm
-corvus-glaive|mid|G|74|Glaive slash|Won’t stay dead|rage|spear|metalclaw
-proxima-midnight|mid|B|76|Spear thrust|Black light|burn|spear|cosmic
-ebony-maw|heavy|S|55|Telekinesis|Talks you into it|mind|rock|control
-cull-obsidian|heavy|T|38|Chain hammer|Berserk swing|big|chains|axe
-supergiant|mid|S|58|Mind drain|Eats your thoughts|drain|mind|devour
-mysterio|street|S|57|Gas bomb|None of it is real|hide|gas|glitch
-sandman|heavy|T|45|Sand fist|Sandstorm|all|smash|wind
-electro|heavy|B|77|Electric bolt|Blackout|stun|zap|lightning
-vulture|street|G|76|Wing blades|Drops you from the sky|big|wings|jets
-kraven|street|B|73|Hunting knife|The last hunt|finish|knife|rifle
-rhino|heavy|T|36|Horn toss|Full charge|slow|smash|stomp
-cable|heavy|B|59|Plasma rifle|Back a few seconds|cure|rifle|timewarp
-domino|street|G|75|Twin pistols|Lucky day|wild|twoguns|cards
-psylocke|mid|G|80|Katana|Psychic knife|stun|katana|mind
-x-23|mid|G|85|Foot claw|Trigger scent|rage|metalclaw|rage
-bishop|mid|T|57|Plasma gun|Sends it back|drain|blaster|photon
-blade|mid|G|82|Silver sword|Daywalker|finish|sword|katana
-man-thing|heavy|T|33|Swamp fist|Burns the fearful|burn|goo|sizzle
-werewolf-by-night|mid|B|79|Claw swipe|Full moon|flurry|claw|roar
-elsa-bloodstone|street|G|74|Shotgun|Monster hunter|finish|shotgun|sniper
-morbius|mid|B|78|Claws|Blood drain|drain|claw|bite
-knull|god|B|53|All-Black|King in Black|drain|katana|goo
-gorr|god|G|61|Shadow blade|Kills gods|finish|sword|necro
-mephisto|god|S|48|Hellfire|Makes you a deal|mind|fire|hex
-ego|god|T|29|Tendrils of light|The Expansion|all|beam|quake
-surtur|god|T|34|Twilight Sword|Ragnarok|wild|fire|inferno
-ronan|heavy|T|49|Universal Weapon|Judgment|weak|hammer|curse
-odinforce-thor|god|B|67|Thunder fist|The Allfather’s storm|all|lightning|storm
-worthy-captain-america|heavy|B|66|Shield and hammer|Mjolnir answers|chain|shield|storm`.split('\n').map(l => { const [id, ...k] = l.split('|'); return [id, k]; }));
+const KIT = Object.fromEntries(`ant-man|mid|B|64|Shrinking punch|Giant-Man stomp|stun
+black-panther|mid|B|74|Vibranium claws|Kinetic burst|chain
+black-widow|street|G|76|Stinger shot|Widow’s Bite|stun
+captain-america|mid|T|66|Shield throw|Avengers Assemble|rally
+captain-marvel|heavy|B|80|Photon blast|Going Binary|big
+falcon|street|B|72|Wing strike|Redwing|pierce
+hawkeye|street|G|70|Quick arrow|Exploding arrow|chain
+hulk|god|T|40|Smash|Madder and madder|rage
+iron-man|heavy|B|68|Repulsor|Unibeam|pierce
+quicksilver|mid|G|99|Speed punch|Blur|flurry
+scarlet-witch|god|G|58|Hex bolt|Chaos wave|all
+sentry|god|B|72|Sun punch|Million Exploding Suns|big
+spider-man|mid|B|85|Web punch|Webbed up|stun
+thor|god|B|62|Hammer throw|Chain lightning|all
+vision|heavy|B|60|Solar beam|Phase strike|pierce
+war-machine|heavy|B|48|Shoulder cannon|Everything at once|wild
+wasp|mid|G|82|Stinger blast|Gone tiny|hide
+daredevil|street|B|78|Billy club|Radar sense|hide
+doctor-strange|god|G|56|Mystic bolt|Crimson Bands|stun
+silver-surfer|god|B|95|Cosmic bolt|Power Cosmic|chain
+human-torch|heavy|G|77|Fireball|Nova Flame|burn
+invisible-woman|heavy|S|54|Force push|Force field|guard
+mister-fantastic|mid|T|50|Stretch punch|Tied in knots|slow
+the-thing|heavy|T|34|Rocky punch|Clobberin’ Time|big
+adam-warlock|god|B|71|Cosmic punch|Cocoon|raise
+blurp|street|T|44|Nibble|Eats everything|drain
+cosmo|mid|S|59|Mind shove|Moved with her mind|guard
+drax|heavy|T|42|Knife slash|The Destroyer|rage
+gamora|mid|G|81|Sword slash|Deadliest in the galaxy|finish
+groot|heavy|T|30|Branch smash|I am Groot|wall
+kraglin|street|B|52|Blaster shot|Whistling arrow|chain
+mantis|mid|S|51|Quick kick|Go to sleep|stun
+nebula|mid|B|65|Baton strike|Rebuilt|rage
+phyla-vell|heavy|B|67|Energy blast|Quantum burst|all
+rocket|mid|G|73|Blaster shot|The big gun|pierce
+star-lord|mid|B|69|Element guns|Dance-off|weak
+yondu|mid|B|63|Blaster shot|Yaka arrow|wild
+namor|heavy|B|61|Trident|Tidal wave|all
+original-human-torch|heavy|B|57|Flame burst|Inferno|burn
+spitfire|mid|G|93|Quick jab|Blitz|flurry
+union-jack|street|B|60|Pistol shot|Silver dagger|finish
+winter-soldier|street|B|75|Metal punch|One shot|pierce
+ghost-rider|heavy|B|58|Chain whip|Penance Stare|weak
+iron-fist|street|B|80|Kung fu strike|The Iron Fist|big
+luke-cage|street|T|39|Haymaker|Unbreakable|wall
+moon-knight|street|B|68|Crescent dart|Fist of Khonshu|flurry
+punisher|street|G|55|Rifle burst|No mercy|wild
+venom|heavy|T|56|Symbiote slam|We are hungry|drain
+angel|mid|G|84|Diving strike|Metal wings|chain
+beast|mid|B|70|Claw swipe|Doctor McCoy|heal
+colossus|heavy|T|36|Steel punch|Fastball Special|big
+cyclops|mid|B|62|Optic blast|Visor off|all
+deadpool|mid|B|79|Katana slash|Maximum effort|flurry
+gambit|mid|G|74|Bo staff|52 pickup|wild
+iceman|heavy|B|53|Ice shard|Deep freeze|slow
+jean-grey|god|G|64|Mind blast|Phoenix fire|burn
+nightcrawler|mid|G|90|Sword slash|Bamf|hide
+professor-x|heavy|S|45|Mind blast|Mind control|mind
+rogue|heavy|B|55|Power punch|Borrowed powers|copy
+storm|heavy|B|70|Wind gust|Lightning strike|chain
+wolverine|mid|B|71|Claw slash|Berserker rage|rage
+abomination|heavy|T|38|Slam|Gamma crush|big
+apocalypse|god|T|43|Energy blast|Only the strong survive|finish
+baron-zemo|street|B|61|Sword cut|Turned on each other|mind
+bullseye|street|G|73|Thrown knife|Never misses|pierce
+carnage|heavy|G|66|Tendril slash|Maximum Carnage|wild
+doctor-doom|heavy|B|54|Gauntlet blast|Kneel before Doom|weak
+doctor-octopus|mid|B|57|Tentacle strike|Four arms at once|flurry
+dormammu|god|B|47|Dark flame|Dark Dimension|burn
+galactus|god|T|25|Cosmic ray|Devour|drain
+green-goblin|mid|G|76|Glider slash|Pumpkin bombs|chain
+hela|god|G|65|Necroblades|Queen of the dead|raise
+juggernaut|heavy|T|32|Shoulder charge|Unstoppable|pierce
+kang|heavy|B|69|Future blast|Time loop|slow
+killmonger|mid|B|72|Blade strike|Burn it all|finish
+kingpin|street|T|35|Crushing punch|My city|rally
+loki|heavy|G|75|Dagger throw|Scepter|mind
+magneto|heavy|B|49|Metal storm|Master of magnetism|stun
+mister-sinister|mid|B|58|Energy beam|Gene theft|drain
+mystique|mid|G|75|Pistol shot|Shapeshift|copy
+red-skull|mid|B|52|Pistol shot|Dust of Death|burn
+sabretooth|mid|B|68|Claw swipe|Fresh meat|drain
+thanos|god|T|46|Titan punch|The Mad Titan|big
+ultron|heavy|B|63|Energy blast|Encephalo-beam|stun
+nick-fury|street|S|62|Pistol shot|Helicarrier strike|all
+maria-hill|street|B|64|Pistol shot|On my mark|rally
+phil-coulson|street|S|56|Stun gun|Energy shield|guard
+melinda-may|street|B|79|Spinning kick|The Cavalry|flurry
+quake|heavy|B|65|Shockwave|Earthquake|all
+fitz|street|S|48|Drone zap|Night-night gun|stun
+simmons|street|S|50|Field scalpel|Antidote|cure
+mack|street|T|41|Shotgun blast|Shotgun-axe|big
+yo-yo|street|G|97|Quick punch|There and back|hide
+mockingbird|street|B|74|Staff strike|Twin staves|chain
+lance-hunter|street|G|58|Pistol shot|Lucky shot|pierce
+sharon-carter|street|B|67|Pistol shot|Undercover|finish
+aim|mid|S|45|Energy rifles|Mad science|weak
+asgardian-warriors|heavy|T|46|Swords|Shield wall|guard
+atlantean-army|mid|B|55|Spears|The sea rises|all
+brood|mid|B|66|Stingers|Infection|burn
+chitauri|mid|B|60|Energy staffs|The whole swarm|wild
+doombots|mid|T|44|Blasters|For Doom|wall
+dora-milaje|mid|B|77|Spear strike|Wakanda forever|rally
+frost-giants|heavy|T|33|Ice clubs|Frozen solid|slow
+hydra|street|B|51|Rifles|Two more take its place|raise
+iron-legion|mid|B|64|Repulsors|Air strike|all
+kree|mid|B|59|Blasters|The Accuser’s hammer|big
+nova-corps|mid|B|78|Nova blast|Blockade|stun
+outriders|mid|G|72|Claws|Swarm|flurry
+sentinels|heavy|T|37|Mega blast|Adapts to you|copy
+shield-agents|street|B|57|Rifles|Backup’s here|guard
+skrulls|mid|B|63|Blasters|Any face|copy
+the-hand|street|G|81|Shuriken|Ambush|finish
+ultron-drones|mid|B|61|Blasters|Repair swarm|cure
+kate-bishop|street|G|73|Quick draw|Trick arrows|wild
+wiccan|heavy|S|57|Lightning bolt|Say it till it’s true|cure
+hulkling|heavy|T|51|Claw slash|Excelsior|big
+patriot|street|B|67|Throwing stars|First one in|rally
+iron-lad|heavy|B|66|Armor blast|Rewind|raise
+stature|mid|T|45|Giant kick|Madder means bigger|rage
+speed|mid|G|98|Drive-by punch|Shake it apart|pierce
+young-vision|mid|B|59|Solar beam|Walks through walls|hide
+kid-loki|mid|G|70|Dagger toss|Trust me|mind
+america-chavez|heavy|B|76|Flying punch|Star portal|stun
+marvel-boy|mid|B|83|Twin pistols|White run|flurry
+prodigy|street|S|54|Borrowed kung fu|Knows what you know|copy
+ms-marvel|mid|B|61|Giant fist|Embiggen|big
+ironheart|mid|B|67|Repulsor blast|Overload|chain
+the-void|god|B|58|Shadow tendrils|Nothing but a shadow|finish
+god-emperor-doom|god|T|49|Wave of his hand|Doom is law|pierce
+dark-phoenix|god|B|57|Cosmic fire|Eats a star|drain
+onslaught|god|T|42|Psychic blast|Every mind at once|mind
+infinity-ultron|god|B|63|Mind Stone beam|All six stones|wild
+world-breaker-hulk|god|T|36|Thunderclap|Breaks the world|all
+strange-supreme|god|G|55|Dark tentacles|Takes your power|copy
+king-thor|god|T|41|Necrosword|The last storm|chain
+god-of-stories|god|S|60|Green magic|Holds time together|cure
+maestro|heavy|T|37|Crushing fist|Trophy room|finish
+red-hulk|heavy|T|35|Heat punch|Boiling over|burn
+cosmic-ghost-rider|heavy|B|71|Hellfire shotgun|Cosmic hellfire|chain
+superior-iron-man|heavy|B|68|Liquid metal blade|Perfection for a price|weak
+hulkbuster|heavy|T|39|Steel haymaker|Piston hammer|flurry
+mighty-thor|heavy|B|67|Hammer strike|Mjolnir in pieces|wild
+the-maker|heavy|B|52|Stretched blade|A thousand years ahead|slow
+hydra-supreme|heavy|T|62|Shield strike|Hail HYDRA|rally
+white-vision|heavy|B|60|Cold beam|Diamond hard|wall
+red-goblin|heavy|G|72|Burning claws|Carnage bombs|burn
+old-man-logan|mid|T|53|Claw slash|One last fight|finish
+miles-morales|mid|B|84|Web kick|Venom blast|stun
+ghost-spider|mid|G|86|Spin kick|Drum solo|flurry
+spider-man-2099|mid|G|82|Talon slash|Paralyzing bite|slow
+black-suit-spider-man|mid|B|83|Black web punch|The suit takes over|rage
+captain-carter|mid|T|65|Shield slam|Behind the shield|guard
+sylvie|mid|G|80|Sword strike|Enchanted|mind
+he-who-remains|mid|S|50|TemPad trick|Already saw it|hide
+spider-man-noir|street|B|74|Revolver shot|Out of the dark|hide
+ronin|street|G|77|Katana cut|Nothing left to lose|finish
+alligator-loki|street|T|40|Chomp|Bites your hand off|weak
+throg|street|B|74|Tiny hammer|Frog of Thunder|chain
+my4yq6da3b6h|mid|T|58|Sonic spears|Energy shields|guard
+shuri|mid|S|63|Gauntlet blast|Kimoyo beads|heal
+okoye|street|G|79|Spear sweep|Vibranium throw|pierce
+mbaku|mid|T|47|War club|Jabari battle cry|rally
+nakia|street|G|77|Ring blades|Deep cover|hide
+wkabi|street|T|52|Border axe|War rhino|chain
+odin|god|T|44|Gungnir|Takes your powers away|weak
+valkyrie|heavy|G|73|Dragonfang|Ride of the Valkyries|flurry
+lady-sif|mid|B|69|Sword and shield|Goddess of war|big
+heimdall|heavy|T|54|Hofund|Sees everything|pierce
+beta-ray-bill|heavy|T|61|Stormbreaker|Worthy too|chain
+jane-foster|street|S|51|Science gear|Doctor Foster|heal
+yelena-belova|street|G|81|Twin batons|Widow’s dive|flurry
+red-guardian|mid|T|44|Shield bash|Old war story|rally
+us-agent|mid|B|63|Shield slam|By any means|finish
+ghost|mid|G|75|Phase punch|Out of phase|hide
+taskmaster|street|B|72|Stolen moves|Seen it once|copy
+thunderbolt-ross|street|T|39|Service pistol|Calls in the army|wild
+ikaris|heavy|G|79|Eye beams|Dive from orbit|big
+sersi|mid|S|53|Matter shift|Turned to petals|stun
+thena|heavy|G|83|Cosmic blade|Lost in battle|rage
+gilgamesh|heavy|T|42|Cosmic fists|Nobody gets past|wall
+makkari|mid|G|99|Speed punch|Sonic boom|chain
+druig|mid|S|56|Mind push|Everybody stop|mind
+black-bolt|god|B|65|Electron punch|One word|all
+medusa|mid|B|71|Hair whip|Wrapped up|stun
+karnak|street|G|78|Precise strike|Finds the flaw|pierce
+gorgon|mid|T|46|Hoof kick|Seismic stomp|slow
+lockjaw|mid|T|59|Chomp|Fetch|raise
+crystal|heavy|S|60|Fire and wind|All four elements|wild
+corvus-glaive|mid|G|74|Glaive slash|Won’t stay dead|rage
+proxima-midnight|mid|B|76|Spear thrust|Black light|burn
+ebony-maw|heavy|S|55|Telekinesis|Talks you into it|mind
+cull-obsidian|heavy|T|38|Chain hammer|Berserk swing|big
+supergiant|mid|S|58|Mind drain|Eats your thoughts|drain
+mysterio|street|S|57|Gas bomb|None of it is real|hide
+sandman|heavy|T|45|Sand fist|Sandstorm|all
+electro|heavy|B|77|Electric bolt|Blackout|stun
+vulture|street|G|76|Wing blades|Drops you from the sky|big
+kraven|street|B|73|Hunting knife|The last hunt|finish
+rhino|heavy|T|36|Horn toss|Full charge|slow
+cable|heavy|B|59|Plasma rifle|Back a few seconds|cure
+domino|street|G|75|Twin pistols|Lucky day|wild
+psylocke|mid|G|80|Katana|Psychic knife|stun
+x-23|mid|G|85|Foot claw|Trigger scent|rage
+bishop|mid|T|57|Plasma gun|Sends it back|drain
+blade|mid|G|82|Silver sword|Daywalker|finish
+man-thing|heavy|T|33|Swamp fist|Burns the fearful|burn
+werewolf-by-night|mid|B|79|Claw swipe|Full moon|flurry
+elsa-bloodstone|street|G|74|Shotgun|Monster hunter|finish
+morbius|mid|B|78|Claws|Blood drain|drain
+knull|god|B|53|All-Black|King in Black|drain
+gorr|god|G|61|Shadow blade|Kills gods|finish
+mephisto|god|S|48|Hellfire|Makes you a deal|mind
+ego|god|T|29|Tendrils of light|The Expansion|all
+surtur|god|T|34|Twilight Sword|Ragnarok|wild
+ronan|heavy|T|49|Universal Weapon|Judgment|weak
+odinforce-thor|god|B|67|Thunder fist|The Allfather’s storm|all
+worthy-captain-america|heavy|B|66|Shield and hammer|Mjolnir answers|chain`.split('\n').map(l => { const [id, ...k] = l.split('|'); return [id, k]; }));
 const TIERS = {god: ['God', 200, 40], heavy: ['Heavy', 150, 31], mid: ['Mid', 110, 24], street: ['Street', 80, 18]};   // name, health, power
 const BUILD = {T: [1.25, .85], G: [.82, 1.2], S: [1.25, .9], B: [1, 1]};
 const TEAM = 5, ROUNDS = 10;
@@ -231,47 +231,54 @@ function cardOf(c) {
 }
 // What a move does. aim: who it is used on (foe, ally, or no one in particular). wait: which of their turns it's ready on. say: the words on the card, given the damage for a multiple of their power.
 const MOVES = {
-  hit: {aim: 'foe', wait: 0, say: n => `Hits one enemy for ${n(1)}.`},
-  big: {aim: 'foe', wait: 2, say: n => `Hits one enemy for ${n(2.1)}.`},
-  pierce: {aim: 'foe', wait: 2, say: n => `Hits one enemy for ${n(2)}. Shields, guards and hiding don’t help.`},
-  finish: {aim: 'foe', wait: 2, say: n => `Hits one enemy for ${n(1.5)}, or ${n(3)} if they’re under half health.`},
-  drain: {aim: 'foe', wait: 2, say: n => `Hits one enemy for ${n(1.6)} and heals by that much.`},
-  weak: {aim: 'foe', wait: 2, say: n => `Hits one enemy for ${n(1.5)}. They hit 40% softer for 2 turns.`},
-  slow: {aim: 'foe', wait: 2, say: n => `Hits one enemy for ${n(1.8)}. They go last for 2 rounds.`},
-  burn: {aim: 'foe', wait: 2, say: n => `Hits one enemy for ${n(1.1)}, then ${n(.55)} at the start of their next 3 turns.`},
-  stun: {aim: 'foe', wait: 3, say: n => `Hits one enemy for ${n(1.5)}. They miss their next turn.`},
-  chain: {aim: 'foe', wait: 2, say: n => `Hits one enemy for ${n(1.3)} and the ones beside them for ${n(.7)}.`},
-  all: {aim: 'foe', wait: 3, say: n => `Hits a whole team for ${n(1)} each.`},
-  wild: {aim: 'foe', wait: 3, say: n => `Six hits of ${n(.75)}, spread at random over a team.`},
-  flurry: {aim: 'foe', wait: 2, say: n => `Three fast hits of ${n(.8)} on one enemy.`},
-  mind: {aim: 'foe', wait: 3, say: () => 'Makes an enemy hit their own weakest teammate, more than twice as hard as normal.'},
-  copy: {aim: 'foe', wait: 3, say: () => 'Uses an enemy’s special as if it were their own.'},
-  heal: {aim: 'ally', wait: 2, say: () => 'Heals one teammate for 70% of their health.'},
-  cure: {aim: '', wait: 3, say: () => 'Heals the whole team for 30% of their health.'},
-  guard: {aim: '', wait: 3, say: n => `Puts a shield of ${n(1.5)} on the whole team.`},
-  rally: {aim: '', wait: 3, say: () => 'The whole team hits 80% harder on their next attack.'},
-  wall: {aim: '', wait: 2, say: n => `Takes a shield of ${n(3)}. Until their next turn, enemies have to go through them.`},
-  rage: {aim: '', wait: 2, say: () => 'Heals 30% of their health. Their next 2 attacks hit twice as hard.'},
-  hide: {aim: '', wait: 2, say: () => 'Can’t be hit until their next turn. Their next attack hits for double and a half.'},
-  raise: {aim: '', wait: 3, say: () => 'Brings back a fallen teammate at half health. If no one’s down, heals the team a little.'},
+  hit: {aim: 'foe', wait: 0},
+  big: {aim: 'foe', wait: 2},
+  pierce: {aim: 'foe', wait: 2},
+  finish: {aim: 'foe', wait: 2},
+  drain: {aim: 'foe', wait: 2},
+  weak: {aim: 'foe', wait: 2},
+  slow: {aim: 'foe', wait: 2},
+  burn: {aim: 'foe', wait: 2},
+  stun: {aim: 'foe', wait: 3},
+  chain: {aim: 'foe', wait: 2},
+  all: {aim: 'foe', wait: 3},
+  wild: {aim: 'foe', wait: 3},
+  flurry: {aim: 'foe', wait: 2},
+  mind: {aim: 'foe', wait: 3},
+  copy: {aim: 'foe', wait: 3},
+  heal: {aim: 'ally', wait: 2},
+  cure: {aim: '', wait: 3},
+  guard: {aim: '', wait: 3},
+  rally: {aim: '', wait: 3},
+  wall: {aim: '', wait: 2},
+  rage: {aim: '', wait: 2},
+  hide: {aim: '', wait: 2},
+  raise: {aim: '', wait: 3},
+  // team-ups: both of them at once, so the power here is both people's added up
+  crush: {aim: 'foe'},
+  breach: {aim: 'foe'},
+  pin: {aim: 'foe'},
+  sweep: {aim: 'foe'},
+  barrage: {aim: 'foe'},
+  rescue: {aim: 'foe'},
   // items: one use in a battle
-  bolt: {aim: 'foe', say: () => 'Lightning hits one enemy for 80 and the rest of their team for 20.'},
-  snap: {aim: 'foe', say: () => 'Wipes out one enemy. It costs whoever snaps half their full health, even if that kills them.'},
-  wish: {aim: '', say: () => 'Heals the whole team for half their health and clears anything bad on them.'},
-  curse: {aim: 'foe', say: () => 'A whole team burns for 10 a turn for 3 turns and hits 40% softer for 2. The reader loses a fifth of their health.'},
-  sever: {aim: 'foe', say: () => 'Cuts one enemy for 110, through anything. They can’t be healed for the rest of the battle.'},
-  nullify: {aim: 'foe', say: () => 'Erases one enemy. Whoever fires it goes too.'},
-  cleave: {aim: 'foe', say: () => 'Hits one enemy for 90 and the ones beside them for 40.'},
-  ward: {aim: '', say: () => 'Puts a shield of 50 on the whole team.'},
-  rewind: {aim: '', say: () => 'Turns back time. A fallen teammate comes back at full health. If no one’s down, the whole team heals by a third.'},
-  snare: {aim: 'foe', say: () => 'Webs up one enemy, who misses their next 2 turns.'},
-  grow: {aim: '', say: () => 'The user grows huge: half again as much health, and 40% more power for the rest of the battle.'},
-  herb: {aim: '', say: () => 'Heals the user all the way, clears anything bad on them and gets their special ready.'},
-  winter: {aim: 'foe', say: () => 'Freezes a whole team for 25 each. They go last for 2 rounds.'},
-  focus: {aim: '', say: () => 'Everyone on the team has their special ready.'},
-  reap: {aim: 'foe', say: () => 'Cuts one enemy for 80 and heals the user by that much.'},
-  blast: {aim: 'foe', say: () => 'Blows up one enemy for 100.'},
-  relic: {aim: 'foe', say: () => 'Hits one enemy for 70.'},
+  bolt: {aim: 'foe'},
+  snap: {aim: 'foe'},
+  wish: {aim: ''},
+  curse: {aim: 'foe'},
+  sever: {aim: 'foe'},
+  nullify: {aim: 'foe'},
+  cleave: {aim: 'foe'},
+  ward: {aim: ''},
+  rewind: {aim: ''},
+  snare: {aim: 'foe'},
+  grow: {aim: ''},
+  herb: {aim: ''},
+  winter: {aim: 'foe'},
+  focus: {aim: ''},
+  reap: {aim: 'foe'},
+  blast: {aim: 'foe'},
+  relic: {aim: 'foe'},
 };
 // Items: what they do, and who has used them in the comics (Vision’s hammer moment is from the movies). Anything he adds himself works for anyone.
 const GEAR = {
@@ -341,6 +348,266 @@ thunderbolt-ross|red-hulk|low 50||Drop under half his health and make it to his 
 jane-foster|mighty-thor|item mjolnir||Use Mjolnir.`.split('\n').map(l => { const [from, to, test, act, say] = l.split('|'), [name, n] = test.split(' '); return [to, {from, to, test: name, n: isNaN(n) ? n : +n, act, say}]; }));
 const versions = id => Object.values(WAYS).filter(w => w.from === id);
 const HULKS = ['hulk', 'world-breaker-hulk', 'maestro', 'red-hulk', 'abomination'], GOO = ['venom', 'carnage', 'black-suit-spider-man', 'red-goblin', 'knull'];
+// Team-ups: two people who go together, what they do about it, and what it's called. It goes off on the turn of whoever comes up first, takes both their turns, and works once a battle.
+const DUOS = `professor-x|magneto|crush
+professor-x|jean-grey|pin
+professor-x|cyclops|sweep
+professor-x|juggernaut|breach
+cyclops|jean-grey|crush
+cyclops|cable|breach
+wolverine|colossus|breach
+wolverine|deadpool|barrage
+wolverine|x-23|crush
+wolverine|nightcrawler|pin
+wolverine|sabretooth|crush
+storm|black-panther|sweep
+storm|thor|sweep
+iceman|human-torch|sweep
+iceman|beast|pin
+angel|beast|crush
+angel|psylocke|breach
+angel|apocalypse|crush
+rogue|gambit|crush
+rogue|mystique|pin
+rogue|captain-marvel|crush
+nightcrawler|mystique|crush
+magneto|mystique|breach
+magneto|quicksilver|pin
+magneto|scarlet-witch|sweep
+colossus|juggernaut|crush
+cable|deadpool|crush
+cable|domino|breach
+cable|bishop|barrage
+bishop|psylocke|crush
+domino|deadpool|barrage
+domino|black-widow|barrage
+domino|x-23|breach
+sabretooth|mystique|crush
+mister-sinister|apocalypse|crush
+mister-sinister|brood|barrage
+apocalypse|kang|sweep
+sentinels|ultron|sweep
+captain-america|winter-soldier|crush
+captain-america|falcon|breach
+captain-america|iron-man|sweep
+captain-america|thor|sweep
+captain-america|captain-carter|crush
+captain-america|sharon-carter|pin
+captain-america|namor|breach
+thor|loki|pin
+thor|hulk|crush
+thor|iron-man|crush
+thor|jane-foster|crush
+thor|beta-ray-bill|sweep
+thor|odin|sweep
+thor|valkyrie|barrage
+thor|lady-sif|crush
+thor|groot|sweep
+thor|rocket|barrage
+hulk|iron-man|crush
+hulk|black-widow|pin
+hulk|abomination|sweep
+hulk|the-thing|crush
+hulk|sentry|crush
+iron-man|war-machine|barrage
+iron-man|spider-man|crush
+iron-man|ironheart|breach
+iron-man|iron-legion|barrage
+iron-man|doctor-strange|breach
+iron-man|mister-fantastic|sweep
+black-widow|hawkeye|barrage
+black-widow|yelena-belova|crush
+black-widow|winter-soldier|breach
+black-widow|daredevil|crush
+hawkeye|kate-bishop|barrage
+hawkeye|mockingbird|crush
+hawkeye|ant-man|breach
+ant-man|wasp|crush
+ant-man|stature|sweep
+wasp|ghost|pin
+falcon|winter-soldier|breach
+falcon|war-machine|barrage
+vision|scarlet-witch|breach
+vision|ultron|crush
+scarlet-witch|quicksilver|crush
+scarlet-witch|doctor-strange|sweep
+scarlet-witch|wiccan|sweep
+quicksilver|speed|barrage
+quicksilver|crystal|crush
+quicksilver|makkari|barrage
+captain-marvel|ms-marvel|crush
+captain-marvel|nick-fury|crush
+captain-marvel|war-machine|barrage
+captain-marvel|phyla-vell|sweep
+sentry|yelena-belova|crush
+spider-man|daredevil|pin
+spider-man|human-torch|crush
+spider-man|doctor-strange|pin
+spider-man|venom|crush
+spider-man|miles-morales|pin
+spider-man|deadpool|barrage
+miles-morales|ghost-spider|crush
+miles-morales|ms-marvel|crush
+ghost-spider|spider-man-2099|pin
+spider-man-noir|spider-man-2099|breach
+spider-man-noir|daredevil|crush
+black-panther|shuri|crush
+black-panther|okoye|breach
+black-panther|mbaku|crush
+black-panther|dora-milaje|sweep
+black-panther|my4yq6da3b6h|sweep
+shuri|ironheart|breach
+okoye|nakia|crush
+okoye|wkabi|sweep
+okoye|dora-milaje|breach
+killmonger|wkabi|breach
+mister-fantastic|invisible-woman|pin
+mister-fantastic|the-thing|crush
+mister-fantastic|doctor-doom|sweep
+human-torch|the-thing|crush
+human-torch|invisible-woman|sweep
+human-torch|crystal|sweep
+human-torch|original-human-torch|sweep
+human-torch|galactus|sweep
+doctor-doom|loki|crush
+doctor-doom|namor|crush
+doctor-doom|doombots|barrage
+doctor-doom|doctor-strange|breach
+galactus|silver-surfer|sweep
+silver-surfer|ronan|crush
+namor|original-human-torch|sweep
+namor|atlantean-army|sweep
+daredevil|punisher|breach
+daredevil|luke-cage|pin
+daredevil|the-hand|crush
+luke-cage|iron-fist|crush
+iron-fist|karnak|breach
+kingpin|bullseye|breach
+kingpin|the-hand|barrage
+bullseye|green-goblin|barrage
+bullseye|taskmaster|breach
+punisher|moon-knight|barrage
+punisher|thunderbolt-ross|barrage
+moon-knight|werewolf-by-night|crush
+moon-knight|blade|crush
+ghost-rider|blade|crush
+ghost-rider|mephisto|sweep
+ghost-rider|venom|crush
+venom|carnage|crush
+venom|knull|sweep
+carnage|knull|barrage
+gorr|knull|breach
+gorr|venom|crush
+blade|morbius|crush
+blade|spitfire|breach
+werewolf-by-night|man-thing|crush
+werewolf-by-night|elsa-bloodstone|breach
+elsa-bloodstone|kraven|breach
+kraven|rhino|crush
+kraven|vulture|pin
+vulture|mysterio|crush
+sandman|electro|sweep
+sandman|rhino|crush
+abomination|rhino|crush
+doctor-octopus|green-goblin|sweep
+doctor-octopus|electro|pin
+doctor-strange|america-chavez|breach
+dormammu|loki|crush
+dormammu|mephisto|sweep
+star-lord|gamora|crush
+star-lord|yondu|breach
+star-lord|ego|sweep
+star-lord|nova-corps|pin
+rocket|groot|barrage
+rocket|yondu|barrage
+rocket|nebula|breach
+drax|mantis|pin
+gamora|nebula|crush
+gamora|adam-warlock|crush
+adam-warlock|blurp|crush
+blurp|kraglin|barrage
+kraglin|yondu|breach
+kraglin|cosmo|pin
+cosmo|lockjaw|crush
+groot|man-thing|sweep
+nebula|ronan|breach
+ronan|kree|sweep
+kree|skrulls|sweep
+hulkling|skrulls|sweep
+thanos|ebony-maw|pin
+thanos|outriders|sweep
+thanos|chitauri|barrage
+corvus-glaive|proxima-midnight|breach
+corvus-glaive|supergiant|pin
+ebony-maw|cull-obsidian|crush
+proxima-midnight|outriders|sweep
+loki|chitauri|barrage
+loki|sylvie|crush
+loki|hela|crush
+loki|surtur|sweep
+loki|frost-giants|pin
+surtur|hela|sweep
+surtur|frost-giants|sweep
+hela|asgardian-warriors|barrage
+odin|asgardian-warriors|sweep
+odin|heimdall|sweep
+heimdall|lady-sif|crush
+heimdall|valkyrie|rescue
+valkyrie|lady-sif|crush
+valkyrie|jane-foster|rescue
+beta-ray-bill|lady-sif|breach
+throg|alligator-loki|crush
+throg|lockjaw|crush
+throg|jane-foster|sweep
+alligator-loki|kid-loki|crush
+kid-loki|sylvie|pin
+black-bolt|medusa|sweep
+black-bolt|karnak|breach
+medusa|crystal|rescue
+gorgon|karnak|crush
+lockjaw|ms-marvel|crush
+yelena-belova|red-guardian|crush
+yelena-belova|kate-bishop|barrage
+yelena-belova|taskmaster|breach
+red-guardian|us-agent|crush
+us-agent|ghost|breach
+taskmaster|deadpool|barrage
+thunderbolt-ross|abomination|sweep
+baron-zemo|winter-soldier|breach
+baron-zemo|red-skull|crush
+red-skull|hydra|sweep
+red-skull|aim|crush
+aim|hydra|barrage
+nick-fury|maria-hill|barrage
+nick-fury|phil-coulson|crush
+nick-fury|shield-agents|sweep
+phil-coulson|melinda-may|crush
+phil-coulson|quake|rescue
+fitz|simmons|rescue
+fitz|mack|pin
+mack|yo-yo|crush
+yo-yo|quake|barrage
+lance-hunter|mockingbird|crush
+sharon-carter|maria-hill|breach
+spitfire|union-jack|crush
+union-jack|winter-soldier|breach
+wiccan|hulkling|crush
+wiccan|speed|barrage
+speed|prodigy|breach
+kate-bishop|america-chavez|crush
+kate-bishop|patriot|breach
+kate-bishop|marvel-boy|crush
+stature|young-vision|crush
+young-vision|iron-lad|pin
+iron-lad|kang|crush
+gilgamesh|thena|crush
+ikaris|sersi|crush
+makkari|druig|pin
+ultron|ultron-drones|barrage`.split('\n').map(l => { const [a, b, code, name] = l.split('|'); return {key: a + '+' + b, a, b, code, name}; });
+const baseOf = id => WAYS[id]?.from || id;          // another version of someone still has their team-ups
+// shortcut: nobody wrote a team-up for a character he adds himself, so they get one with any teammate. Picking a partner in the app is worth it once he adds a few.
+const duosOf = id => { const me = baseOf(id), l = DUOS.filter(d => d.a === me || d.b === me); return l.length ? l : [{key: me + '+', a: me, b: '', code: 'crush', name: 'Side by Side'}]; };
+const partnerOf = (d, id) => d.a === baseOf(id) ? d.b : d.a;
 // Everyone who can be drafted: not the versions of someone else who can.
 const draftable = cards => { const has = new Set(cards.filter(c => !c.gone).map(c => c.id)); return cards.filter(c => !c.gone && !has.has(WAYS[c.id]?.from)); };
 
@@ -353,10 +620,10 @@ const FORMATS = {
   heavy: ['Heavy Hitters', 'Five heavies each. Bring the building down.', ['heavy', 'heavy', 'heavy', 'heavy', 'heavy']],
   ladder: ['The Ladder', 'Start on the street and work your way up to a god.', ['street', 'mid', 'mid', 'heavy', 'god']],
   good: ['Heroes Only', 'Best of the best against the rest of the best.', ['good', 'good', 'good', 'good', 'good']],
-  boss: ['Boss Fight', 'One of you is a god with a mountain of health. The rest of you are street level.', ['street', 'street', 'street', 'street'], {picks: ['god'], hp: [0, 0, 2.6, 3.3, 2.9, 3.7], pow: 1.2}],
-  minions: ['Boss and Minions', 'The boss brings two armies. Fight through them, or go straight for the boss.', ['mid', 'mid', 'mid', 'mid'], {picks: ['god', 'army', 'army'], hp: [0, 0, 2.6, 3.6, 3.1, 4.4], pow: 1.4}],
-  final: ['Final Form', 'The boss picks two gods. Beat the first one and the second one steps in, fresh.', ['mid', 'street', 'mid', 'street'], {picks: ['god', 'god'], hp: [0, 0, 1.5, 2.1, 1.7, 2.2], pow: 1.4}],
-  ender: ['World Ender', 'Everyone gets heavies. The boss still isn’t worried.', ['heavy', 'heavy', 'heavy', 'heavy'], {picks: ['god'], hp: [0, 0, 4.1, 5, 4.2, 5.3], pow: 2.2}],
+  boss: ['Boss Fight', 'One of you is a god with a mountain of health. The rest of you are street level.', ['street', 'street', 'street', 'street'], {picks: ['god'], hp: [0, 0, 2.9, 3.75, 3.25, 4.15], pow: 1.2}],
+  minions: ['Boss and Minions', 'The boss brings two armies. Fight through them, or go straight for the boss.', ['mid', 'mid', 'mid', 'mid'], {picks: ['god', 'army', 'army'], hp: [0, 0, 2.9, 4.05, 3.45, 4.9], pow: 1.4}],
+  final: ['Final Form', 'The boss picks two gods. Beat the first one and the second one steps in, fresh.', ['mid', 'street', 'mid', 'street'], {picks: ['god', 'god'], hp: [0, 0, 1.6, 2.25, 1.85, 2.35], pow: 1.4}],
+  ender: ['World Ender', 'Everyone gets heavies. The boss still isn’t worried.', ['heavy', 'heavy', 'heavy', 'heavy'], {picks: ['god'], hp: [0, 0, 4.35, 5.3, 4.45, 5.55], pow: 2.2}],
 };
 const RULE = {street: 'Street level', mid: 'A mid-tier card', heavy: 'A heavy hitter', god: 'A god', bad: 'A villain or anti-hero', good: 'A hero', army: 'An army', any: 'Anyone at all'};
 const fits = (rule, c) => rule === 'any' || (rule === 'army' ? c.tag === 'army' : rule === 'bad' ? ['villain', 'anti'].includes(c.tag) : rule === 'good' ? c.tag === 'hero' : c.tag !== 'army' && tierOf(c) === rule);
@@ -432,7 +699,7 @@ function targets(B, u, code) {
   const aim = MOVES[code]?.aim, mine = sideOf(B, u);
   if (aim === 'ally') return alive(B, mine);
   if (aim !== 'foe') return [];
-  const foes = alive(B).filter(v => sideOf(B, v) !== mine), clear = code === 'pierce' || code === 'sever' ? foes : foes.filter(v => !v.fx.hide && (v.fx.wall || !foes.some(w => sideOf(B, w) === sideOf(B, v) && w.fx.wall && !w.fx.hide)));
+  const foes = alive(B).filter(v => sideOf(B, v) !== mine), clear = ['pierce', 'sever', 'breach'].includes(code) ? foes : foes.filter(v => !v.fx.hide && (v.fx.wall || !foes.some(w => sideOf(B, w) === sideOf(B, v) && w.fx.wall && !w.fx.hide)));
   return clear.length ? clear : foes;
 }
 // A card turns into another one where it stands. It keeps its player, its place and what it has done, and comes in with its special ready.
@@ -445,7 +712,7 @@ function become(B, u, id, out, health = Math.max(.6, u.hp / u.max)) {
 function drop(B, x, by, out) {
   if (x.next) { const id = x.next; x.next = null; return become(B, x, id, out, 1); }
   x.hp = 0; x.fx = {}; out.push({i: x.i, ko: true, hp: 0});
-  if (by && sideOf(B, by) !== sideOf(B, x)) { by.kos = (by.kos || 0) + 1; if (x.tier === 'god') by.slayer = true; }
+  for (const k of [by].flat()) if (k && sideOf(B, k) !== sideOf(B, x)) { k.kos = (k.kos || 0) + 1; if (x.tier === 'god') k.slayer = true; }
 }
 const mates = (B, u) => B.units.filter(x => x !== u && sideOf(B, x) === sideOf(B, u)), foesOf = (B, u) => alive(B).filter(x => sideOf(B, x) !== sideOf(B, u)), down = l => l.filter(x => x.hp <= 0).length;
 // Has u done what a version asks for? On purpose ones: could they do it now? "mine" is true while their own turn starts.
@@ -460,18 +727,23 @@ const soFar = (B, u, id) => { const {test, n} = WAYS[id], x = {kos: u.kos || 0, 
 const passed = (B, u, id, mine) => { const w = WAYS[id]; return TESTS[w.test](B, u, w.n, mine); };
 const chances = (B, u) => (u.ways || []).filter(id => WAYS[id].act && passed(B, u, id));      // the ones u could spend this turn on
 function unlock(B, out, who, mine) { if (!settled(B)) for (const u of who) { const id = u.hp > 0 && u.ways?.find(id => !WAYS[id].act && passed(B, u, id, mine)); if (id) become(B, u, id, out); } }
-// u does a move, on v if it needs someone. Returns what happened, in order, for the screen to show.
-function act(B, u, code, v) {
-  const out = [], foes = v ? alive(B, sideOf(B, v)) : [], mine = alive(B, sideOf(B, u)), n = x => dmg(u, x), side = v ? B.units.filter(x => sideOf(B, x) === sideOf(B, v)) : [];
+// The team-ups u has the other half of on the field, with who that is. wait: why it can't be this turn, if it can't.
+const duosNow = (B, u) => duosOf(u.id).flatMap(d => {
+  const id = partnerOf(d, u.id), free = x => B.round > 1 && !x.spent && !x.fx.stun && B.queue.includes(x.i), l = alive(B, sideOf(B, u)).filter(x => x !== u && (!id || baseOf(x.id) === id)), x = l.find(free) || l[0];
+  return x && !B.used.includes(d.key) ? [{...d, pal: x.i, wait: free(x) ? '' : B.round < 2 ? 'soon' : x.fx.stun ? 'stun' : 'late'}] : [];
+});
+// u does a move, on v if it needs someone, with pal if it takes two. Returns what happened, in order, for the screen to show.
+function act(B, u, code, v, pal) {
+  const out = [], foes = v ? alive(B, sideOf(B, v)) : [], mine = alive(B, sideOf(B, u)), n = x => dmg(u, x) + (pal ? dmg(pal, x) : 0), side = v ? B.units.filter(x => sideOf(B, x) === sideOf(B, v)) : [];
   const beside = x => [side.slice(0, side.indexOf(x)).reverse(), side.slice(side.indexOf(x) + 1)].map(l => l.find(y => y.hp > 0)).filter(Boolean);
   const hurt = (x, d, through) => {
     if (x.hp <= 0) return 0;
     if (x.fx.hide && !through) { out.push({i: x.i, text: 'Missed'}); return 0; }
     const soak = through ? 0 : Math.min(x.fx.shield || 0, d), lost = Math.min(x.hp, d - soak);
     if (soak) x.fx.shield -= soak;
-    x.hp -= lost; if (x !== u) u.dealt += lost;
+    x.hp -= lost; if (x !== u) { const half = pal ? Math.round(lost / 2) : 0; u.dealt += lost - half; if (pal) pal.dealt += half; }
     out.push({i: x.i, hit: lost, soak, hp: x.hp});
-    if (!x.hp) drop(B, x, u, out);
+    if (!x.hp) drop(B, x, [u, pal], out);
     return lost;
   };
   const whole = x => x.boss ? x.base : x.max;                       // a boss heals and pays like a normal card, not by the mountain
@@ -479,6 +751,7 @@ function act(B, u, code, v) {
   const mend = (x, share) => { const d = x.fx.cut ? 0 : Math.min(x.max - x.hp, Math.round(whole(x) * share)); if (d && x.hp < x.max / 3) x.mended = true; x.hp += d; out.push(d ? {i: x.i, heal: d, hp: x.hp} : {i: x.i, text: x.fx.cut ? 'Won’t heal' : 'Healthy'}); };
   const back = share => { const x = mates(B, u).filter(x => x.hp <= 0).sort((a, b) => b.max - a.max)[0]; if (x) { x.hp = Math.round(x.max * share); x.fx = {}; x.charge = 0; out.push({i: x.i, back: true, heal: x.hp, hp: x.hp}); } return x; };
   const wash = x => { for (const k of ['weak', 'slow', 'burn', 'stun', 'cut']) delete x.fx[k]; }, ready = x => { x.charge = Math.max(x.charge, MOVES[x.code].wait); out.push({i: x.i, text: 'Ready'}); };
+  const spray = (k, d) => { while (k--) { const up = side.filter(x => x.hp > 0); if (up.length) hurt(up[Math.floor(Math.random() * up.length)], d); } };
   const put = (x, k, val, text) => { if (x.hp > 0) { x.fx[k] = val; out.push({i: x.i, text}); } };
   ({
     hit: () => hurt(v, n(1)), big: () => hurt(v, n(2.1)), pierce: () => hurt(v, n(2), true),
@@ -490,7 +763,7 @@ function act(B, u, code, v) {
     stun: () => { hurt(v, n(1.5)) && put(v, 'stun', 1, 'Stunned'); },
     chain: () => { const near = beside(v), d = n(.7); hurt(v, n(1.3)); near.forEach(x => hurt(x, d)); },
     all: () => { const d = n(1); foes.forEach(x => hurt(x, d)); },
-    wild: () => { const d = n(.75); for (let k = 0; k < 6; k++) { const up = side.filter(x => x.hp > 0); if (up.length) hurt(up[Math.floor(Math.random() * up.length)], d); } },
+    wild: () => spray(6, n(.75)),
     flurry: () => { const d = n(.8); for (let k = 0; k < 3; k++) hurt(v, d); },
     mind: () => { const pals = foes.filter(x => x !== v).sort((a, b) => a.hp - b.hp), d = v.boss && !pals.length ? n(2.1) : Math.max(dmg(v, 2.2), u.boss ? n(1.5) : 0); out.push({i: v.i, text: 'Controlled'}); hurt(pals[0] || v, d); },
     copy: () => { const c = v.code === 'copy' ? 'big' : v.code; out.push({i: u.i, copy: v.special}); out.push(...act(B, u, c, MOVES[c].aim === 'ally' ? [...mine].sort((a, b) => a.hp / a.max - b.hp / b.max)[0] : v)); },
@@ -501,6 +774,8 @@ function act(B, u, code, v) {
     rage: () => { mend(u, .3); put(u, 'rage', 2, 'Enraged'); },
     hide: () => { put(u, 'hide', 1, 'Hidden'); },
     raise: () => back(.5) || mine.forEach(x => mend(x, u.boss ? .6 : .15)),
+    crush: () => hurt(v, n(2)), breach: () => hurt(v, n(1.9), true), pin: () => { hurt(v, n(1.5)) && put(v, 'stun', 1, 'Stunned'); },
+    sweep: () => { const d = n(.6); foes.forEach(x => hurt(x, d)); }, barrage: () => spray(10, n(.3)), rescue: () => { hurt(v, n(1.1)); mine.forEach(x => mend(x, .2)); },
     bolt: () => { const rest = foes.filter(x => x !== v); hurt(v, 80); rest.forEach(x => hurt(x, 20)); },
     snap: () => { erase(v); hurt(u, Math.round(whole(u) / 2), true); },
     wish: () => mine.forEach(x => { wash(x); mend(x, .5); }),
@@ -518,16 +793,18 @@ function act(B, u, code, v) {
   })[code]();
   return out;
 }
-// The whole of one turn: the move, what wears off, and on to whoever is next. A version's id as the move is the turn u spends becoming it.
+// The whole of one turn: the move, what wears off, and on to whoever is next. A version's id as the move is the turn u spends becoming it, and a team-up's key is that team-up.
 function takeTurn(B, code, t, item) {
-  const u = B.units[B.now], way = !item && WAYS[code], special = !item && !way && code !== 'hit', attack = !item && MOVES[code]?.aim === 'foe', had = {...u.fx}, out = [];
+  const u = B.units[B.now], way = !item && WAYS[code], duo = !item && duosNow(B, u).find(d => d.key === code), pal = duo && B.units[duo.pal], move = duo ? duo.code : code, special = !item && !way && !duo && code !== 'hit', attack = !item && MOVES[move]?.aim === 'foe', both = pal ? [u, pal] : [u], had = both.map(x => ({...x.fx})), out = [];
   if (item) { B.used.push(item); (u.held ??= []).push(item); }
   if (special) { u.charge = 0; u.uses = (u.uses || 0) + 1; }
-  if (way) become(B, u, code, out); else out.push(...act(B, u, code, t == null ? null : B.units[t]));
-  if (u.hp > 0 && !way) {
-    if (attack) { delete u.fx.sly; delete u.fx.rally; if (had.rage) u.fx.rage = had.rage - 1; }
-    if (had.weak) u.fx.weak = had.weak - 1;
-  }
+  if (duo) { B.used.push(code); pal.spent = 1; out.push({i: pal.i, join: 1}); }
+  if (way) become(B, u, code, out); else out.push(...act(B, u, move, t == null ? null : B.units[t], pal));
+  both.forEach((x, k) => {
+    if (x.hp <= 0 || way) return;
+    if (attack) { delete x.fx.sly; delete x.fx.rally; if (had[k].rage) x.fx.rage = had[k].rage - 1; }
+    if (had[k].weak) x.fx.weak = had[k].weak - 1;
+  });
   unlock(B, out, B.units);
   B.queue.shift(); return [...out, ...advance(B)];
 }
@@ -541,15 +818,15 @@ function advance(B) {
       if (B.round === ROUNDS) { B.over = true; return out; }
       B.round++; B.units.forEach(u => { if (u.fx.slow) u.fx.slow--; if (u.boss && B.round > 1) u.pow = Math.round(u.pow * B.up.rise); }); B.queue = inOrder(B); out.push({round: B.round});
     }
-    const u = B.units[B.queue[0]];
+    const u = B.units[B.queue[0]], {spent} = u; delete u.spent;      // already used up this turn, helping someone
     if (u.hp > 0) {
       if (u.fx.hide) { delete u.fx.hide; u.fx.sly = 1; }        // out of hiding, with the surprise still to spend
       delete u.fx.wall;
       if (u.fx.burn) { u.fx.burn--; const d = Math.min(u.hp, u.fx.ash), by = B.units[u.fx.lit]; u.hp -= d; if (by) by.dealt += d; out.push({i: u.i, hit: d, hp: u.hp, burn: true}); if (!u.hp) drop(B, u, by, out); }
       unlock(B, out, [u], true);
     }
-    if (u.hp > 0 && !u.fx.stun) { u.charge++; B.now = u.i; return out; }
-    if (u.hp > 0) { if (!--u.fx.stun) delete u.fx.stun; out.push({i: u.i, text: 'Stunned, no turn'}); }
+    if (u.hp > 0 && (spent || !u.fx.stun)) { u.charge++; if (!spent) { B.now = u.i; return out; } }
+    else if (u.hp > 0) { if (!--u.fx.stun) delete u.fx.stun; out.push({i: u.i, text: 'Stunned, no turn'}); }
     B.queue.shift();
   }
 }
@@ -562,4 +839,4 @@ function standings(B, players) {
 }
 
 
-export {KIT, TIERS, BUILD, TEAM, ROUNDS, tierOf, cardOf, MOVES, GEAR, canUse, powerOf, HOME, atHome, turfs, WAYS, versions, HULKS, GOO, draftable, FORMATS, RULE, fits, MOST, EACH, bossOf, RISE, upOf, together, picks, kinds, unpick, trade, FULL, BAG, fair, newBattle, ALONE, suited, sideOf, alive, settled, inOrder, dmg, targets, become, drop, mates, foesOf, down, TESTS, soFar, passed, chances, unlock, act, takeTurn, advance, charged, standings};
+export {KIT, TIERS, BUILD, TEAM, ROUNDS, tierOf, cardOf, MOVES, GEAR, canUse, powerOf, HOME, atHome, turfs, WAYS, versions, HULKS, GOO, DUOS, baseOf, duosOf, partnerOf, draftable, FORMATS, RULE, fits, MOST, EACH, bossOf, RISE, upOf, together, picks, kinds, unpick, trade, FULL, BAG, fair, newBattle, ALONE, suited, sideOf, alive, settled, inOrder, dmg, targets, become, drop, mates, foesOf, down, TESTS, soFar, passed, chances, unlock, duosNow, act, takeTurn, advance, charged, standings};

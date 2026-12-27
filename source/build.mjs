@@ -3,7 +3,9 @@ import fs from 'node:fs'; import {createHash} from 'node:crypto'; import {parse}
 const html = fs.readFileSync('/home/claude/clash/index.html', 'utf8'), css = html.match(/<style>([\s\S]*?)<\/style>/)[1], js = html.match(/<script>\s*\{([\s\S]*)\}\s*<\/script>/)[1];
 const cut = (a, b) => { const i = js.indexOf(a), j = js.indexOf(b); if (i < 0 || j < i) throw new Error('missing: ' + a); return js.slice(i, j); };
 const rules = cut('/* ---- Card game: the cards and the rules', '/* ---- Card game: the screens'), names = parse(rules, {ecmaVersion: 'latest'}).body.flatMap(n => n.id ? [n.id.name] : n.declarations.map(d => d.id.name));
-fs.writeFileSync('fn/rules.js', `// Copied from CLASH by build.mjs. Change it there.\n${rules}\nexport {${names.join(', ')}};\n`);
+// The server's copy goes without what only phones need: sounds, the names of team-ups, and what the cards say. A deploy has to stay under 64 KB.
+const lean = rules.replace(/^((?:const KIT = Object\.fromEntries\(`)?[\w-]+(?:\|[^|\n]*){6})\|\w+\|\w+(?=`?)/gm, '$1').replace(/(const DUOS = `)([\s\S]*?)`/, (_, a, l) => a + l.replace(/\|[^|\n]*$/gm, '') + '`').replace(/, say: (?:n|\(\)) => (?:`[^`]*`|'[^']*')/g, '');
+fs.writeFileSync('fn/rules.js', `// Copied from CLASH by build.mjs. Change it there.\n${lean}\nexport {${names.join(', ')}};\n`);
 
 const live = JSON.parse(fs.readFileSync('/home/claude/rework/live.json')), shelf = k => Object.entries(live).filter(([p, c]) => p.startsWith(k + '/') && !c.gone).map(([p, c]) => ({id: p.slice(k.length + 1), ...c}));
 const pick = (o, ...ks) => Object.fromEntries(ks.filter(k => o[k]).map(k => [k, o[k]])), pic = c => fs.existsSync(`page/pics/${c.id}.webp`) ? {url: `pics/${c.id}.webp`} : {};

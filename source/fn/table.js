@@ -1,8 +1,8 @@
 // One online card game, as the server sees it. Phones only say what they want to do; this decides whether it happens.
-import {FORMATS, WAYS, MOVES, MOST, bossOf, upOf, together, picks, kinds, unpick, trade, fair, draftable, fits, canUse, powerOf, newBattle, takeTurn, targets, charged, chances, standings} from './rules.js';
+import {FORMATS, WAYS, MOVES, MOST, bossOf, upOf, together, picks, kinds, unpick, trade, fair, draftable, fits, canUse, powerOf, newBattle, takeTurn, targets, charged, chances, duosNow, standings} from './rules.js';
 import {DECK} from './deck.js';
 
-export const APP = 3;                      // goes up when an open page from before an update couldn't play with this one. Those get told to refresh
+export const APP = 4;                      // goes up when an open page from before an update couldn't play with this one. Those get told to refresh
 export const CREW = 6;                     // the most people in a game
 export const WAIT = 45e3, VETO = 5e3;      // how long someone can go quiet before the game plays for them, and how long a pick can be vetoed before the next one
 export class Nope extends Error {}         // a no with a reason worth showing on the phone
@@ -91,13 +91,14 @@ const DO = {
     Object.assign(g, {step: 'battle', B: newBattle(g.players.map(x => x.team.map(c => CARD.get(c))), {raid: boss != null && {p: boss, up: upOf(g)}, place: g.place, find: id => CARD.get(id)})});
   },
   strike(g, p, {code, t, item}) {
-    const B = g.B, u = g.step === 'battle' && B.units[B.now], way = !item && Object.hasOwn(WAYS, code); need(u && u.p === p, TURN);
+    const B = g.B, u = g.step === 'battle' && B.units[B.now], way = !item && Object.hasOwn(WAYS, code); need(u && u.p === p, TURN); const duo = !item && !way && duosNow(B, u).find(d => d.key === code);
     if (item) need(g.players.some((x, i) => together(g, i, p) && x.items.includes(item)) && !B.used.includes(item) && canUse(item, u.id), 'That item can’t be used here.');
     else if (way) need(chances(B, u).includes(code), 'They can’t do that yet.');
+    else if (duo) need(!duo.wait, 'They can’t team up on this turn.');
     else need(code === 'hit' || code === u.code && charged(u), 'That move isn’t ready yet.');
-    const move = item ? powerOf(item) : code, from = B.now;
+    const move = item ? powerOf(item) : duo ? duo.code : code, from = B.now, what = item ? move : code;
     if (!way && MOVES[move].aim) need(targets(B, u, move).some(v => v.i === t), 'They can’t be hit right now.'); else t = null;
-    g.turns.push({n: ++g.count, from, code: move, item: item || '', t, out: takeTurn(B, move, t, item || undefined)});
+    g.turns.push({n: ++g.count, from, code: what, item: item || '', t, out: takeTurn(B, what, t, item || undefined)});
     if (B.over) finish(g);
   },
   // Someone has gone quiet. From here the game plays for them, until their phone is back.
