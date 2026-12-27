@@ -125,6 +125,7 @@ const acts = {
   take(d) { hold(() => send('take', {id: d.id}).then(() => $('sheet').close())); },
   takeItem(d) { hold(() => send('item', {id: d.id}).then(() => $('sheet').close())); },
   veto() { send('veto'); },
+  random: tapAny,
   want(d) { G.want = {...G.want, [d.k]: d.id, ...d.p && {p: +d.p}}; draw(); },
   offer() { send('offer', {give: G.want.give, to: G.want.p, get: G.want.get}); },
   answer(d) { send('answer', {yes: !!d.yes}); },
