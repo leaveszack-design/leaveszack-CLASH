@@ -2,7 +2,7 @@
 import {FORMATS, WAYS, MOVES, MOST, bossOf, upOf, together, picks, kinds, unpick, trade, fair, draftable, fits, canUse, powerOf, newBattle, takeTurn, targets, charged, chances, duosNow, wrath, standings} from './rules.js';
 import {DECK} from './deck.js';
 
-export const APP = 5;                      // goes up when an open page from before an update couldn't play with this one. Those get told to refresh
+export const APP = 6;                      // goes up when an open page from before an update couldn't play with this one. Those get told to refresh
 export const CREW = 6;                     // the most people in a game
 export const WAIT = 45e3, VETO = 5e3;      // how long someone can go quiet before the game plays for them, and how long a pick can be vetoed before the next one
 export class Nope extends Error {}         // a no with a reason worth showing on the phone

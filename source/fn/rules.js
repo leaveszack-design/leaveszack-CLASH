@@ -220,7 +220,18 @@ ego|god|T|29|Tendrils of light|The Expansion|all
 surtur|god|T|34|Twilight Sword|Ragnarok|wild
 ronan|heavy|T|49|Universal Weapon|Judgment|weak
 odinforce-thor|god|B|67|Thunder fist|The Allfather’s storm|all
-worthy-captain-america|heavy|B|66|Shield and hammer|Mjolnir answers|chain`.split('\n').map(l => { const [id, ...k] = l.split('|'); return [id, k]; }));
+worthy-captain-america|heavy|B|66|Shield and hammer|Mjolnir answers|chain
+shang-chi|mid|B|86|Master strike|The Ten Rings|big
+cloak-and-dagger|mid|S|70|Light daggers|Light and dark|cure
+the-hood|mid|T|61|Two pistols|Half demon|rage
+she-hulk|heavy|T|57|Gamma punch|Objection!|stun
+nova|heavy|G|90|Gravity blast|Human rocket|pierce
+magik|heavy|G|83|Soulsword|Stepping discs|flurry
+emma-frost|heavy|T|62|Mind stab|Diamond form|wall
+black-cat|street|G|87|Claw swipe|Bad luck|weak
+jessica-jones|mid|T|56|Right hook|Case closed|finish
+elektra|street|G|89|Twin sais|Through the heart|pierce
+the-mandarin|heavy|S|60|Ring blast|One for every finger|wild`.split('\n').map(l => { const [id, ...k] = l.split('|'); return [id, k]; }));
 const TIERS = {god: ['God', 200, 40], heavy: ['Heavy', 150, 31], mid: ['Mid', 110, 24], street: ['Street', 80, 18]};   // name, health, power
 const BUILD = {T: [1.25, .85], G: [.82, 1.2], S: [1.25, .9], B: [1, 1]};
 const TEAM = 5, ROUNDS = 10;
@@ -299,7 +310,7 @@ const MOVES = {
 // Items: what they do, and who has used them in the comics (Vision’s hammer moment is from the movies). Anything he adds himself works for anyone.
 const GEAR = {
   mjolnir: ['bolt', 'thor captain-america storm vision loki black-widow mighty-thor king-thor throg hydra-supreme odinforce-thor worthy-captain-america jane-foster beta-ray-bill odin'],
-  'infinity-gauntlet': ['snap', 'thanos nebula adam-warlock gamora iron-man captain-america hulk black-panther mister-fantastic doctor-doom deadpool infinity-ultron'],
+  'infinity-gauntlet': ['snap', 'thanos nebula adam-warlock gamora iron-man captain-america hulk black-panther mister-fantastic doctor-doom deadpool infinity-ultron the-hood'],
   'cosmic-cube': ['wish', 'red-skull thanos namor captain-america doctor-doom adam-warlock deadpool winter-soldier maria-hill aim hydra-supreme'],
   darkhold: ['curse', 'scarlet-witch doctor-strange doctor-doom iron-man wasp spider-man strange-supreme morbius werewolf-by-night'],
   'muramasa-blade': ['sever', 'wolverine cyclops the-hand'],
@@ -311,7 +322,7 @@ const GEAR = {
   'pym-particles': ['grow', 'ant-man wasp stature hawkeye black-widow captain-america iron-man war-machine ronin rocket nebula'],
   'heart-shaped-herb': ['herb', 'black-panther shuri killmonger okoye nakia mbaku wkabi'],
   'casket-of-ancient-winters': ['winter', 'loki kid-loki sylvie god-of-stories odin frost-giants hela'],
-  cerebro: ['focus', 'professor-x jean-grey cyclops beast psylocke storm onslaught dark-phoenix'],
+  cerebro: ['focus', 'professor-x jean-grey cyclops beast psylocke storm onslaught dark-phoenix emma-frost'],
   necrosword: ['reap', 'gorr knull hela venom carnage'],
   'hadron-enforcer': ['blast', 'rocket star-lord gamora drax mantis nebula kraglin yondu'],
 };
@@ -321,17 +332,17 @@ const powerOf = item => GEAR[item]?.[0] || 'relic';
 const HOME = {
   asgard: 'thor loki odin valkyrie lady-sif heimdall hela surtur beta-ray-bill jane-foster throg kid-loki sylvie alligator-loki mighty-thor king-thor odinforce-thor god-of-stories asgardian-warriors',
   atlantis: 'namor atlantean-army iceman storm crystal man-thing alligator-loki doctor-octopus',
-  'avengers-tower': 'iron-man captain-america hawkeye black-widow vision war-machine falcon hulk quicksilver scarlet-witch sentry ultron ironheart yelena-belova red-guardian us-agent iron-legion ultron-drones hulkbuster superior-iron-man white-vision infinity-ultron worthy-captain-america the-void ronin',
+  'avengers-tower': 'iron-man captain-america hawkeye black-widow vision war-machine falcon hulk quicksilver scarlet-witch sentry ultron ironheart yelena-belova red-guardian us-agent iron-legion ultron-drones hulkbuster superior-iron-man white-vision infinity-ultron worthy-captain-america the-void ronin she-hulk',
   'baxter-building': 'mister-fantastic invisible-woman human-torch the-thing the-maker medusa crystal ant-man silver-surfer',
   helicarrier: 'nick-fury maria-hill phil-coulson melinda-may quake fitz simmons mack yo-yo mockingbird lance-hunter sharon-carter shield-agents black-widow hawkeye falcon winter-soldier thunderbolt-ross hydra captain-marvel',
-  knowhere: 'star-lord gamora drax rocket groot mantis nebula cosmo kraglin yondu blurp adam-warlock phyla-vell nova-corps knull ego',
+  knowhere: 'star-lord gamora drax rocket groot mantis nebula cosmo kraglin yondu blurp adam-warlock phyla-vell nova-corps knull ego nova',
   latveria: 'doctor-doom god-emperor-doom doombots baron-zemo red-skull mister-sinister mephisto dormammu morbius werewolf-by-night kang iron-lad',
-  'new-york-city': 'spider-man miles-morales ghost-spider spider-man-noir spider-man-2099 black-suit-spider-man daredevil luke-cage iron-fist kingpin punisher bullseye kate-bishop ms-marvel moon-knight green-goblin red-goblin doctor-octopus electro vulture sandman rhino mysterio the-hand',
-  'san-francisco': 'ant-man wasp stature venom carnage ghost cyclops domino cable psylocke bishop',
+  'new-york-city': 'spider-man miles-morales ghost-spider spider-man-noir spider-man-2099 black-suit-spider-man daredevil luke-cage iron-fist kingpin punisher bullseye kate-bishop ms-marvel moon-knight green-goblin red-goblin doctor-octopus electro vulture sandman rhino mysterio the-hand cloak-and-dagger the-hood she-hulk black-cat jessica-jones elektra',
+  'san-francisco': 'ant-man wasp stature venom carnage ghost cyclops domino cable psylocke bishop shang-chi',
   'savage-land': 'wolverine x-23 sabretooth old-man-logan kraven man-thing werewolf-by-night elsa-bloodstone groot hulk world-breaker-hulk maestro red-hulk abomination rhino brood lockjaw',
   titan: 'thanos corvus-glaive proxima-midnight ebony-maw cull-obsidian supergiant outriders chitauri ikaris sersi thena gilgamesh makkari druig gorr galactus silver-surfer',
   wakanda: 'black-panther shuri okoye mbaku nakia wkabi killmonger dora-milaje my4yq6da3b6h storm winter-soldier',
-  'xaviers-school': 'professor-x cyclops jean-grey beast angel iceman wolverine storm rogue gambit nightcrawler colossus magneto deadpool x-23 bishop psylocke onslaught dark-phoenix',
+  'xaviers-school': 'professor-x cyclops jean-grey beast angel iceman wolverine storm rogue gambit nightcrawler colossus magneto deadpool x-23 bishop psylocke onslaught dark-phoenix magik emma-frost',
 };
 const atHome = (id, place) => !!HOME[place]?.split(' ').includes(id), turfs = id => Object.keys(HOME).filter(p => atHome(id, p));
 
@@ -363,7 +374,7 @@ hawkeye|ronin|loss 2||Lose two teammates.
 thunderbolt-ross|red-hulk|low 50||Drop under half his health and make it to his next turn.
 jane-foster|mighty-thor|item mjolnir||Use Mjolnir.`.split('\n').map(l => { const [from, to, test, act, say] = l.split('|'), [name, n] = test.split(' '); return [to, {from, to, test: name, n: isNaN(n) ? n : +n, act, say}]; }));
 const versions = id => Object.values(WAYS).filter(w => w.from === id);
-const HULKS = ['hulk', 'world-breaker-hulk', 'maestro', 'red-hulk', 'abomination'], GOO = ['venom', 'carnage', 'black-suit-spider-man', 'red-goblin', 'knull'];
+const HULKS = ['hulk', 'she-hulk', 'world-breaker-hulk', 'maestro', 'red-hulk', 'abomination'], GOO = ['venom', 'carnage', 'black-suit-spider-man', 'red-goblin', 'knull'];
 // Team-ups: two people who go together, what they do about it, and what it's called. It goes off on the turn of whoever comes up first, takes both their turns, and works once a battle.
 const DUOS = `professor-x|magneto|crush
 professor-x|jean-grey|pin
@@ -619,7 +630,31 @@ iron-lad|kang|crush
 gilgamesh|thena|crush
 ikaris|sersi|crush
 makkari|druig|pin
-ultron|ultron-drones|barrage`.split('\n').map(l => { const [a, b, code, name] = l.split('|'); return {key: a + '+' + b, a, b, code, name}; });
+ultron|ultron-drones|barrage
+shang-chi|iron-fist|barrage
+shang-chi|spider-man|crush
+cloak-and-dagger|spider-man|rescue
+cloak-and-dagger|emma-frost|pin
+the-hood|dormammu|breach
+the-hood|loki|crush
+she-hulk|hulk|crush
+she-hulk|the-thing|crush
+she-hulk|daredevil|pin
+nova|star-lord|crush
+nova|nova-corps|barrage
+magik|colossus|crush
+magik|doctor-strange|breach
+emma-frost|cyclops|pin
+emma-frost|magik|sweep
+black-cat|spider-man|crush
+black-cat|wolverine|barrage
+jessica-jones|luke-cage|crush
+jessica-jones|daredevil|breach
+elektra|daredevil|crush
+elektra|the-hand|barrage
+elektra|wolverine|breach
+the-mandarin|red-skull|sweep
+the-mandarin|aim|barrage`.split('\n').map(l => { const [a, b, code, name] = l.split('|'); return {key: a + '+' + b, a, b, code, name}; });
 const baseOf = id => WAYS[id]?.from || id;          // another version of someone still has their team-ups
 // shortcut: nobody wrote a team-up for a character he adds himself, so they get one with any teammate. Picking a partner in the app is worth it once he adds a few.
 const duosOf = id => { const me = baseOf(id), l = DUOS.filter(d => d.a === me || d.b === me); return l.length ? l : [{key: me + '+', a: me, b: '', code: 'crush', name: 'Side by Side'}]; };
