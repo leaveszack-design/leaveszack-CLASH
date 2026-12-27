@@ -77,8 +77,9 @@ function forget(text) {
   me = null; keep('seat', null); G = null; v = 0; mySeat = -1; line?.unsubscribe(); line = null; history.replaceState(null, '', location.pathname);
   if ($('sheet').open) $('sheet').close(); page = 'home'; draw(true); if (text) toast(text);
 }
+let boardIn = false;
 async function board_() {
-  try { data.games = (await call({do: 'board'})).board.map(r => ({step: 'done', players: r.names.map(name => ({name})), won: r.won, updated: Date.parse(r.played_at)})); if ($('board')) $('board').innerHTML = winners(); else if (page === 'game' && !playing) draw(); } catch {}
+  try { data.games = (await call({do: 'board'})).board.map(r => ({step: 'done', players: r.names.map(name => ({name})), won: r.won, updated: Date.parse(r.played_at)})); boardIn = true; if ($('board')) $('board').innerHTML = winners(); else if (page === 'game' && !playing) draw(); } catch {}
 }
 // Others get a few seconds to veto the pick before this one. If they do, this one is off.
 function hold(go) {
@@ -89,7 +90,7 @@ function hold(go) {
 }
 
 /* Screens the shared phone doesn't have */
-const winners = () => played().length ? boardList() : '<p class="small">Whoever wins shows up here, by name.</p>';
+const winners = () => played().length ? boardList() : `<p class="small">${boardIn ? 'Whoever wins shows up here, by name.' : 'Loading…'}</p>`;
 const home = () => `<header class="head"><h1 class="logo">CLASH<i></i></h1>${noteHTML()}</header><div class="front"><div><div class="spread" aria-hidden="true">${DECK.fighters.filter(c => c.url && c.tag !== 'army').sort((a, b) => TIERS[tierOf(b)][1] - TIERS[tierOf(a)][1]).slice(0, 3).map(c => hero(c, TIERS[tierOf(c)][0], esc(cardOf(c).special))).join('')}</div>
 <p style="text-align:center;margin-top:22px">Draft your cards, fight over the items, then battle it out. Every team for itself, or everyone against a boss.</p>
 <div class="door">${me ? '<button class="go wide" id="resume" data-do="resume">Back to your game</button>' : ''}<label for="nm">Your name</label><input id="nm" maxlength="24" autocomplete="off" value="${esc($('nm')?.value ?? kept('name') ?? '')}" placeholder="Same one every time, so your wins add up">
