@@ -261,6 +261,22 @@ const MOVES = {
   sweep: {aim: 'foe'},
   barrage: {aim: 'foe'},
   rescue: {aim: 'foe'},
+  // what a boss can do that nobody else can. One each, on top of everything else they have
+  wipe: {aim: '', wait: 3},
+  silence: {aim: '', wait: 3},
+  dread: {aim: '', wait: 3},
+  smite: {aim: 'foe', wait: 3},
+  renew: {aim: '', wait: 3},
+  surge: {aim: 'foe', wait: 3},
+  feast: {aim: '', wait: 3},
+  hush: {aim: '', wait: 3},
+  horsemen: {aim: '', wait: 3},
+  swarm: {aim: '', wait: 3},
+  grave: {aim: '', wait: 3},
+  halve: {aim: '', wait: 3},
+  cull: {aim: '', wait: 3},
+  hellfire: {aim: '', wait: 3},
+  fortify: {aim: '', wait: 3},
   // items: one use in a battle
   bolt: {aim: 'foe'},
   snap: {aim: 'foe'},
@@ -611,6 +627,30 @@ const partnerOf = (d, id) => d.a === baseOf(id) ? d.b : d.a;
 // Everyone who can be drafted: not the versions of someone else who can.
 const draftable = cards => { const has = new Set(cards.filter(c => !c.gone).map(c => c.id)); return cards.filter(c => !c.gone && !has.has(WAYS[c.id]?.from)); };
 
+// The one extra move each god has as the boss. Any other card that ends up as one gets the last line.
+const BOSSES = Object.fromEntries(`hulk|wipe
+scarlet-witch|silence
+sentry|dread
+thor|smite
+doctor-strange|renew
+silver-surfer|surge
+adam-warlock|feast
+jean-grey|hush
+apocalypse|horsemen
+dormammu|swarm
+galactus|feast
+hela|grave
+thanos|halve
+odin|renew
+black-bolt|hush
+knull|swarm
+gorr|cull
+mephisto|hellfire
+ego|fortify
+surtur|hellfire
+any|wipe`.split('\n').map(l => { const [id, code, name, noise] = l.split('|'); return [id, {code, name, noise}]; }));
+const bossMove = id => BOSSES[id] || BOSSES[baseOf(id)] || BOSSES.any;
+const FEED = .1;                                   // how much of their full health a boss gets back for everyone they knock out
 // Kinds of game. Each has what every pick of the draft has to be. In the ones with a boss that list is for everyone else, and how much of it they get depends on how many they are.
 const FORMATS = {
   brawl: ['Street Brawl', 'No gods and no city levelers. Street level only.', ['street', 'street', 'street', 'street', 'street']],
@@ -620,10 +660,10 @@ const FORMATS = {
   heavy: ['Heavy Hitters', 'Five heavies each. Bring the building down.', ['heavy', 'heavy', 'heavy', 'heavy', 'heavy']],
   ladder: ['The Ladder', 'Start on the street and work your way up to a god.', ['street', 'mid', 'mid', 'heavy', 'god']],
   good: ['Heroes Only', 'Best of the best against the rest of the best.', ['good', 'good', 'good', 'good', 'good']],
-  boss: ['Boss Fight', 'One of you is a god with a mountain of health. The rest of you are street level.', ['street', 'street', 'street', 'street'], {picks: ['god'], hp: [0, 0, 2.9, 3.75, 3.25, 4.15], pow: 1.2}],
-  minions: ['Boss and Minions', 'The boss brings two armies. Fight through them, or go straight for the boss.', ['mid', 'mid', 'mid', 'mid'], {picks: ['god', 'army', 'army'], hp: [0, 0, 2.9, 4.05, 3.45, 4.9], pow: 1.4}],
-  final: ['Final Form', 'The boss picks two gods. Beat the first one and the second one steps in, fresh.', ['mid', 'street', 'mid', 'street'], {picks: ['god', 'god'], hp: [0, 0, 1.6, 2.25, 1.85, 2.35], pow: 1.4}],
-  ender: ['World Ender', 'Everyone gets heavies. The boss still isn’t worried.', ['heavy', 'heavy', 'heavy', 'heavy'], {picks: ['god'], hp: [0, 0, 4.35, 5.3, 4.45, 5.55], pow: 2.2}],
+  boss: ['Boss Fight', 'One of you is a god with a mountain of health. The rest of you are street level.', ['street', 'street', 'street', 'street'], {picks: ['god'], hp: [0, 0, 2.25, 2.75, 2.45, 2.85], pow: 1.2}],
+  minions: ['Boss and Minions', 'The boss brings two armies. Fight through them, or go straight for the boss.', ['mid', 'mid', 'mid', 'mid'], {picks: ['god', 'army', 'army'], hp: [0, 0, 2.2, 2.9, 2.7, 3.4], pow: 1.4}],
+  final: ['Final Form', 'The boss picks two gods. Beat the first one and the second one steps in, fresh.', ['mid', 'street', 'mid', 'street'], {picks: ['god', 'god'], hp: [0, 0, 1.3, 1.85, 1.55, 1.85], pow: 1.4}],
+  ender: ['World Ender', 'Everyone gets heavies. The boss still isn’t worried.', ['heavy', 'heavy', 'heavy', 'heavy'], {picks: ['god'], hp: [0, 0, 2.85, 3.2, 2.85, 3.15], pow: 2.2}],
 };
 const RULE = {street: 'Street level', mid: 'A mid-tier card', heavy: 'A heavy hitter', god: 'A god', bad: 'A villain or anti-hero', good: 'A hero', army: 'An army', any: 'Anyone at all'};
 const fits = (rule, c) => rule === 'any' || (rule === 'army' ? c.tag === 'army' : rule === 'bad' ? ['villain', 'anti'].includes(c.tag) : rule === 'good' ? c.tag === 'hero' : c.tag !== 'army' && tierOf(c) === rule);
@@ -671,14 +711,14 @@ function newBattle(teams, {raid, place = '', find = id => ({id})} = {}) {
     const [first, later] = p === B.boss ? team.filter(c => c.tag !== 'army') : [];
     if (later) forms[later.id] = cardOf(later);
     for (const c of team) if (c !== later) {
-      const boss = c === first, u = {...suited(B, cardOf(c), boss), p, i: B.units.length, charge: 0, dealt: 0, fx: {}, luck: Math.random(), ways: versions(c.id).map(w => w.to).filter(find), ...boss && {boss, next: later?.id}};
+      const boss = c === first, u = {...suited(B, cardOf(c), boss), p, i: B.units.length, charge: 0, dealt: 0, fx: {}, luck: Math.random(), ways: versions(c.id).map(w => w.to).filter(find), ...boss && {boss, wind: 0, next: later?.id}};
       u.max = u.hp; u.ways.forEach(id => forms[id] = cardOf(find(id))); B.units.push(u);
     }
   });
   advance(B); return B;
 }
 // A card as it is in this battle: better at home, and bigger as the boss. A boss that has nobody to help gets more health, so any god can be one.
-const ALONE = {'adam-warlock': 1.66, apocalypse: 1.32, 'doctor-strange': 1.6, dormammu: 1.28, galactus: 0.72, hela: 1.83, hulk: 0.77, 'jean-grey': 0.56, 'scarlet-witch': 0.69, sentry: 0.86, 'silver-surfer': 1.04, thanos: 1.05, thor: 0.68, odin: 1.23, 'black-bolt': 0.81, knull: 0.61, gorr: 1.44, mephisto: 1.43, ego: 0.74, surtur: 0.94};
+const ALONE = {'adam-warlock': 1.42, apocalypse: 1.18, 'doctor-strange': 1.65, dormammu: 1.21, galactus: 0.9, hela: 1.39, hulk: 0.85, 'jean-grey': 1.01, 'scarlet-witch': 0.75, sentry: 0.82, 'silver-surfer': 0.88, thanos: 0.98, thor: 0.7, odin: 1.11, 'black-bolt': 0.87, knull: 0.89, gorr: 1.24, mephisto: 1.38, ego: 0.88, surtur: 1.02};
 function suited(B, k, boss) {
   const t = atHome(k.id, B.place) ? 1.15 : 1, up = boss ? B.up : null;
   return {...k, base: Math.round(k.hp * t), hp: Math.round(k.hp * t * (up ? up.hp * (ALONE[k.id] || 1) : 1)), pow: Math.round(k.pow * t * (up ? up.pow * up.rise ** Math.max(0, B.round - 1) : 1)), turf: t > 1};
@@ -699,20 +739,20 @@ function targets(B, u, code) {
   const aim = MOVES[code]?.aim, mine = sideOf(B, u);
   if (aim === 'ally') return alive(B, mine);
   if (aim !== 'foe') return [];
-  const foes = alive(B).filter(v => sideOf(B, v) !== mine), clear = ['pierce', 'sever', 'breach'].includes(code) ? foes : foes.filter(v => !v.fx.hide && (v.fx.wall || !foes.some(w => sideOf(B, w) === sideOf(B, v) && w.fx.wall && !w.fx.hide)));
+  const foes = alive(B).filter(v => sideOf(B, v) !== mine), clear = ['pierce', 'sever', 'breach', 'smite'].includes(code) ? foes : foes.filter(v => !v.fx.hide && (v.fx.wall || !foes.some(w => sideOf(B, w) === sideOf(B, v) && w.fx.wall && !w.fx.hide)));
   return clear.length ? clear : foes;
 }
 // A card turns into another one where it stands. It keeps its player, its place and what it has done, and comes in with its special ready.
 function become(B, u, id, out, health = Math.max(.6, u.hp / u.max)) {
   const k = suited(B, B.forms[id], u.boss);
-  Object.assign(u, k, {max: k.hp, hp: Math.round(k.hp * health), fx: {}, charge: MOVES[k.code].wait, ways: [], from: u.id});
+  Object.assign(u, k, {max: k.hp, hp: Math.round(k.hp * health), fx: {}, charge: MOVES[k.code].wait, ways: [], from: u.id, ...u.boss && {wind: 9}});
   out.push({i: u.i, turn: id, hp: u.hp, max: u.max});
 }
 // Someone goes down. A boss with another form left comes back as that one.
 function drop(B, x, by, out) {
   if (x.next) { const id = x.next; x.next = null; return become(B, x, id, out, 1); }
   x.hp = 0; x.fx = {}; out.push({i: x.i, ko: true, hp: 0});
-  for (const k of [by].flat()) if (k && sideOf(B, k) !== sideOf(B, x)) { k.kos = (k.kos || 0) + 1; if (x.tier === 'god') k.slayer = true; }
+  for (const k of [by].flat()) if (k && sideOf(B, k) !== sideOf(B, x)) { k.kos = (k.kos || 0) + 1; if (x.tier === 'god') k.slayer = true; const d = k.boss && k.hp > 0 && !k.fx.cut ? Math.min(k.max - k.hp, Math.round(k.max * FEED)) : 0; if (d) { k.hp += d; out.push({i: k.i, heal: d, hp: k.hp}); } }
 }
 const mates = (B, u) => B.units.filter(x => x !== u && sideOf(B, x) === sideOf(B, u)), foesOf = (B, u) => alive(B).filter(x => sideOf(B, x) !== sideOf(B, u)), down = l => l.filter(x => x.hp <= 0).length;
 // Has u done what a version asks for? On purpose ones: could they do it now? "mine" is true while their own turn starts.
@@ -734,7 +774,7 @@ const duosNow = (B, u) => duosOf(u.id).flatMap(d => {
 });
 // u does a move, on v if it needs someone, with pal if it takes two. Returns what happened, in order, for the screen to show.
 function act(B, u, code, v, pal) {
-  const out = [], foes = v ? alive(B, sideOf(B, v)) : [], mine = alive(B, sideOf(B, u)), n = x => dmg(u, x) + (pal ? dmg(pal, x) : 0), side = v ? B.units.filter(x => sideOf(B, x) === sideOf(B, v)) : [];
+  const out = [], foes = v ? alive(B, sideOf(B, v)) : foesOf(B, u), mine = alive(B, sideOf(B, u)), n = x => dmg(u, x) + (pal ? dmg(pal, x) : 0), side = B.units.filter(x => v ? sideOf(B, x) === sideOf(B, v) : sideOf(B, x) !== sideOf(B, u)), few = k => foes.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).slice(0, k).map(x => x[1]);
   const beside = x => [side.slice(0, side.indexOf(x)).reverse(), side.slice(side.indexOf(x) + 1)].map(l => l.find(y => y.hp > 0)).filter(Boolean);
   const hurt = (x, d, through) => {
     if (x.hp <= 0) return 0;
@@ -752,14 +792,14 @@ function act(B, u, code, v, pal) {
   const back = share => { const x = mates(B, u).filter(x => x.hp <= 0).sort((a, b) => b.max - a.max)[0]; if (x) { x.hp = Math.round(x.max * share); x.fx = {}; x.charge = 0; out.push({i: x.i, back: true, heal: x.hp, hp: x.hp}); } return x; };
   const wash = x => { for (const k of ['weak', 'slow', 'burn', 'stun', 'cut']) delete x.fx[k]; }, ready = x => { x.charge = Math.max(x.charge, MOVES[x.code].wait); out.push({i: x.i, text: 'Ready'}); };
   const spray = (k, d) => { while (k--) { const up = side.filter(x => x.hp > 0); if (up.length) hurt(up[Math.floor(Math.random() * up.length)], d); } };
-  const put = (x, k, val, text) => { if (x.hp > 0) { x.fx[k] = val; out.push({i: x.i, text}); } };
+  const put = (x, k, val, text) => { if (x.hp > 0) { x.fx[k] = val; out.push({i: x.i, text}); } }, light = (x, ash) => { put(x, 'burn', 3, 'Burning'); if (x.hp > 0) Object.assign(x.fx, {ash, lit: u.i}); };
   ({
     hit: () => hurt(v, n(1)), big: () => hurt(v, n(2.1)), pierce: () => hurt(v, n(2), true),
     finish: () => hurt(v, n(v.hp < v.max / 2 ? 3 : 1.5)),
     drain: () => { const d = hurt(v, n(1.6)); if (d && u.hp < u.max) mend(u, d / whole(u)); },
     weak: () => { hurt(v, n(1.5)) && put(v, 'weak', 2, 'Weakened'); },
     slow: () => { hurt(v, n(1.8)) && put(v, 'slow', 3, 'Slowed'); },
-    burn: () => { const b = n(.55); if (hurt(v, n(1.1))) { put(v, 'burn', 3, 'Burning'); Object.assign(v.fx, {ash: b, lit: u.i}); } },
+    burn: () => { const b = n(.55); if (hurt(v, n(1.1))) light(v, b); },
     stun: () => { hurt(v, n(1.5)) && put(v, 'stun', 1, 'Stunned'); },
     chain: () => { const near = beside(v), d = n(.7); hurt(v, n(1.3)); near.forEach(x => hurt(x, d)); },
     all: () => { const d = n(1); foes.forEach(x => hurt(x, d)); },
@@ -776,6 +816,15 @@ function act(B, u, code, v, pal) {
     raise: () => back(.5) || mine.forEach(x => mend(x, u.boss ? .6 : .15)),
     crush: () => hurt(v, n(2)), breach: () => hurt(v, n(1.9), true), pin: () => { hurt(v, n(1.5)) && put(v, 'stun', 1, 'Stunned'); },
     sweep: () => { const d = n(.6); foes.forEach(x => hurt(x, d)); }, barrage: () => spray(10, n(.3)), rescue: () => { hurt(v, n(1.1)); mine.forEach(x => mend(x, .2)); },
+    wipe: () => { const d = n(.4); foes.forEach(x => hurt(x, d)); }, smite: () => hurt(v, n(3), true), swarm: () => spray(8, n(.4)), surge: () => { hurt(v, n(1.2)); u.again = 1; },
+    silence: () => { const d = n(.25); foes.forEach(x => { hurt(x, d); if (x.hp > 0) { x.charge = 0; out.push({i: x.i, text: 'Powerless'}); } }); },
+    dread: () => { const d = n(.25); foes.forEach(x => { hurt(x, d) && put(x, 'weak', 2, 'Weakened'); }); },
+    renew: () => { wash(u); mend(u, .15 * u.max / whole(u)); }, fortify: () => { const d = Math.round(u.max * .1); put(u, 'shield', Math.max(u.fx.shield || 0, d), 'Shield ' + d); },
+    feast: () => { const d = n(.25), got = foes.reduce((m, x) => m + hurt(x, d), 0); if (got) mend(u, got / whole(u)); },
+    hush: () => { const d = n(.3); few(3).forEach(x => { hurt(x, d) && put(x, 'stun', 1, 'Stunned'); }); },
+    horsemen: () => { const d = n(.5), b = n(.2); few(4).forEach((x, k) => { hurt(x, d) && [() => put(x, 'stun', 1, 'Stunned'), () => light(x, b), () => put(x, 'weak', 2, 'Weakened'), () => put(x, 'slow', 3, 'Slowed')][k](); }); },
+    grave: () => spray(Math.max(3, down(side)), n(.6)), halve: () => few(Math.ceil(foes.length / 2)).forEach(x => hurt(x, Math.floor(x.hp / 2), true)),
+    cull: () => { const d = n(.25), e = n(.75); foes.forEach(x => hurt(x, x.hp < x.max / 2 ? e : d)); }, hellfire: () => { const b = n(.15); foes.forEach(x => light(x, b)); },
     bolt: () => { const rest = foes.filter(x => x !== v); hurt(v, 80); rest.forEach(x => hurt(x, 20)); },
     snap: () => { erase(v); hurt(u, Math.round(whole(u) / 2), true); },
     wish: () => mine.forEach(x => { wash(x); mend(x, .5); }),
@@ -795,8 +844,9 @@ function act(B, u, code, v, pal) {
 }
 // The whole of one turn: the move, what wears off, and on to whoever is next. A version's id as the move is the turn u spends becoming it, and a team-up's key is that team-up.
 function takeTurn(B, code, t, item) {
-  const u = B.units[B.now], way = !item && WAYS[code], duo = !item && duosNow(B, u).find(d => d.key === code), pal = duo && B.units[duo.pal], move = duo ? duo.code : code, special = !item && !way && !duo && code !== 'hit', attack = !item && MOVES[move]?.aim === 'foe', both = pal ? [u, pal] : [u], had = both.map(x => ({...x.fx})), out = [];
+  const u = B.units[B.now], way = !item && WAYS[code], duo = !item && duosNow(B, u).find(d => d.key === code), pal = duo && B.units[duo.pal], move = duo ? duo.code : code, extra = !item && wrath(u)?.code === code, special = !item && !way && !duo && !extra && code !== 'hit', attack = !item && MOVES[move]?.aim === 'foe', both = pal ? [u, pal] : [u], had = both.map(x => ({...x.fx})), out = [];
   if (item) { B.used.push(item); (u.held ??= []).push(item); }
+  if (extra) u.wind = 0;
   if (special) { u.charge = 0; u.uses = (u.uses || 0) + 1; }
   if (duo) { B.used.push(code); pal.spent = 1; out.push({i: pal.i, join: 1}); }
   if (way) become(B, u, code, out); else out.push(...act(B, u, move, t == null ? null : B.units[t], pal));
@@ -806,7 +856,8 @@ function takeTurn(B, code, t, item) {
     if (had[k].weak) x.fx.weak = had[k].weak - 1;
   });
   unlock(B, out, B.units);
-  B.queue.shift(); return [...out, ...advance(B)];
+  if (u.again) delete u.again; else B.queue.shift();
+  return [...out, ...advance(B)];
 }
 // Moves on to the next card that can act. Burns, stuns and new rounds happen on the way.
 function advance(B) {
@@ -825,12 +876,14 @@ function advance(B) {
       if (u.fx.burn) { u.fx.burn--; const d = Math.min(u.hp, u.fx.ash), by = B.units[u.fx.lit]; u.hp -= d; if (by) by.dealt += d; out.push({i: u.i, hit: d, hp: u.hp, burn: true}); if (!u.hp) drop(B, u, by, out); }
       unlock(B, out, [u], true);
     }
-    if (u.hp > 0 && (spent || !u.fx.stun)) { u.charge++; if (!spent) { B.now = u.i; return out; } }
+    if (u.hp > 0 && (spent || !u.fx.stun)) { u.charge++; if (u.boss) u.wind = (u.wind || 0) + 1; if (!spent) { B.now = u.i; return out; } }
     else if (u.hp > 0) { if (!--u.fx.stun) delete u.fx.stun; out.push({i: u.i, text: 'Stunned, no turn'}); }
     B.queue.shift();
   }
 }
 const charged = u => u.charge >= MOVES[u.code].wait;
+// A boss's extra move, and how many turns until it's ready.
+const wrath = u => { if (!u.boss) return null; const m = bossMove(u.id); return {...m, left: Math.max(0, MOVES[m.code].wait - (u.wind || 0))}; };
 // Where a battle stands: health left per player, and who wins if it ended now. No one, for a dead heat. A boss who runs out the clock wins.
 function standings(B, players) {
   const all = Array.from({length: players}, (_, p) => p), left = all.map(p => B.units.reduce((n, u) => n + (u.p === p ? u.hp : 0), 0)), top = Math.max(...left);
@@ -839,4 +892,4 @@ function standings(B, players) {
 }
 
 
-export {KIT, TIERS, BUILD, TEAM, ROUNDS, tierOf, cardOf, MOVES, GEAR, canUse, powerOf, HOME, atHome, turfs, WAYS, versions, HULKS, GOO, DUOS, baseOf, duosOf, partnerOf, draftable, FORMATS, RULE, fits, MOST, EACH, bossOf, RISE, upOf, together, picks, kinds, unpick, trade, FULL, BAG, fair, newBattle, ALONE, suited, sideOf, alive, settled, inOrder, dmg, targets, become, drop, mates, foesOf, down, TESTS, soFar, passed, chances, unlock, duosNow, act, takeTurn, advance, charged, standings};
+export {KIT, TIERS, BUILD, TEAM, ROUNDS, tierOf, cardOf, MOVES, GEAR, canUse, powerOf, HOME, atHome, turfs, WAYS, versions, HULKS, GOO, DUOS, baseOf, duosOf, partnerOf, draftable, BOSSES, bossMove, FEED, FORMATS, RULE, fits, MOST, EACH, bossOf, RISE, upOf, together, picks, kinds, unpick, trade, FULL, BAG, fair, newBattle, ALONE, suited, sideOf, alive, settled, inOrder, dmg, targets, become, drop, mates, foesOf, down, TESTS, soFar, passed, chances, unlock, duosNow, act, takeTurn, advance, charged, wrath, standings};
