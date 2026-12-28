@@ -231,7 +231,189 @@ emma-frost|heavy|T|62|Mind stab|Diamond form|wall
 black-cat|street|G|87|Claw swipe|Bad luck|weak
 jessica-jones|mid|T|56|Right hook|Case closed|finish
 elektra|street|G|89|Twin sais|Through the heart|pierce
-the-mandarin|heavy|S|60|Ring blast|One for every finger|wild`.split('\n').map(l => { const [id, ...k] = l.split('|'); return [id, k]; }));
+the-mandarin|heavy|S|60|Ring blast|One for every finger|wild
+chaos-abomination|heavy|B|41|Grave slam|Death sent him back|drain
+magus|god|B|68|Soul blast|Takes your soul|drain
+modok|heavy|S|42|Doomsday chair|Brain beam|pierce
+hammer-eater-loki|mid|T|44|Chomp|Burps lightning|chain
+miss-america|heavy|G|78|Flying kick|Punches through worlds|pierce
+archangel|heavy|G|85|Razor wing|Wings full of knives|wild
+giant-man|heavy|T|41|Backhand|Swats you out of the sky|chain
+age-of-apocalypse|god|T|47|Giant fist|Wipes out the weak|all
+thor-corps|heavy|B|60|Hammers|It rains hammers|wild
+giganto|heavy|T|28|Belly flop|Tail like a tidal wave|all
+citizen-v|mid|B|66|Sword flourish|Everybody loves a hero|rally
+dark-beast|mid|G|74|Scalpel claws|You’re the experiment|burn
+king-of-the-dead|heavy|B|76|Ghost claws|Every king before him|raise
+symbiote-widow|mid|G|80|Black blade|Eight sharp legs|flurry
+brood-queen|heavy|T|35|Tail stinger|Calls the whole hive|wild
+dark-hawkeye|mid|G|76|Quick shot|Right between the eyes|finish
+illuminati-carter|heavy|B|72|Shield throw|Jet pack charge|chain
+binary|god|B|86|Star fire|White hole|all
+dark-carnage|god|G|68|Bone blades|Absolute carnage|wild
+leviathan|heavy|T|36|Rams you|Right through the building|pierce
+juggernaut-colossus|heavy|S|52|Flaming fist|Nothing stops him|pierce
+chief-cosmo|mid|S|62|Psychic bark|Sit. Stay.|stun
+phoenix-cyclops|god|G|66|Burning glare|Opens both eyes|all
+shadowland-daredevil|mid|G|80|Hidden blades|The demon in his ear|rage
+dreadpool|heavy|G|80|Both swords|Kills the whole universe|finish
+superior-spider-man|mid|G|84|Talon swipe|Four extra legs|wild
+vibranium-doombots|heavy|T|46|Charged fists|Gives it all back|all
+midnight-angels|heavy|G|82|Energy spears|Drop out of the sky|chain
+eternity-dormammu|god|T|44|Burning star|Remakes the universe|all
+power-stone-drax|god|T|39|Glowing fist|Swallowed the Power Stone|big
+captain-america-sam|mid|B|76|Shield and wings|On your left|chain
+the-doctor|mid|S|52|Pistol shot|Hold still|weak
+ymir|god|T|26|Ice club|Winter that never ends|slow
+lifebringer|god|S|30|Golden light|Gives life back|raise
+horseman-gambit|heavy|G|76|Poison cards|The death card|burn
+requiem|heavy|G|83|Thanos’s sword|Cuts through space|pierce
+king-of-hell|god|B|60|Hellfire chain|Hell’s new boss|all
+gwenom|heavy|G|87|Venom kick|All teeth|drain
+grootfall|god|T|26|Crushing roots|Grows over everything|drain
+queen-in-black|god|G|67|Symbiote blade|Lets the symbiotes loose|wild
+emperor-hulkling|heavy|B|58|Star sword|Two fleets, one order|rally
+negative-zone-torch|god|G|79|Fireball|A million bugs on fire|all
+secret-empire|mid|T|52|Rifles|They’re everywhere|weak
+omega-iceman|god|S|55|Ice fist|Freezes everything|all
+malice|heavy|G|60|Invisible spike|A hundred invisible spikes|wild
+immortal-iron-fist|mid|B|84|Chi strike|The dragon wakes up|chain
+kid-immortus|heavy|B|64|Time blast|Knocks you into next week|stun
+house-party-protocol|heavy|G|70|Repulsors|Every suit he owns|wild
+lady-ironheart|heavy|B|63|Mace swing|Light and truth|big
+kuurth|god|T|34|Cursed hammer|Breaker of Stone|all
+lady-kate|mid|G|75|Longbow|Holds the wall|pierce
+agent-of-asgard|mid|B|75|Quick cut|The sword of truth|finish
+king-killmonger|heavy|B|76|Gold claws|The throne is his|rally
+mayor-fisk|mid|T|37|Crushing grip|That’s illegal now|stun
+captain-kraglin|mid|G|58|Blaster shot|Whistles it just right|wild
+supreme-intelligence|heavy|S|30|Mind blast|A million minds at once|mind
+commander-hunter|mid|G|60|Two quick shots|Calls in S.T.R.I.K.E.|all
+power-man|mid|T|43|Right cross|Sweet Christmas|big
+director-mack|mid|T|44|Shotgun-axe|Everybody goes home|guard
+king-magnus|god|B|51|Iron spears|Every scrap of metal|all
+celestial-madonna|heavy|S|54|Vine lash|Everything grows back|raise
+director-hill|mid|B|66|Rifle shot|Welcome to Pleasant Hill|mind
+the-protector|heavy|B|81|Nega-Band blast|Covers the whole team|guard
+robot-may|mid|B|80|Steel kick|The wires are showing|rage
+prowler-miles|mid|G|82|Claw gauntlet|The wrong Miles|pierce
+sinister-system|heavy|B|56|Cane strike|Everybody’s Sinister|wild
+super-mockingbird|mid|G|79|Staff slam|Runs on both serums|flurry
+khonshus-champion|heavy|G|72|Crescent blade|Drops the moon on you|big
+x-men-ms-marvel|mid|S|66|Stretchy punch|Both fists, every size|flurry
+wakandan-space-empire|heavy|T|60|Star spears|Five galaxies’ worth|all
+queen-of-madripoor|mid|B|78|Twin pistols|The whole island’s hers|mind
+phoenix-namor|god|B|64|Burning trident|Drowns a country|all
+gauntlet-nebula|god|B|62|Wave of the glove|It’s her turn now|big
+the-unseen|mid|S|50|Shot from the moon|Watches all of it|pierce
+uncanny-spider-man|mid|G|91|Swing kick|Bamf, thwip, bamf|flurry
+nova-centurions|heavy|B|80|Nova blast|More power for the rest|rally
+thinkers-torch|heavy|B|60|Fire blast|Does what he’s told|burn
+the-outrider|heavy|G|78|Claws in the dark|Already in your head|mind
+captain-america-eli|mid|B|70|Shield strike|My grandfather’s shield|guard
+ghost-rider-coulson|heavy|G|56|Burning chain|Kept the tie on|burn
+martyr|heavy|G|70|Dark sword|Death’s favorite|drain
+future-prodigy|mid|B|62|Knows your move|Knows how this ends|finish
+destroyer-of-worlds|god|G|66|Shockwave|Cracks the planet|all
+terrigen-quicksilver|mid|G|99|Speed punch|Runs into tomorrow|hide
+red-onslaught|god|T|44|Psychic blast|Turns you on each other|mind
+power-armor-rocket|heavy|T|50|Mech fist|Every gun it’s got|wild
+unity-rogue|heavy|S|58|Ion punch|Wonder Man’s power|big
+good-guy-sabretooth|mid|T|66|Claw swipe|Takes the hit for you|wall
+house-of-m-wanda|god|B|60|Red lightning|Makes the world over|raise
+nimrod|heavy|S|50|Plasma blast|Puts himself back together|rage
+power-broker|mid|B|70|Quiet shot|Everybody owes her|weak
+hammer-agents|mid|B|58|Rifles|Osborn’s orders|finish
+silver-surfer-black|god|G|94|Black bolt|Lights up the dark|big
+deathlok-simmons|mid|T|54|Metal fist|Locked on|pierce
+super-skrulls|heavy|B|64|Burning rock fist|Every power at once|wild
+quicksilver-tommy|mid|B|99|Speed punch|There before you blink|flurry
+white-suit-2099|mid|S|84|Talon slash|Boot jets|pierce
+the-spider|mid|T|68|Haymaker|One last case|finish
+mi13-spitfire|mid|B|95|Speed slash|Takes a bite|drain
+master-of-the-sun|heavy|G|73|Element gun|Aims with the whole sun|wild
+stinger|mid|G|80|Stinger blast|Zaps you from everywhere|chain
+goddess-of-thunder|god|B|71|Stormcaster|The storm of storms|all
+enchantress|mid|S|78|Green bolt|Look at me|stun
+king-thanos|god|S|43|Old sword|There’s nobody left|finish
+the-hands-demon|heavy|T|40|Demon claw|Swallows the light|drain
+blackbeard|heavy|S|36|Rocky hook|Fire the cannons|wild
+officer-throg|mid|B|76|Hammer and badge|You’re under arrest|stun
+the-phalanx|heavy|S|54|Cables|You’re one of us now|mind
+pendragon-union-jack|mid|B|66|Knight’s sword|The Green Knight’s gift|big
+king-in-black-venom|god|T|58|Black sword|The whole hive answers|all
+iron-patriot|heavy|T|50|Repulsor blast|Fireworks|all
+red-queen|heavy|G|83|Red stinger|Settles the score|flurry
+demiurge|god|S|59|Just thinks it|And then it’s true|raise
+captain-america-bucky|mid|B|76|Shield and pistol|Shield, shot, shield|flurry
+slingshot|mid|G|98|Metal fist|Everywhere at once|flurry
+original-yondu|mid|G|65|Bow shot|The arrow turns around|pierce
+iron-lads-armor|heavy|T|56|Plasma cannon|Closes up tight|wall
+black-panther-shuri|heavy|G|78|Gauntlet claws|Panther strike|chain
+midnight-angel-okoye|mid|G|83|Flying spear|Dives off the cliff|big
+king-mbaku|heavy|T|49|Mountain fists|The whole mountain answers|guard
+malice-nakia|mid|G|82|Poison blades|Nothing left but grudges|burn
+captain-wkabi|mid|T|55|Border axe|Stands in front of the king|wall
+destroyer-odin|god|T|40|Odinsword|Opens the visor|pierce
+king-valkyrie|heavy|B|74|Dragonfang|For New Asgard|rally
+berserker-sif|heavy|G|74|Wild swing|The berserker spell|rage
+blind-heimdall|heavy|B|52|Hofund|Doesn’t need eyes|finish
+twilight-sword-bill|god|B|63|Burning sword|The Twilight Sword|all
+white-widow|mid|G|84|Baton strike|Knives out|finish
+new-avenger-alexei|mid|S|48|Bear hug|Officially an Avenger|wall
+captain-america-walker|mid|G|68|Shield slam|Loses his temper|rage
+saboteur-ghost|mid|B|72|Hacked blaster|Shuts everything down|stun
+taskmaster-antonia|mid|B|77|Sword and shield|Every fight she’s watched|flurry
+ikaris-the-betrayer|god|G|80|Burning stare|Doesn’t hold back|all
+uni-mind-sersi|heavy|S|54|Marble touch|Turns you to stone|stun
+mahd-wyry-thena|heavy|G|88|Gold blades|Fights everyone at once|wild
+the-forgotten-one|heavy|S|46|Old-fashioned punch|All the legends were him|rage
+hurricane|mid|B|99|Running punch|Runs up a hurricane|all
+prime-eternal-druig|heavy|S|57|Crushing thought|On your knees|weak
+the-midnight-king|god|G|66|Electron fist|Says a whole sentence|big
+queen-of-new-attilan|heavy|B|73|Royal whip|The whole room’s in her hair|all
+magister-karnak|mid|B|80|One finger|The flaw in everything|finish
+twice-changed-gorgon|heavy|T|48|Claw and hoof|Roars the ground apart|all
+pet-avengers-lockjaw|heavy|S|58|Chomp|Good boys, all of them|wild
+the-peoples-crystal|heavy|S|61|Fire and ice|Everybody loves Crystal|cure
+lord-corvus-glaive|heavy|B|75|Glaive sweep|Sits on the throne|rally
+proxima-reborn|heavy|G|78|Midnight spear|One star, one throw|pierce
+thanes-teacher|heavy|S|57|Flying needles|Whispers in your ear|stun
+black-dwarf|heavy|S|40|War hammer|Walks right through it|wall
+supergiants-ghost|mid|S|60|Cold thoughts|Nothing but mind|hide
+old-man-logans-mysterio|mid|S|58|Green gas|You see enemies|mind
+mud-thing|heavy|S|42|Mud slap|Buried in mud|slow
+supercharged-electro|heavy|G|82|Lightning hand|Pure electricity|chain
+young-vulture|mid|G|80|Razor wings|Steals your years|drain
+kraven-in-black|mid|B|76|Bare hands|Six feet under|slow
+mech-rhino|heavy|S|42|Horn drill|Everything on the tank|wild
+savior-cable|god|B|60|Mind over metal|A hand the size of a city|big
+apocalypses-domino|mid|G|77|Head hunter’s shot|Your luck ran out|finish
+captain-britain|heavy|B|78|Psychic sword|The shield of Britain|guard
+all-new-wolverine|heavy|G|87|Claw cross|This one’s for Logan|flurry
+bishop-the-hunter|heavy|B|60|Cyborg arm|Chases you through time|pierce
+blood-hunt-blade|heavy|G|84|Cursed sword|Puts out the sun|all
+guardian-of-the-nexus|heavy|S|38|Swamp grip|Every world at once|stun
+blood-hunt-werewolf|heavy|G|81|Huge claws|Off the leash|wild
+elsa-of-the-wall|mid|B|76|Shotgun|Holds the line|wild
+bat-morbius|heavy|B|79|Wing swipe|All bat|rage
+lightforce-knull|god|G|55|Burning light|Supernova|all
+gorr-of-the-black-world|god|B|58|Shadow whip|A planet of prisoners|all
+council-of-red|god|S|50|Ten deals at once|Every devil there is|wild
+the-necroworld|god|T|31|Black tendrils|A planet with teeth|drain
+eternal-flame-surtur|god|S|35|Burning sword|Asgard burns|all
+power-stone-ronan|god|T|47|Purple hammer|Judges the whole planet|all
+commander-shang-chi|heavy|B|85|Perfect kick|Five houses, five weapons|wild
+swapped-cloak-and-dagger|mid|S|71|Dark daggers|Dark and light|drain
+infinity-hood|heavy|B|63|Stolen power|One stone at a time|chain
+winter-hulk|heavy|S|52|Cold fist|Follows orders|finish
+nova-prime|god|G|91|Nova Force|The whole Nova Force|all
+darkchild|heavy|B|84|Burning Soulsword|All of Limbo|wild
+white-queen|heavy|G|60|Crushing thought|Checkmate|finish
+iron-cat|mid|B|86|Repulsor claw|Bad luck at full power|chain
+jewel|mid|B|68|Flying punch|Believed in it once|rally
+daredevil-elektra|mid|G|88|Sai strike|No killing. She promised|stun
+wenwu|god|G|70|Ring strike|A thousand years of practice|flurry`.split('\n').map(l => { const [id, ...k] = l.split('|'); return [id, k]; }));
 const TIERS = {god: ['God', 200, 40], heavy: ['Heavy', 150, 31], mid: ['Mid', 110, 24], street: ['Street', 80, 18]};   // name, health, power
 const BUILD = {T: [1.25, .85], G: [.82, 1.2], S: [1.25, .9], B: [1, 1]};
 const TEAM = 5, ROUNDS = 10;
@@ -326,7 +508,7 @@ const GEAR = {
   necrosword: ['reap', 'gorr knull hela venom carnage'],
   'hadron-enforcer': ['blast', 'rocket star-lord gamora drax mantis nebula kraglin yondu'],
 };
-const canUse = (item, id) => !GEAR[item] || GEAR[item][1].split(' ').includes(id);
+const canUse = (item, id) => !GEAR[item] || GEAR[item][1].split(' ').some(x => x === id || x === baseOf(id));
 const powerOf = item => GEAR[item]?.[0] || 'relic';
 // Home turf: 15% more health and power for whoever knows their way around. Maps get picked in this order too: Earth, then space, then everywhere else.
 const HOME = {
@@ -370,7 +552,7 @@ const HOME = {
   'quantum-realm': 'ant-man wasp stature kang ghost',
   'end-of-time': 'he-who-remains kang iron-lad loki sylvie god-of-stories kid-loki alligator-loki infinity-ultron captain-carter deadpool cable bishop spider-man-2099',
 };
-const atHome = (id, place) => !!HOME[place]?.split(' ').includes(id), turfs = id => Object.keys(HOME).filter(p => atHome(id, p));
+const atHome = (id, place) => !!HOME[place]?.split(' ').some(x => x === id || x === baseOf(id)), turfs = id => Object.keys(HOME).filter(p => atHome(id, p));
 
 // Other versions of someone. Nobody drafts these: a card turns into one mid-battle by living through a piece of its own story first, and only once.
 // who | version | the test | what they do on purpose, if it costs them a turn | how it reads
@@ -398,7 +580,189 @@ spider-man|black-suit-spider-man|low 50||Drop under half his health and make it 
 kang|he-who-remains|round 4||Still be standing in round 4.
 hawkeye|ronin|loss 2||Lose two teammates.
 thunderbolt-ross|red-hulk|low 50||Drop under half his health and make it to his next turn.
-jane-foster|mighty-thor|item mjolnir||Use Mjolnir.`.split('\n').map(l => { const [from, to, test, act, say] = l.split('|'), [name, n] = test.split(' '); return [to, {from, to, test: name, n: isNaN(n) ? n : +n, act, say}]; }));
+jane-foster|mighty-thor|item mjolnir||Use Mjolnir.
+abomination|chaos-abomination|fallen 5||Still be standing once five cards have fallen, on any team.
+adam-warlock|magus|round 5||Still be standing in round 5. His future shows up.
+aim|modok|round 3|Wake up M.O.D.O.K.|From round 3 on, they can skip a turn to wake him up.
+alligator-loki|hammer-eater-loki|uses 2||Use his special twice. Something was bound to go down.
+america-chavez|miss-america|dealt 120||Deal 120 damage.
+angel|archangel|low 50|Take Apocalypse’s deal|Under half his health, he can skip a turn to take Apocalypse’s deal.
+ant-man|giant-man|uses 1||Use his special. This time he stays that big.
+apocalypse|age-of-apocalypse|kos 2||Take out two enemies. Only the strong survive.
+asgardian-warriors|thor-corps|round 3|Call every Thor|From round 3 on, they can skip a turn to call every Thor there is.
+atlantean-army|giganto|grief|Blow the horn|After a teammate falls, they can skip a turn to blow Namor’s horn.
+baron-zemo|citizen-v|grief|Put on the costume|After a teammate falls, he can skip a turn to pass himself off as a hero.
+beast|dark-beast|kos 1||Take someone out. He was supposed to be the doctor.
+black-panther|king-of-the-dead|fallen 4||Still be standing once four cards have fallen, on any team.
+black-widow|symbiote-widow|grief|Let the symbiote in|After a teammate falls, she can skip a turn to let a symbiote in.
+brood|brood-queen|grief|Wake the queen|After a teammate falls, they can skip a turn to wake the queen.
+bullseye|dark-hawkeye|dealt 50||Deal 50 damage. He doesn’t miss, so it won’t take long.
+captain-carter|illuminati-carter|hits 4||Get hit four times and stay up. She could do this all day.
+captain-marvel|binary|hits 3||Get hit three times and stay up. She soaks it all in.
+carnage|dark-carnage|kos 2||Take out two enemies. He keeps a piece of each.
+chitauri|leviathan|round 3|Call a Leviathan|From round 3 on, they can skip a turn to call one down.
+colossus|juggernaut-colossus|low 50|Swear himself away|Under half his health, he can skip a turn to trade himself for power.
+cosmo|chief-cosmo|uses 1||Use her special.
+cyclops|phoenix-cyclops|loss 2||Lose two teammates. Their share of the fire goes to him.
+daredevil|shadowland-daredevil|kos 1||Take someone out. That’s the line he wasn’t supposed to cross.
+deadpool|dreadpool|kos 2||Take out two enemies. Then he can’t stop.
+doctor-octopus|superior-spider-man|low 50|Swap bodies|Under half his health, he can skip a turn to swap bodies with Spider-Man.
+doombots|vibranium-doombots|hits 4||Get hit four times and stay up. The armor stores it.
+dora-milaje|midnight-angels|round 3|Suit up|From round 3 on, they can skip a turn to put on the armor.
+dormammu|eternity-dormammu|round 5||Still be standing in round 5.
+drax|power-stone-drax|hits 4|Eat the shiny rock|After he’s been hit four times, he can skip a turn to swallow the Power Stone.
+falcon|captain-america-sam|grief|Pick up the shield|After a teammate falls, he can skip a turn to pick up the shield.
+fitz|the-doctor|round 3|Plug into the Framework|From round 3 on, he can skip a turn to plug into the Framework.
+frost-giants|ymir|round 5||Still be standing in round 5. He takes a while to wake up.
+galactus|lifebringer|low 50|Finish growing|Under half his health, he can skip a turn to climb back in his ship and finish growing.
+gambit|horseman-gambit|grief|Join Apocalypse|After a teammate falls, he can skip a turn to join Apocalypse.
+gamora|requiem|god||Take out a god, or any two enemies.
+ghost-rider|king-of-hell|kos 2||Take out two enemies.
+ghost-spider|gwenom|low 50||Drop under half her health and make it to her next turn.
+groot|grootfall|round 4||Still be standing in round 4. He just keeps growing.
+hela|queen-in-black|god||Take out a god, or any two enemies.
+hulkling|emperor-hulkling|round 3|Take the throne|From round 3 on, he can skip a turn to take the throne.
+human-torch|negative-zone-torch|loss 2||Lose two teammates. Then he holds the door by himself.
+hydra|secret-empire|kos 1||Take someone out.
+iceman|omega-iceman|uses 2||Use his special twice.
+invisible-woman|malice|hits 5||Get hit five times and stay up. Something in her snaps.
+iron-fist|immortal-iron-fist|uses 2||Use his special twice.
+iron-lad|kid-immortus|round 4||Still be standing in round 4. You can’t outrun time.
+iron-legion|house-party-protocol|grief|Call every suit|After a teammate falls, they can skip a turn to call in every suit there is.
+ironheart|lady-ironheart|duo||Use a team-up.
+juggernaut|kuurth|round 4|Pick up the hammer|From round 4 on, he can skip a turn to pick up the hammer.
+kate-bishop|lady-kate|loss 2||Lose two teammates. Someone has to hold the wall.
+kid-loki|agent-of-asgard|low 50|Let the old Loki in|Under half his health, he can skip a turn to let his older self take over.
+killmonger|king-killmonger|kos 1||Take someone out.
+kingpin|mayor-fisk|round 4||Still be standing in round 4. Then the votes come in.
+kraglin|captain-kraglin|grief|Think of Yondu|After a teammate falls, he can skip a turn to do it the way Yondu taught him.
+kree|supreme-intelligence|grief|Ask for orders|After a teammate falls, they can skip a turn to ask the Supreme Intelligence what to do.
+lance-hunter|commander-hunter|round 3|Take the top job|From round 3 on, he can skip a turn to take the top job.
+luke-cage|power-man|duo||Use a team-up. He always worked better with a partner.
+mack|director-mack|grief|Take over|After a teammate falls, he can skip a turn to take over.
+magneto|king-magnus|grief|Wish for a better world|After a teammate falls, he can skip a turn to ask Wanda for a better world.
+mantis|celestial-madonna|grief|Become who she is|After a teammate falls, she can skip a turn to become who she was born to be.
+maria-hill|director-hill|round 3|Take command|From round 3 on, she can skip a turn to take command.
+marvel-boy|the-protector|duo||Use a team-up.
+melinda-may|robot-may|low 50||Drop under half her health and make it to her next turn. That’s when the wires show.
+miles-morales|prowler-miles|kos 1||Take someone out.
+mister-sinister|sinister-system|uses 2||Use his special twice. He needs your genes.
+mockingbird|super-mockingbird|low 50|Take the serum|Under half her health, she can skip a turn to take the serum.
+moon-knight|khonshus-champion|kos 1||Take someone out. He takes their powers too.
+ms-marvel|x-men-ms-marvel|low 50|Join the X-Men|Under half her health, she can skip a turn to come back as one of the X-Men.
+my4yq6da3b6h|wakandan-space-empire|round 4||Still be standing in round 4.
+mystique|queen-of-madripoor|kos 1||Take someone out.
+namor|phoenix-namor|avenge||Lose a teammate, then take someone out.
+nebula|gauntlet-nebula|gods 5|Take the Gauntlet|Against a god, or anyone from round 5 on, she can skip a turn to take the Infinity Gauntlet.
+nick-fury|the-unseen|fallen 4||Still be standing once four cards have fallen. He has to watch.
+nightcrawler|uncanny-spider-man|uses 1||Use his special. Now he needs a disguise.
+nova-corps|nova-centurions|loss 1||Lose a teammate. The power goes to whoever’s left.
+original-human-torch|thinkers-torch|struck||Get hit by somebody’s special and stay up. Someone else is at the controls.
+outriders|the-outrider|uses 1||Use their special. The rest of them were a distraction.
+patriot|captain-america-eli|kos 1||Take someone out. He grows into it.
+phil-coulson|ghost-rider-coulson|gods 5|Let the Rider in|Against a god, or anyone from round 5 on, he can skip a turn to let the Ghost Rider in.
+phyla-vell|martyr|grief|Trade her soul|After a teammate falls, she can skip a turn to trade her soul for more power.
+prodigy|future-prodigy|uses 1||Use his special. This time he keeps what he learns.
+quake|destroyer-of-worlds|loss 2||Lose two teammates. Nobody’s left to hold her back.
+quicksilver|terrigen-quicksilver|low 50|Breathe the mist|Under half his health, he can skip a turn to breathe the Terrigen Mist.
+red-skull|red-onslaught|low 50||Drop under half his health and make it to his next turn.
+rocket|power-armor-rocket|low 50|Climb in the suit|Under half his health, he can skip a turn to climb in the suit.
+rogue|unity-rogue|uses 1||Use her special. This time it sticks.
+sabretooth|good-guy-sabretooth|struck||Get hit by somebody’s special and stay up. A spell turns him around.
+scarlet-witch|house-of-m-wanda|loss 2||Lose two teammates. She won’t lose another.
+sentinels|nimrod|round 4||Still be standing in round 4. The future sends a better one.
+sharon-carter|power-broker|kos 1||Take someone out.
+shield-agents|hammer-agents|grief|Hand it to Osborn|After a teammate falls, they can skip a turn to let Norman Osborn run things.
+silver-surfer|silver-surfer-black|goo||Take out two enemies, or just one if there’s a symbiote in the fight.
+simmons|deathlok-simmons|low 50|Get rebuilt|Under half her health, she can skip a turn to get rebuilt.
+skrulls|super-skrulls|uses 1||Use their special.
+speed|quicksilver-tommy|round 4||Still be standing in round 4. He grows up fast.
+spider-man-2099|white-suit-2099|low 50||Drop under half his health and make it to his next turn. The old suit’s done.
+spider-man-noir|the-spider|loss 2||Lose two teammates. Then the mask goes back on.
+spitfire|mi13-spitfire|low 50||Drop under half her health and make it to her next turn. Then the vampire wakes up.
+star-lord|master-of-the-sun|round 4||Still be standing in round 4. He’s been away a long time.
+stature|stinger|kos 1||Take someone out.
+storm|goddess-of-thunder|uses 2||Use her special twice. Someone in Asgard notices.
+sylvie|enchantress|uses 1||Use her special. Somebody in Asgard was watching.
+thanos|king-thanos|fallen 6||Still be standing once six cards have fallen, on any team.
+the-hand|the-hands-demon|grief|Wake the demon|After a teammate falls, they can skip a turn to wake what’s under the city.
+the-thing|blackbeard|round 3|Go be a pirate|From round 3 on, he can skip a turn to go back in time and be a pirate.
+throg|officer-throg|kos 1||Take someone out.
+ultron-drones|the-phalanx|uses 1||Use their special.
+union-jack|pendragon-union-jack|grief|Let the knight in|After a teammate falls, he can skip a turn to let an old spirit in.
+venom|king-in-black-venom|god||Take out a god, or any two enemies.
+war-machine|iron-patriot|round 3|Get a paint job|From round 3 on, he can skip a turn to get a paint job.
+wasp|red-queen|avenge||Lose a teammate, then take someone out.
+wiccan|demiurge|uses 2||Use his special twice. Say it till it’s true.
+winter-soldier|captain-america-bucky|avenge||Lose a teammate, then take someone out.
+yo-yo|slingshot|hits 2||Get hit twice and stay up.
+yondu|original-yondu|round 4||Still be standing in round 4. The future’s where he’s from.
+young-vision|iron-lads-armor|low 50||Drop under half his health and make it to his next turn.
+shuri|black-panther-shuri|grief|Drink the herb|After a teammate falls, she can skip a turn to drink the herb.
+okoye|midnight-angel-okoye|low 50||Drop under half her health and make it to her next turn.
+mbaku|king-mbaku|round 3|Ask for the throne|From round 3 on, he can skip a turn to ask for the throne.
+nakia|malice-nakia|low 50|Take Killmonger’s help|Under half her health, she can skip a turn to let Killmonger fix her.
+wkabi|captain-wkabi|duo||Use a team-up. This one’s loyal.
+odin|destroyer-odin|gods 4|Get in the Destroyer|Against a god, or anyone from round 4 on, he can skip a turn to climb in the Destroyer.
+valkyrie|king-valkyrie|loss 1||Lose a teammate. Someone has to lead.
+lady-sif|berserker-sif|low 50|Read the spell|Under half her health, she can skip a turn to read the berserker spell.
+heimdall|blind-heimdall|hits 5||Get hit five times and stay up. He loses his sight, not his aim.
+beta-ray-bill|twilight-sword-bill|low 50||Drop under half his health and make it to his next turn. The hammer breaks first.
+yelena-belova|white-widow|kos 1||Take someone out.
+red-guardian|new-avenger-alexei|dealt 60||Deal 60 damage. Somebody finally notices.
+us-agent|captain-america-walker|avenge||Lose a teammate, then take someone out. Then he loses it.
+ghost|saboteur-ghost|uses 1||Use her special.
+taskmaster|taskmaster-antonia|struck||Get hit by somebody’s special and stay up. Seeing it once is enough.
+ikaris|ikaris-the-betrayer|loss 2||Lose two teammates. He knew that was coming.
+sersi|uni-mind-sersi|duo||Use a team-up. That’s how the Uni-Mind works.
+thena|mahd-wyry-thena|low 50||Drop under half her health and make it to her next turn.
+gilgamesh|the-forgotten-one|round 4||Still be standing in round 4.
+makkari|hurricane|uses 1||Use her special.
+druig|prime-eternal-druig|kos 1||Take someone out.
+black-bolt|the-midnight-king|dealt 160||Deal 160 damage. That’s him done being careful.
+medusa|queen-of-new-attilan|grief|Take the crown|After a teammate falls, she can skip a turn to take the crown.
+karnak|magister-karnak|dealt 60||Deal 60 damage. He’s been taking notes.
+gorgon|twice-changed-gorgon|hits 4||Get hit four times and stay up.
+lockjaw|pet-avengers-lockjaw|duo||Use a team-up.
+crystal|the-peoples-crystal|duo||Use a team-up.
+corvus-glaive|lord-corvus-glaive|loss 2||Lose two teammates. The throne’s empty.
+proxima-midnight|proxima-reborn|low 34||Drop under a third of her health and make it to her next turn.
+ebony-maw|thanes-teacher|uses 2||Use his special twice.
+cull-obsidian|black-dwarf|hits 4||Get hit four times and stay up.
+supergiant|supergiants-ghost|low 50||Drop under half her health and make it to her next turn.
+mysterio|old-man-logans-mysterio|uses 2||Use his special twice.
+sandman|mud-thing|hits 5||Get hit five times and stay up.
+electro|supercharged-electro|dealt 140||Deal 140 damage. He was only warming up.
+vulture|young-vulture|kos 1||Take someone out.
+kraven|kraven-in-black|kos 1||Take someone out, then wear the suit.
+rhino|mech-rhino|hits 4|Climb in the mech|After he’s been hit four times, he can skip a turn to climb in the mech.
+cable|savior-cable|uses 2||Use his special twice.
+domino|apocalypses-domino|kos 1||Take someone out.
+psylocke|captain-britain|duo||Use a team-up.
+x-23|all-new-wolverine|grief|Put on the yellow suit|After a teammate falls, she can skip a turn to put on the yellow suit.
+bishop|bishop-the-hunter|round 4||Still be standing in round 4.
+blade|blood-hunt-blade|kos 2||Take out two enemies. Something old wakes up.
+man-thing|guardian-of-the-nexus|round 4||Still be standing in round 4.
+werewolf-by-night|blood-hunt-werewolf|low 50||Drop under half his health and make it to his next turn.
+elsa-bloodstone|elsa-of-the-wall|loss 2||Lose two teammates. The wall still has to hold.
+morbius|bat-morbius|low 50|Try the cure again|Under half his health, he can skip a turn to try the cure again.
+knull|lightforce-knull|low 50||Drop under half his health and make it to his next turn. Losing the dark won’t stop him.
+gorr|gorr-of-the-black-world|fallen 5||Still be standing once five cards have fallen, on any team.
+mephisto|council-of-red|uses 2||Use his special twice.
+ego|the-necroworld|hits 5||Get hit five times and stay up.
+surtur|eternal-flame-surtur|round 3|Relight the crown|From round 3 on, he can skip a turn to put his crown in the Eternal Flame.
+ronan|power-stone-ronan|gods 5|Steal the Power Stone|Against a god, or anyone from round 5 on, he can skip a turn to put the Power Stone in his hammer.
+shang-chi|commander-shang-chi|grief|Take over the family|After a teammate falls, he can skip a turn to take over his father’s army.
+cloak-and-dagger|swapped-cloak-and-dagger|struck||Get hit by somebody’s special and stay up. Their powers flip.
+the-hood|infinity-hood|kos 2||Take out two enemies.
+she-hulk|winter-hulk|struck||Get hit by somebody’s special and stay up. The Red Room does the rest.
+nova|nova-prime|loss 2||Lose two teammates. Someone has to carry it all.
+magik|darkchild|low 50||Drop under half her health and make it to her next turn.
+emma-frost|white-queen|kos 1||Take someone out.
+black-cat|iron-cat|round 3|Steal the armor|From round 3 on, she can skip a turn to steal Iron Man’s armor.
+jessica-jones|jewel|duo||Use a team-up.
+elektra|daredevil-elektra|grief|Put on the red suit|After a teammate falls, she can skip a turn to put on the red suit.
+the-mandarin|wenwu|loss 2||Lose two teammates. That’s when he puts the rings back on.`.split('\n').map(l => { const [from, to, test, act, say] = l.split('|'), [name, n] = test.split(' '); return [to, {from, to, test: name, n: isNaN(n) ? n : +n, act, say}]; }));
 const versions = id => Object.values(WAYS).filter(w => w.from === id);
 const HULKS = ['hulk', 'she-hulk', 'world-breaker-hulk', 'maestro', 'red-hulk', 'abomination'], GOO = ['venom', 'carnage', 'black-suit-spider-man', 'red-goblin', 'knull'];
 // Team-ups: two people who go together, what they do about it, and what it's called. It goes off on the turn of whoever comes up first, takes both their turns, and works once a battle.
@@ -681,7 +1045,7 @@ elektra|the-hand|barrage
 elektra|wolverine|breach
 the-mandarin|red-skull|sweep
 the-mandarin|aim|barrage`.split('\n').map(l => { const [a, b, code, name] = l.split('|'); return {key: a + '+' + b, a, b, code, name}; });
-const baseOf = id => WAYS[id]?.from || id;          // another version of someone still has their team-ups
+const baseOf = id => WAYS[id]?.from || id;          // another version of someone still has their team-ups, their home and their items
 // shortcut: nobody wrote a team-up for a character he adds himself, so they get one with any teammate. Picking a partner in the app is worth it once he adds a few.
 const duosOf = id => { const me = baseOf(id), l = DUOS.filter(d => d.a === me || d.b === me); return l.length ? l : [{key: me + '+', a: me, b: '', code: 'crush', name: 'Side by Side'}]; };
 const partnerOf = (d, id) => d.a === baseOf(id) ? d.b : d.a;
@@ -721,10 +1085,10 @@ const FORMATS = {
   heavy: ['Heavy Hitters', 'Five heavies each. Bring the building down.', ['heavy', 'heavy', 'heavy', 'heavy', 'heavy']],
   ladder: ['The Ladder', 'Start on the street and work your way up to a god.', ['street', 'mid', 'mid', 'heavy', 'god']],
   good: ['Heroes Only', 'Best of the best against the rest of the best.', ['good', 'good', 'good', 'good', 'good']],
-  boss: ['Boss Fight', 'One of you is a god with a mountain of health. The rest of you are street level.', ['street', 'street', 'street', 'street'], {picks: ['god'], hp: [0, 0, 2.25, 2.75, 2.45, 2.85], pow: 1.2}],
-  minions: ['Boss and Minions', 'The boss brings two armies. Fight through them, or go straight for the boss.', ['mid', 'mid', 'mid', 'mid'], {picks: ['god', 'army', 'army'], hp: [0, 0, 2.2, 2.9, 2.7, 3.4], pow: 1.4}],
-  final: ['Final Form', 'The boss picks two gods. Beat the first one and the second one steps in, fresh.', ['mid', 'street', 'mid', 'street'], {picks: ['god', 'god'], hp: [0, 0, 1.3, 1.85, 1.55, 1.85], pow: 1.4}],
-  ender: ['World Ender', 'Everyone gets heavies. The boss still isn’t worried.', ['heavy', 'heavy', 'heavy', 'heavy'], {picks: ['god'], hp: [0, 0, 2.85, 3.2, 2.85, 3.15], pow: 2.2}],
+  boss: ['Boss Fight', 'One of you is a god with a mountain of health. The rest of you are street level.', ['street', 'street', 'street', 'street'], {picks: ['god'], hp: [0, 0, 2.25, 2.85, 2.5, 2.9], pow: 1.2}],
+  minions: ['Boss and Minions', 'The boss brings two armies. Fight through them, or go straight for the boss.', ['mid', 'mid', 'mid', 'mid'], {picks: ['god', 'army', 'army'], hp: [0, 0, 2.15, 3, 2.65, 3.4], pow: 1.4}],
+  final: ['Final Form', 'The boss picks two gods. Beat the first one and the second one steps in, fresh.', ['mid', 'street', 'mid', 'street'], {picks: ['god', 'god'], hp: [0, 0, 1.45, 1.95, 1.55, 1.95], pow: 1.4}],
+  ender: ['World Ender', 'Everyone gets heavies. The boss still isn’t worried.', ['heavy', 'heavy', 'heavy', 'heavy'], {picks: ['god'], hp: [0, 0, 2.8, 3.25, 2.85, 3.2], pow: 2.2}],
 };
 const RULE = {street: 'Street level', mid: 'A mid-tier card', heavy: 'A heavy hitter', god: 'A god', bad: 'A villain or anti-hero', good: 'A hero', army: 'An army', any: 'Anyone at all'};
 const fits = (rule, c) => rule === 'any' || (rule === 'army' ? c.tag === 'army' : rule === 'bad' ? ['villain', 'anti'].includes(c.tag) : rule === 'good' ? c.tag === 'hero' : c.tag !== 'army' && tierOf(c) === rule);
@@ -779,10 +1143,10 @@ function newBattle(teams, {raid, place = '', find = id => ({id})} = {}) {
   advance(B); return B;
 }
 // A card as it is in this battle: better at home, and bigger as the boss. A boss that has nobody to help gets more health, so any god can be one.
-const ALONE = {'adam-warlock': 1.42, apocalypse: 1.18, 'doctor-strange': 1.65, dormammu: 1.21, galactus: 0.9, hela: 1.39, hulk: 0.85, 'jean-grey': 1.01, 'scarlet-witch': 0.75, sentry: 0.82, 'silver-surfer': 0.88, thanos: 0.98, thor: 0.7, odin: 1.11, 'black-bolt': 0.87, knull: 0.89, gorr: 1.24, mephisto: 1.38, ego: 0.88, surtur: 1.02};
+const ALONE = {'adam-warlock': 1.29, apocalypse: 1.01, 'doctor-strange': 1.38, dormammu: 1.22, galactus: 0.92, hela: 1.16, hulk: 0.95, 'jean-grey': 1.1, 'scarlet-witch': 0.85, sentry: 1.1, 'silver-surfer': 0.97, thanos: 1.01, thor: 0.77, odin: 1.16, 'black-bolt': 1.07, knull: 0.67, gorr: 1.2, mephisto: 1.17, ego: 0.88, surtur: 1.01};
 function suited(B, k, boss) {
   const t = atHome(k.id, B.place) ? 1.15 : 1, up = boss ? B.up : null;
-  return {...k, base: Math.round(k.hp * t), hp: Math.round(k.hp * t * (up ? up.hp * (ALONE[k.id] || 1) : 1)), pow: Math.round(k.pow * t * (up ? up.pow * up.rise ** Math.max(0, B.round - 1) : 1)), turf: t > 1};
+  return {...k, base: Math.round(k.hp * t), hp: Math.round(k.hp * t * (up ? up.hp * (ALONE[k.id] || ALONE[baseOf(k.id)] || 1) : 1)), pow: Math.round(k.pow * t * (up ? up.pow * up.rise ** Math.max(0, B.round - 1) : 1)), turf: t > 1};
 }
 // Who is on the same side: a player's own team, or everyone who isn't the boss.
 const sideOf = (B, u) => B.boss == null ? u.p : +(u.p !== B.boss);
@@ -803,8 +1167,8 @@ function targets(B, u, code) {
   const foes = alive(B).filter(v => sideOf(B, v) !== mine), clear = ['pierce', 'sever', 'breach', 'smite'].includes(code) ? foes : foes.filter(v => !v.fx.hide && (v.fx.wall || !foes.some(w => sideOf(B, w) === sideOf(B, v) && w.fx.wall && !w.fx.hide)));
   return clear.length ? clear : foes;
 }
-// A card turns into another one where it stands. It keeps its player, its place and what it has done, and comes in with its special ready.
-function become(B, u, id, out, health = Math.max(.6, u.hp / u.max)) {
+// A card turns into another one where it stands. It keeps its player, its place and what it has done, and comes in with its special ready and at least 60% health. A boss gets no such help.
+function become(B, u, id, out, health = Math.max(u.boss ? 0 : .6, u.hp / u.max)) {
   const k = suited(B, B.forms[id], u.boss);
   Object.assign(u, k, {max: k.hp, hp: Math.round(k.hp * health), fx: {}, charge: MOVES[k.code].wait, ways: [], from: u.id, ...u.boss && {wind: 9}});
   out.push({i: u.i, turn: id, hp: u.hp, max: u.max});
@@ -821,12 +1185,13 @@ const TESTS = {
   kos: (B, u, n) => u.kos >= n, uses: (B, u, n) => u.uses >= n, item: (B, u, n) => !!u.held?.includes(n), mended: (B, u) => !!u.mended, god: (B, u) => !!u.slayer || u.kos >= 2,
   loss: (B, u, n) => down(mates(B, u)) >= n, alone: (B, u) => mates(B, u).length > 0 && !mates(B, u).some(x => x.hp > 0), avenge: (B, u) => !!u.kos && down(mates(B, u)) > 0, fallen: (B, u, n) => down(B.units) >= n,
   goo: (B, u) => u.kos >= (B.units.some(x => GOO.includes(x.id)) ? 1 : 2), round: (B, u, n, mine) => mine && B.round >= n, low: (B, u, n, mine) => mine && u.hp < u.max * n / 100,
+  dealt: (B, u, n) => u.dealt >= n, hits: (B, u, n) => u.hits >= n, struck: (B, u) => !!u.struck, duo: (B, u) => !!u.paired, gods: (B, u, n) => B.round >= n || foesOf(B, u).some(x => x.tier === 'god'),
   doom: (B, u) => foesOf(B, u).some(x => ['doctor-doom', 'god-emperor-doom'].includes(x.id)), hulks: (B, u) => foesOf(B, u).some(x => x.tier === 'god' || HULKS.includes(x.id)), grief: (B, u) => down(mates(B, u)) > 0, dying: (B, u) => u.hp < u.max / 3,
 };
 // How far along u is on a version that takes counting.
-const soFar = (B, u, id) => { const {test, n} = WAYS[id], x = {kos: u.kos || 0, uses: u.uses || 0, round: B.round, loss: down(mates(B, u)), fallen: down(B.units)}[test]; return x == null ? '' : `${Math.min(x, n)} of ${n}`; };
+const soFar = (B, u, id) => { const {test, n} = WAYS[id], x = {kos: u.kos || 0, uses: u.uses || 0, round: B.round, loss: down(mates(B, u)), fallen: down(B.units), dealt: u.dealt, hits: u.hits || 0}[test]; return x == null ? '' : `${Math.min(x, n)} of ${n}`; };
 const passed = (B, u, id, mine) => { const w = WAYS[id]; return TESTS[w.test](B, u, w.n, mine); };
-const chances = (B, u) => (u.ways || []).filter(id => WAYS[id].act && passed(B, u, id));      // the ones u could spend this turn on
+const chances = (B, u) => (u.ways || []).filter(id => WAYS[id].act && passed(B, u, id, true));      // the ones u could spend this turn on
 function unlock(B, out, who, mine) { if (!settled(B)) for (const u of who) { const id = u.hp > 0 && u.ways?.find(id => !WAYS[id].act && passed(B, u, id, mine)); if (id) become(B, u, id, out); } }
 // The team-ups u has the other half of on the field, with who that is. wait: why it can't be this turn, if it can't.
 const duosNow = (B, u) => duosOf(u.id).flatMap(d => {
@@ -841,6 +1206,7 @@ function act(B, u, code, v, pal) {
     if (x.hp <= 0) return 0;
     if (x.fx.hide && !through) { out.push({i: x.i, text: 'Missed'}); return 0; }
     const soak = through ? 0 : Math.min(x.fx.shield || 0, d), lost = Math.min(x.hp, d - soak);
+    if (x !== u) { x.hits = (x.hits || 0) + 1; if (code !== 'hit') x.struck = true; }
     if (soak) x.fx.shield -= soak;
     x.hp -= lost; if (x !== u) { const half = pal ? Math.round(lost / 2) : 0; u.dealt += lost - half; if (pal) pal.dealt += half; }
     out.push({i: x.i, hit: lost, soak, hp: x.hp});
@@ -909,7 +1275,7 @@ function takeTurn(B, code, t, item) {
   if (item) { B.used.push(item); (u.held ??= []).push(item); }
   if (extra) u.wind = 0;
   if (special) { u.charge = 0; u.uses = (u.uses || 0) + 1; }
-  if (duo) { B.used.push(code); pal.spent = 1; out.push({i: pal.i, join: 1}); }
+  if (duo) { B.used.push(code); pal.spent = 1; u.paired = pal.paired = true; out.push({i: pal.i, join: 1}); }
   if (way) become(B, u, code, out); else out.push(...act(B, u, move, t == null ? null : B.units[t], pal));
   both.forEach((x, k) => {
     if (x.hp <= 0 || way) return;
