@@ -18,12 +18,16 @@ const FONTS = {oswald: ['Oswald', '200 700'], gelasio: ['Gelasio', '400 700']}; 
 for (const f in FONTS) { const from = `node_modules/@fontsource-variable/${f}/`; fs.copyFileSync(`${from}files/${f}-latin-wght-normal.woff2`, `page/fonts/${f}.woff2`); fs.copyFileSync(from + 'LICENSE', `page/fonts/${f}-license.txt`); }
 
 // ---- the page: whatever online.js uses out of CLASH, and whatever that uses in turn
+// The campaign's buttons sit in CLASH's own list of buttons, so they come over by name.
+const buttons = parse(js, {ecmaVersion: 'latest'}).body.flatMap(n => n.declarations || []).find(d => d.id.name === 'acts').init.properties, taleActs = 'openTale startOver nextPanel prevPanel skipScene lean decide rewind playToy skipToy lore bench mate foe skill learn pack forget wear patch toFight arm stunt onward'.split(' ').map(k => { const p = buttons.find(p => p.key.name === k); if (!p) throw new Error('no such button: ' + k); return js.slice(p.start, p.end); });
+const all = `${js}\nconst taleActs = {${taleActs.join(',\n')}};`; fs.cpSync('/home/claude/clash/story', 'page/story', {recursive: true});
 const own = fs.readFileSync('online.js', 'utf8'), ids = node => { const out = new Set(); full(node, n => { if (n.type === 'Identifier') out.add(n.name); }); return out; };
 const named = n => n.id ? [n.id.name] : n.type === 'VariableDeclaration' ? n.declarations.flatMap(d => d.id.type === 'Identifier' ? [d.id.name] : []) : [];
-const mine = parse(own, {ecmaVersion: 'latest', sourceType: 'module'}), owned = new Set(mine.body.flatMap(named)), tops = parse(js, {ecmaVersion: 'latest'}).body.map(n => ({n, names: named(n)})), where = new Map(tops.flatMap(t => t.names.map(x => [x, t])));
-const take = new Set(), todo = [...ids(mine)].filter(x => !owned.has(x));
+const mine = parse(own, {ecmaVersion: 'latest', sourceType: 'module'}), owned = new Set(mine.body.flatMap(named)), tops = parse(all, {ecmaVersion: 'latest'}).body.map(n => ({n, names: named(n)})), where = new Map(tops.flatMap(t => t.names.map(x => [x, t])));
+const take = new Set(), todo = [...ids(mine)].filter(x => !owned.has(x)), story = ['/* ---- Story mode', '/* ---- What the buttons do'].map(x => all.indexOf(x));
+for (const t of tops) if (!t.names.length && t.n.start > story[0] && t.n.start < story[1]) { take.add(t); todo.push(...[...ids(t.n)].filter(x => !owned.has(x))); }      // the few lines that add to something already made
 while (todo.length) { const t = where.get(todo.pop()); if (!t || take.has(t)) continue; const clash = t.names.find(x => owned.has(x)); if (clash) throw new Error('both declare ' + clash); take.add(t); todo.push(...[...ids(t.n)].filter(x => !owned.has(x))); }
-const from = tops.filter(t => take.has(t)).map(t => js.slice(t.n.start, t.n.end)).join('\n');
+const from = tops.filter(t => take.has(t)).map(t => all.slice(t.n.start, t.n.end)).join('\n');
 const API = process.env.API || 'https://nrwpyjhnitxgrujpxmil.supabase.co', KEY = 'sb_publishable_lkOieBJ10PXeLXyZCWIlrw_Y353uTUP';      // the public key: it only opens the front door
 fs.writeFileSync('.entry.js', `import {RealtimeClient} from '@supabase/realtime-js';\nimport {waiting, mark, APP, CREW} from './fn/table.js';\nconst API = ${JSON.stringify(API)}, KEY = ${JSON.stringify(KEY)}, DECK = ${JSON.stringify(full_)};\n${from}\n${own}`);
 const {build} = await import('esbuild'), r = await build({entryPoints: ['.entry.js'], bundle: true, minify: true, format: 'iife', target: 'chrome100', write: false, legalComments: 'none'}), code = r.outputFiles[0].text.replaceAll('</script', '<\\/script').replace('<img src=', '<img loading="lazy" src=');
@@ -52,6 +56,10 @@ fs.writeFileSync(process.env.OUT || 'page/index.html', `<!DOCTYPE html>
 #nudge{bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:14px}
 #nudge p{margin:0}
 main:has(.arena){padding-bottom:0}
+.solo{position:relative;display:block;width:100%;height:auto;min-height:190px;margin:26px 0 0;padding:0;border-color:var(--gold);overflow:hidden;text-align:left}
+.solo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.solo span{position:absolute;inset:auto 0 0;padding:44px 14px 12px;background:linear-gradient(transparent,#0b0607f2 60%);font:500 16px/1.3 var(--disp);color:var(--dim)}
+.solo b{display:block;font:600 24px/1.2 var(--disp);color:var(--ink)}
 @media(min-width:900px){
 #sheet{height:fit-content;max-height:min(88vh,900px);margin:auto;border:1px solid var(--line);border-radius:10px}
 .front{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
