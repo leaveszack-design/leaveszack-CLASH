@@ -58,7 +58,7 @@ async function run() {
     if (old && G.say) toast(G.say);
     if (old !== G.step) scrollTo(0, 0);
     draw(old !== G.step);
-    if (G.step === 'battle' && old) old !== 'battle' ? sound('start', .6) : missed.length && G.B.now != null && may(G.B.units[G.B.now].p) && sound('turn', .2);
+    if (G.step === 'battle' && old === 'map') { await land(); sound('start', .1); } else if (G.step === 'battle' && old && missed.length && G.B.now != null && may(G.B.units[G.B.now].p)) sound('turn', .2);
     if (G.step === 'done' && old === 'battle') { board_(); if (G.won.length) { sound(G.won.includes(mySeat) ? 'win' : 'lose'); crown(); } }
   }
   playing = false;
@@ -159,6 +159,7 @@ const acts = {
   back() { sheet?.prev ? openSheet(sheet.prev) : $('sheet').close(); },
   endReveal() { $('reveal').close(); },
 };
+noSlips();
 document.addEventListener('click', e => { const b = e.target.closest('[data-do]'); wake(); if (b) acts[b.dataset.do](b.dataset, b); });
 document.addEventListener('keydown', e => { if (e.key !== 'Enter') return; if (e.target.matches('#cd')) $('joinCode').click(); else if (e.target.matches('#nm')) ($('joinLink') || $('cd')?.value && $('joinCode') || $('host')).click(); else if (e.target.dataset.squad) e.target.blur(); });
 document.addEventListener('change', e => { if (!e.target.dataset.squad) return; const squad = e.target.value.trim(); keep('squad', squad); if (squad !== G?.players[mySeat]?.squad) send('name', {squad}); });
