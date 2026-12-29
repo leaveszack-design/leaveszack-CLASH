@@ -134,7 +134,7 @@ ${host ? `${modes()}<button class="quiet" id="lock" data-do="lock">${G.locked ? 
 };
 const canShare = () => !!navigator.share && matchMedia('(pointer:coarse)').matches;      // a computer's share window is more trouble than a copied link
 
-function draw(enter) { paint(app, page === 'story' ? tale ? taleView() : at.startsWith('lore-') ? lorePage() : shelfOf() : page === 'tiers' ? tierPage() : page === 'multi' ? lobby() : page === 'home' || !G ? menu() : game()); app.className = enter ? 'enter' : ''; }
+function draw(enter) { paint(app, page === 'story' ? tale ? taleView() : at.startsWith('lore-') ? lorePage() : shelfOf() : page === 'tiers' ? tierPage() : page === 'multi' ? lobby() : page === 'home' || !G ? menu() : game()); app.className = enter ? 'enter' : ''; soundtrack(); }
 const drawSheet = () => paint($('sheet'), {gear: gearSheet, team: teamSheet, look: lookSheet, mate: mateSheet, foe: foeSheet, who: whoSheet}[sheet.kind]());
 function openSheet(s) { sheet = s; drawSheet(); $('sheet').open || $('sheet').showModal(); $('sheet').scrollTop = 0; }
 
@@ -190,13 +190,13 @@ const acts = {
   endReveal() { $('reveal').close(); },
 };
 noSlips();
-document.addEventListener('click', e => { const b = e.target.closest('[data-do]'); wake(); if (b) acts[b.dataset.do](b.dataset, b); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-do]'); wake(); soundtrack(); if (b) acts[b.dataset.do](b.dataset, b); });
 document.addEventListener('keydown', e => { if (e.key !== 'Enter') return; if (e.target.matches('#cd')) $('joinCode').click(); else if (e.target.matches('#nm')) ($('joinLink') || $('cd')?.value && $('joinCode') || $('host')).click(); else if (e.target.dataset.squad) e.target.blur(); });
 document.addEventListener('change', e => { if (!e.target.dataset.squad) return; const squad = e.target.value.trim(); keep('squad', squad); if (squad !== G?.players[mySeat]?.squad) send('name', {squad}); });
 $('sheet').addEventListener('cancel', e => { e.preventDefault(); acts.back(); });      // the phone's own back gesture does what the arrow does
 $('sheet').addEventListener('close', () => { sheet = null; if (page === 'story') draw(); });
 $('reveal').addEventListener('close', e => { e.target.innerHTML = ''; });
-document.addEventListener('visibilitychange', () => document.hidden ? quiet() : look());
+document.addEventListener('visibilitychange', () => { if (document.hidden) { quiet(); ears?.suspend(); } else { if (ears) wake(); look(); } });
 addEventListener('online', look);
 addEventListener('hashchange', () => { if (page !== 'game' && location.hash.slice(1) !== at) route(); });      // the phone's back gesture
 addEventListener('pointerdown', () => finger = true); for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => finger = false);
