@@ -1,10 +1,19 @@
 // Thousands of random online games against the server's rules, of every kind and size, with people who tap out of turn, go quiet and come back.
 import assert from 'node:assert/strict'; import {handle, waiting, mark, WAIT, VETO, APP, CREW, Nope} from './fn/table.js'; import {DECK} from './fn/deck.js'; import {targets, charged, chances, canUse, powerOf, MOVES, WAYS, picks, bossOf, together, draftable, fair, fits, duosNow, wrath} from './fn/rules.js';
+function friends() {
+  const people = new Map(), pals = new Map(), asked = new Map(), copy = structuredClone, k = (a, b) => a + ' ' + b;
+  return {people, pals_: pals, asked,
+    async person(c) { return people.has(c) ? copy(people.get(c)) : null; }, async addPerson(p) { if (people.has(p.code)) return false; people.set(p.code, {seen: new Date(0).toISOString(), ...copy(p)}); return true; }, async savePerson(c, x) { Object.assign(people.get(c), copy(x)); },
+    async dropPerson(c) { people.delete(c); for (const m of [pals, asked]) for (const x of [...m.keys()]) if (x.split(' ').includes(c)) m.delete(x); },
+    async pals(c) { return [...pals].filter(([x, off]) => x.startsWith(c + ' ') && !off).map(([x]) => copy(people.get(x.slice(7)))); },
+    async link(a, b) { if (pals.get(k(b, a))) return false; pals.set(k(a, b), false); pals.set(k(b, a), false); return true; }, async unlink(a, b) { pals.delete(k(b, a)); pals.set(k(a, b), true); asked.delete(k(a, b)); asked.delete(k(b, a)); },
+    async invites(c, since) { return [...asked].filter(([x, i]) => x.startsWith(c + ' ') && i.at > since).map(([x, i]) => ({code: x.slice(7), name: people.get(x.slice(7)).name, game: i.game})); }, async invite(to, from, game) { asked.set(k(to, from), {game, at: this.clock?.() ?? Date.now()}); }, async noInvite(to, from) { asked.delete(k(to, from)); }};
+}
 export function memory() {                    // the same answers the real tables give
   const rows = new Map(), done = [], knocks = new Map(), copy = structuredClone;
   return {rows, done, knocks, async tidy() { return 0; }, async add(code, state, keys) { if (rows.has(code)) return null; const wire = crypto.randomUUID().replaceAll('-', ''); rows.set(code, copy({code, state, keys, wire, version: 1})); return {wire}; }, async get(code) { return rows.has(code) ? copy(rows.get(code)) : null; },
     async save(code, v, state, keys) { const r = rows.get(code); if (r?.version !== v) return false; Object.assign(r, copy({state, keys, version: v + 1})); this.told?.(code); return true; }, async drop(code) { rows.delete(code); }, async record(r) { done.push(r); }, async board() { return done; },
-    async knock(what, most, mins, more = 1) { const n = (knocks.get(what) || 0) + more; knocks.set(what, n); return n <= most; }};
+    async knock(what, most, mins, more = 1) { const n = (knocks.get(what) || 0) + more; knocks.set(what, n); return n <= most; }, ...friends()};
 }
 if (process.argv[1].endsWith('sim.mjs')) {
   const any = l => l[Math.floor(Math.random() * l.length)], N = +process.argv[2] || 400, seen = {}, wins = {boss: 0, crew: 0}, CARDS = draftable(DECK.fighters); let turns = 0, moves = 0, quiet = 0, pairs = 0, ways = 0, vetoes = 0, traded = 0, biggest = 0;

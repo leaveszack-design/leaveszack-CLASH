@@ -1,13 +1,15 @@
 // One online card game, as the server sees it. Phones only say what they want to do; this decides whether it happens.
 import {FORMATS, WAYS, MOVES, MOST, bossOf, upOf, together, picks, kinds, unpick, trade, fair, draftable, fits, canUse, powerOf, newBattle, takeTurn, targets, charged, chances, duosNow, wrath, standings} from './rules.js';
 import {DECK} from './deck.js';
+import {DOES} from './friends.js';
 
 export const APP = 8;                      // goes up when an open page from before an update couldn't play with this one. Those get told to refresh
 export const CREW = 6;                     // the most people in a game
 export const WAIT = 45e3, VETO = 5e3;      // how long someone can go quiet before the game plays for them, and how long a pick can be vetoed before the next one
 export class Nope extends Error {}         // a no with a reason worth showing on the phone
 const need = (ok, text) => { if (!ok) throw new Nope(text); };
-const TURN = 'It’s not your turn.', LATE = 'Someone got there first.', SOON = 'Give the others a second to veto.', HOST = 'Only whoever is first on the list can do that.', SLOW = 'That’s a lot of tries. Wait a few minutes.';
+const TURN = 'It’s not your turn.', LATE = 'Someone got there first.', SOON = 'Give the others a second to veto.', HOST = 'Only whoever is first on the list can do that.';
+export const SLOW = 'That’s a lot of tries. Wait a few minutes.';
 // Every coin flip on the server comes from the same source as its keys, so nobody can work out the next one.
 const dice = n => crypto.getRandomValues(new Uint32Array(1))[0] % n;
 const any = l => l[dice(l.length)];
@@ -134,17 +136,19 @@ export function play(g, p, a, now) {
 }
 
 // Names are plain text: no invisible or backwards characters, no stacks of accents, 24 characters at most.
-const clean = t => typeof t !== 'string' ? '' : [...t.slice(0, 200).normalize('NFC').replace(/[\p{C}\p{Z}\s]+/gu, ' ').replace(/(\p{M}{2})\p{M}+/gu, '$1').trim()].slice(0, 24).join('').trim();
+export const clean = t => typeof t !== 'string' ? '' : [...t.slice(0, 200).normalize('NFC').replace(/[\p{C}\p{Z}\s]+/gu, ' ').replace(/(\p{M}{2})\p{M}+/gu, '$1').trim()].slice(0, 24).join('').trim();
 const same = (a, b) => a.normalize('NFKC').toLowerCase() === b.normalize('NFKC').toLowerCase();
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 export const hash = async t => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)));
-const id6 = () => hex(crypto.getRandomValues(new Uint8Array(4))), letters = () => Array.from({length: 4}, () => any([...'BCDFGHJKLMNPQRSTVWXZ'])).join('');   // no vowels, so no words
+const id6 = () => hex(crypto.getRandomValues(new Uint8Array(4)));
+export const letters = (n = 4) => Array.from({length: n}, () => any([...'BCDFGHJKLMNPQRSTVWXZ'])).join('');   // no vowels, so no words
 // One request from a phone: what to do (do), which game, and the seat it says it has (me) with that seat's key. Only a hash of each key is kept.
 // db keeps the games. A save only goes through if nobody else saved first, and then this tries again on top of theirs. db.knock counts tries from one address and says whether there are any left.
 export async function handle(b, db, now = Date.now()) {
   need(b && typeof b === 'object' && !Array.isArray(b), 'That’s not a move.');
   if (b.a !== APP) throw Object.assign(new Nope('The game just got an update. Refresh the page to keep playing.'), {old: true});
   if (b.do === 'board') return {board: await db.board()};
+  if (typeof b.do === 'string' && Object.hasOwn(DOES, b.do)) return DOES[b.do](b, db, now);
   const fresh = async () => { const me = id6(), key = crypto.randomUUID(); return {me, key, lock: await hash(key)}; };
   if (b.do === 'new') {
     const name = clean(b.name); need(name, 'Type your name first.'); need(await db.knock('new', 8, 10), SLOW); need(await db.tidy() < 200, 'Too many games are going right now. Try again in a bit.');

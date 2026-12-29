@@ -12,6 +12,16 @@ const store = (sb: any, who: string) => ({
   record: async (r: any) => ok(await sb.from('results').insert(r)),
   board: async () => ok(await sb.from('results').select('names, won, played_at').order('id', {ascending: false}).limit(500)),
   knock: async (what: string, most: number, mins: number, more = 1) => ok(await sb.rpc('knock', {who, what, most, mins, more})),
+  person: async (code: string) => ok(await sb.from('people').select('code, lock, name, story').eq('code', code).maybeSingle()),
+  addPerson: async (p: any) => { const {error} = await sb.from('people').insert(p); if (error && error.code !== '23505') throw error; return !error; },
+  savePerson: async (code: string, more: any) => ok(await sb.from('people').update(more).eq('code', code)),
+  dropPerson: async (code: string) => ok(await sb.from('people').delete().eq('code', code)),
+  pals: async (code: string) => ok(await sb.from('pals').select('person:people!pals_pal_fkey(code, name, story, seen)').eq('who', code).eq('off', false)).map((x: any) => x.person),
+  link: async (a: string, b: string) => { if (ok(await sb.from('pals').select('off').eq('who', b).eq('pal', a).maybeSingle())?.off) return false; ok(await sb.from('pals').upsert([{who: a, pal: b, off: false}, {who: b, pal: a, off: false}])); return true; },
+  unlink: async (a: string, b: string) => { ok(await sb.from('pals').delete().eq('who', b).eq('pal', a)); ok(await sb.from('pals').upsert({who: a, pal: b, off: true})); for (const [to, from] of [[a, b], [b, a]]) ok(await sb.from('invites').delete().eq('to_code', to).eq('from_code', from)); },
+  invites: async (code: string, since: number) => ok(await sb.from('invites').select('game, person:people!invites_from_code_fkey(code, name)').eq('to_code', code).gt('at', new Date(since).toISOString())).map((x: any) => ({code: x.person.code, name: x.person.name, game: x.game})),
+  invite: async (to: string, from: string, game: string) => ok(await sb.from('invites').upsert({to_code: to, from_code: from, game, at: new Date().toISOString()})),
+  noInvite: async (to: string, from: string) => ok(await sb.from('invites').delete().eq('to_code', to).eq('from_code', from)),
   // Clears out games nobody has touched in three days. Says how many were touched in the last hour.
   tidy: async () => {
     const ago = (h: number) => new Date(Date.now() - h * 36e5).toISOString();

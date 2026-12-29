@@ -21,7 +21,7 @@ fs.copyFileSync('node_modules/@fontsource/comic-neue/files/comic-neue-latin-700-
 
 // ---- the page: whatever online.js uses out of CLASH, and whatever that uses in turn
 // The campaign's buttons sit in CLASH's own list of buttons, so they come over by name.
-const buttons = parse(js, {ecmaVersion: 'latest'}).body.flatMap(n => n.declarations || []).find(d => d.id.name === 'acts').init.properties, taleActs = 'openTale startOver nextPanel prevPanel skipScene who lean decide rewind playToy skipToy lore bench mate foe skill learn pack forget wear patch toFight arm stunt onward'.split(' ').map(k => { const p = buttons.find(p => p.key.name === k); if (!p) throw new Error('no such button: ' + k); return js.slice(p.start, p.end); });
+const buttons = parse(js, {ecmaVersion: 'latest'}).body.flatMap(n => n.declarations || []).find(d => d.id.name === 'acts').init.properties, TALE = 'openTale startOver nextPanel prevPanel skipScene who lean decide rewind playToy skipToy lore bench mate foe skill learn pack forget wear patch toFight arm stunt onward risen'.split(' '), taleActs = TALE.map(k => { const p = buttons.find(p => p.key.name === k); if (!p) throw new Error('no such button: ' + k); return js.slice(p.start, p.end); });
 const all = `${js}\nconst taleActs = {${taleActs.join(',\n')}};`; for (const d of ['story', 'voice', 'music']) { fs.rmSync('page/' + d, {recursive: true, force: true}); if (fs.existsSync('/home/claude/clash/' + d)) fs.cpSync('/home/claude/clash/' + d, 'page/' + d, {recursive: true}); }
 const own = fs.readFileSync('online.js', 'utf8'), ids = node => { const out = new Set(); full(node, n => { if (n.type === 'Identifier') out.add(n.name); }); return out; };
 const named = n => n.id ? [n.id.name] : n.type === 'VariableDeclaration' ? n.declarations.flatMap(d => d.id.type === 'Identifier' ? [d.id.name] : []) : [];
@@ -32,8 +32,11 @@ while (todo.length) { const t = where.get(todo.pop()); if (!t || take.has(t)) co
 // What this page does its own way. Any other name in both places is an accident: CLASH's own code would get this page's thing instead of its own.
 const twice = [...owned].filter(x => where.has(x) && !'kept touch go route draw drawSheet openSheet acts'.split(' ').includes(x)); if (twice.length) throw new Error('named the same as something in CLASH: ' + twice.join(' '));
 const from = tops.filter(t => take.has(t)).map(t => all.slice(t.n.start, t.n.end)).join('\n');
+// A button whose code stayed behind would do nothing. These few belong to parts of CLASH that this page doesn't have.
+const known = new Set([...TALE, ...mine.body.flatMap(n => n.declarations || []).find(d => d.id.name === 'acts').init.properties.map(p => p.key?.name), ...'nextShot prevShot holdShot addPlayer playClip readClip'.split(' ')]), dead = [...from.matchAll(/data-do="(\w+)"/g)].map(m => m[1]).filter(k => !known.has(k)); if (dead.length) throw new Error('buttons that would do nothing: ' + dead.join(' '));
+fs.copyFileSync('/home/claude/music/loops/menu.mp3', 'page/music/menu.mp3'); const MENU = JSON.parse(fs.readFileSync('/home/claude/music/loops.json')).menu;      // only this page has a main menu
 const API = process.env.API || 'https://nrwpyjhnitxgrujpxmil.supabase.co', KEY = 'sb_publishable_lkOieBJ10PXeLXyZCWIlrw_Y353uTUP';      // the public key: it only opens the front door
-fs.writeFileSync('.entry.js', `import {RealtimeClient} from '@supabase/realtime-js';\nimport {waiting, mark, APP, CREW} from './fn/table.js';\nconst API = ${JSON.stringify(API)}, KEY = ${JSON.stringify(KEY)}, DECK = ${JSON.stringify(full_)};\n${from}\n${own}`);
+fs.writeFileSync('.entry.js', `import {RealtimeClient} from '@supabase/realtime-js';\nimport {waiting, mark, APP, CREW} from './fn/table.js';\nconst API = ${JSON.stringify(API)}, KEY = ${JSON.stringify(KEY)}, DECK = ${JSON.stringify(full_)}, MENU = ${JSON.stringify(MENU)};\n${from}\n${own}`);
 const {build} = await import('esbuild'), r = await build({entryPoints: ['.entry.js'], bundle: true, minify: true, format: 'iife', target: 'chrome100', write: false, legalComments: 'none'}), code = r.outputFiles[0].text.replaceAll('</script', '<\\/script').replace('<img src=', '<img loading="lazy" src=');
 // The browser runs this one script and nothing else, and the page can only talk to its own files and the game's server.
 const only = `default-src 'none'; script-src 'sha256-${createHash('sha256').update(code).digest('base64')}'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' ${API} ${API.replace('http', 'ws')}; base-uri 'none'; form-action 'none'`;
@@ -78,7 +81,16 @@ main:has(.title){max-width:none;padding:0}
 .fine{margin:16px 0 0;font:400 15px/1.3 var(--disp);color:var(--dim);text-shadow:0 1px 6px #000}
 @keyframes drift{to{transform:scale(1.07)}}
 @keyframes flare{0%,100%{opacity:.5}42%{opacity:.85}47%{opacity:.45}52%{opacity:1}}
-@media(min-aspect-ratio:1/1){.title img{object-position:50% 44.4%}.title::before{top:44.4%}.title{padding-top:calc(4svh + env(safe-area-inset-top,0px))}.pick{grid-template-columns:1fr 1fr;width:min(100%,820px)}.pick .go,.pick p{grid-column:1/-1}.pick p,.pick .live{justify-self:center}}
+@media(min-aspect-ratio:1/1){.title img{object-position:50% 44.4%}.title::before{top:44.4%}.title{padding-top:calc(4svh + env(safe-area-inset-top,0px))}.pick{grid-template-columns:repeat(3,1fr);width:min(100%,1060px)}.pick .go,.pick p,.pick .call{grid-column:1/-1}.pick p,.pick .live{justify-self:center}}
+.pick .pals{--c1:#4a6b52;--c2:#2f4736}
+.title>.back{position:absolute;z-index:2;top:calc(8px + env(safe-area-inset-top,0px));right:8px}
+.call{display:flex;gap:8px;align-items:stretch}.call .go{flex:1;text-align:left}.call b,.call span{display:block}.call span{font:400 16px/1.3 var(--disp)}
+.door .call{margin-bottom:12px}.door>p:first-child{margin-top:22px}.door .small{margin-top:16px}
+.asks,.crowd{display:grid;gap:10px}
+.asks button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left}.asks small{font:400 16px/1.3 var(--disp);color:var(--dim)}
+.crowd button{display:grid;gap:2px;padding:12px 16px;text-align:left}.crowd b{font:600 21px/1.25 var(--disp)}.crowd span{font:400 16px/1.35 var(--disp);color:var(--dim)}.crowd i{font-style:normal;color:var(--gold)}
+.did{margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}.did h3{margin:2px 0 8px;font:600 21px/1.25 var(--disp)}.did .lab{margin:0}
+.did ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.did li span{display:block;font:400 16px/1.35 var(--disp);color:var(--dim)}.did li b{font:600 18px/1.35 var(--disp)}.did li small{margin-left:8px;font:400 15px/1.35 var(--disp);color:var(--gold)}
 @media(min-aspect-ratio:1/1) and (max-height:520px){.pick button{min-height:60px;padding-block:7px}.pick b{font-size:22px}.pick span{font-size:16px}.fine{margin-top:8px}}
 @media(min-width:900px){
 #sheet{height:fit-content;max-height:min(88vh,900px);margin:auto;border:1px solid var(--line);border-radius:10px}
