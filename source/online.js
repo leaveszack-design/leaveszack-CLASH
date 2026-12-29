@@ -139,11 +139,16 @@ ${host ? `${modes()}<button class="quiet" id="lock" data-do="lock">${G.locked ? 
 let badge = kept('badge'), circle = null, adding = '', metAt = 0; const asked_ = {}, MENUS = ['home', 'multi', 'friends', 'game'], count = (n, x) => `${n} ${x}${n === 1 ? '' : 's'}`;      // badge: your code and its key. circle: what the server last said. asked_: who's been asked into which game
 const endsOf = c => c.beats.filter(b => b.choice).at(-1), saveOf = k => data.runs.find(t => t.book === Object.keys(BOOKS)[0] && (t.ch || 0) === k), done_ = k => !!Object.keys(saveOf(k)?.ends || {}).length, ONSHELF = () => Object.values(BOOKS)[0].chapters.map((c, k) => ({c, k})).filter(x => x.c.beats && !x.c.more);
 const storyNow = () => Object.fromEntries(ONSHELF().map(({c, k}) => [c, k, saveOf(k)]).filter(x => x[2]?.past).map(([c, k, t]) => [k + 1, {first: t.first || t.last?.[endsOf(c).id] || '', truth: [].concat(c.truth).some(e => t.ends?.[e]), picks: t.last || t.picks || {}}]));
+// A story that was moved over from the Claude app waits on the server for its owner. It replaces what's here, unless this phone has found more endings
+function unpack({id, runs}) {
+  const n = t => Object.keys(t?.ends || {}).length; for (const t of runs) if (n(t) >= n(data.runs.find(x => x.id === t.id))) { data.runs = [...data.runs.filter(x => x.id !== t.id), t]; keep('tale-' + t.id, t); }
+  keep('had', id); draw(); toast('Your story from the Claude app is here.'); ringUp();
+}
 async function pal(what, more) {
-  const r = await call({do: what, ...badge, ...more, ...(what === 'pals' || what === 'pal') && {story: storyNow()}}), was = JSON.stringify([badge, circle]); metAt = Date.now();
+  const {parcel, ...r} = await call({do: what, ...badge, had: kept('had'), ...more, ...(what === 'pals' || what === 'pal') && {story: storyNow()}}), was = JSON.stringify([badge, circle]); metAt = Date.now();
   if (r.gone) keep('badge', badge = circle = null); else if (r.code) { if (r.pkey) keep('badge', badge = {code: r.code, pkey: r.pkey}); circle = r; }
   if (was !== JSON.stringify([badge, circle]) && MENUS.includes(page) && !(page === 'game' && G?.step !== 'names')) { const f = document.activeElement?.id; draw(); if (f && $(f)?.matches('input')) $(f).focus(); if (sheet?.kind === 'pal') circle?.pals.some(p => p.code === sheet.code) ? drawSheet() : $('sheet').close(); }
-  return r;
+  if (parcel && !tale) unpack(parcel); return r;
 }
 const ringUp = () => badge && pal('pals').catch(() => {});       // who's there, and whether anybody wants to battle
 const invitesHTML = () => (circle?.invites || []).filter(i => i.game !== me?.game).map(i => `<div class="call"><button class="go" id="in-${i.code}" data-do="accept" data-code="${i.code}" data-game="${i.game}"><b>${esc(i.name)} wants to battle</b><span>Tap to join</span></button><button class="icon" data-do="notNow" data-code="${i.code}" aria-label="Not now, ${esc(i.name)}">${ICON.cut}</button></div>`).join('');

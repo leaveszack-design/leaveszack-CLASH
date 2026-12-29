@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'; import {handle, waiting, mark, WAIT, VETO, APP, CREW, Nope} from './fn/table.js'; import {DECK} from './fn/deck.js'; import {targets, charged, chances, canUse, powerOf, MOVES, WAYS, picks, bossOf, together, draftable, fair, fits, duosNow, wrath} from './fn/rules.js';
 function friends() {
   const people = new Map(), pals = new Map(), asked = new Map(), copy = structuredClone, k = (a, b) => a + ' ' + b;
-  return {people, pals_: pals, asked,
+  return {people, pals_: pals, asked, parcels: {}, parcel(c) { return this.parcels[c]; },
     async person(c) { return people.has(c) ? copy(people.get(c)) : null; }, async addPerson(p) { if (people.has(p.code)) return false; people.set(p.code, {seen: new Date(0).toISOString(), ...copy(p)}); return true; }, async savePerson(c, x) { Object.assign(people.get(c), copy(x)); },
     async dropPerson(c) { people.delete(c); for (const m of [pals, asked]) for (const x of [...m.keys()]) if (x.split(' ').includes(c)) m.delete(x); },
     async pals(c) { return [...pals].filter(([x, off]) => x.startsWith(c + ' ') && !off).map(([x]) => copy(people.get(x.slice(7)))); },

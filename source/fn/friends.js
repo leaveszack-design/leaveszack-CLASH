@@ -24,9 +24,9 @@ export const DOES = {
     for (let i = 0; i < 9; i++) { const me = {code: letters(6), lock, name, story: storyOf(b.story), seen: new Date(now).toISOString()}; if (await db.addPerson(me)) return {...await see(me, db, now), pkey}; }
     throw new Nope('That didn’t go through. Try again.');
   },
-  async pals(b, db, now) {                                     // who's there. A new name or new picks come along when there are any
+  async pals(b, db, now) {                                     // who's there. A new name or new picks come along when there are any, and a story that's waiting for this profile goes back with it until the phone says it had it
     const me = await mine(b, db); if (!me) return {gone: true}; const name = clean(b.name), more = {seen: new Date(now).toISOString(), ...name && {name}, ...b.story && {story: storyOf(b.story)}};
-    await db.savePerson(me.code, more); return see({...me, ...more}, db, now);
+    await db.savePerson(me.code, more); const p = db.parcel(me.code); return {...await see({...me, ...more}, db, now), ...p && b.had !== p.id && {parcel: p}};
   },
   async addPal(b, db, now) {
     const me = await mine(b, db), pal = codeOf(b.pal); if (!me) return {gone: true}; need(pal, 'A friend code is six letters.'); need(pal !== me.code, 'That’s your own code.');

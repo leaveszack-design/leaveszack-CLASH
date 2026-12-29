@@ -1,6 +1,8 @@
 // The online card game's server. Everything it decides is in table.js; this only connects that to the tables, and turns away what shouldn't get that far.
 import {withSupabase} from 'npm:@supabase/server@1.10.0';
 import {handle, hash, Nope} from './table.js';
+// shortcut: a story save that gets moved over from the Claude app travels inside the function ({<friend code>: {id, runs}}, never in the repo). Give it a table if anybody but Zack ever needs one.
+import parcels from './parcels.js';
 
 const SITE = 'https://leaveszack-design.github.io', cors = {headers: {'Access-Control-Allow-Origin': SITE, 'Access-Control-Allow-Headers': 'apikey, content-type', 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Max-Age': '86400', Vary: 'Origin', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff'}};
 const ok = ({data, error}: any) => { if (error) throw error; return data; }, no = (status: number, error: string, more = {}) => Response.json({error, ...more}, {status});
@@ -15,6 +17,7 @@ const store = (sb: any, who: string) => ({
   person: async (code: string) => ok(await sb.from('people').select('code, lock, name, story').eq('code', code).maybeSingle()),
   addPerson: async (p: any) => { const {error} = await sb.from('people').insert(p); if (error && error.code !== '23505') throw error; return !error; },
   savePerson: async (code: string, more: any) => ok(await sb.from('people').update(more).eq('code', code)),
+  parcel: (code: string) => (parcels as any)[code],
   dropPerson: async (code: string) => ok(await sb.from('people').delete().eq('code', code)),
   pals: async (code: string) => ok(await sb.from('pals').select('person:people!pals_pal_fkey(code, name, story, seen)').eq('who', code).eq('off', false)).map((x: any) => x.person),
   link: async (a: string, b: string) => { if (ok(await sb.from('pals').select('off').eq('who', b).eq('pal', a).maybeSingle())?.off) return false; ok(await sb.from('pals').upsert([{who: a, pal: b, off: false}, {who: b, pal: a, off: false}])); return true; },

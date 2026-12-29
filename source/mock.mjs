@@ -7,7 +7,7 @@ const moved = html => { const h = html.replaceAll('localhost:8787', 'localhost:'
 const server = http.createServer(async (q, s) => {
   const send = (code, type, body) => { s.writeHead(code, {'content-type': type, 'access-control-allow-origin': '*', 'access-control-allow-headers': '*'}); s.end(body); }, path = new URL(q.url, 'http://x').pathname;
   if (q.method === 'OPTIONS') return send(204, 'text/plain');
-  if (path === '/_opt') { Object.assign(opt, JSON.parse(await new Response(q).text())); if (opt.skip) { db.rows.forEach(r => r.state.at -= opt.skip); opt.skip = 0; } return send(200, 'application/json', JSON.stringify({calls})); }
+  if (path === '/_opt') { Object.assign(opt, JSON.parse(await new Response(q).text())); Object.assign(db.parcels, opt.parcels); if (opt.skip) { db.rows.forEach(r => r.state.at -= opt.skip); opt.skip = 0; } return send(200, 'application/json', JSON.stringify({calls})); }
   if (path === '/_rows') return send(200, 'application/json', JSON.stringify({games: [...db.rows.values()], done: db.done}));
   if (path === '/functions/v1/table') {
     calls++; if (opt.down) return s.destroy();
