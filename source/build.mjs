@@ -86,8 +86,8 @@ main:has(.title){max-width:none;padding:0}
 .title>.back{position:absolute;z-index:2;top:calc(8px + env(safe-area-inset-top,0px));right:8px}
 .call{display:flex;gap:8px;align-items:stretch}.call .go{flex:1;text-align:left}.call b,.call span{display:block}.call span{font:400 16px/1.3 var(--disp)}
 .door .call{margin-bottom:12px}.door>p:first-child{margin-top:22px}.door .small{margin-top:16px}
-.asks,.crowd{display:grid;gap:10px}
-.asks button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left}.asks small{font:400 16px/1.3 var(--disp);color:var(--dim)}
+.callin,.crowd{display:grid;gap:10px}
+.callin button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left}.callin small{font:400 16px/1.3 var(--disp);color:var(--dim)}
 .crowd button{display:grid;gap:2px;padding:12px 16px;text-align:left}.crowd b{font:600 21px/1.25 var(--disp)}.crowd span{font:400 16px/1.35 var(--disp);color:var(--dim)}.crowd i{font-style:normal;color:var(--gold)}
 .did{margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}.did h3{margin:2px 0 8px;font:600 21px/1.25 var(--disp)}.did .lab{margin:0}
 .did ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.did li span{display:block;font:400 16px/1.35 var(--disp);color:var(--dim)}.did li b{font:600 18px/1.35 var(--disp)}.did li small{margin-left:8px;font:400 15px/1.35 var(--disp);color:var(--gold)}
