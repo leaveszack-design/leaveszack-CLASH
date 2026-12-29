@@ -103,7 +103,7 @@ function route() {
   link = code; host = ''; page = inTale() ? 'story' : pal ? 'friends' : {multiplayer: 'multi', tiers: 'tiers', friends: 'friends'}[at] || (code ? 'multi' : 'home'); saved = ''; if ($('sheet').open) $('sheet').close(); scrollTo(0, 0);
   if (tale ? held(boxesFor(nowIn(tale)), route) : read && held([+read[2] + 1 + '-lore'], route)) return;
   if (tale?.B?.over) endFight(); else draw(true);
-  if (tale) { carryOn(); if (!tale.B && nowIn(tale).pages) hum(nowIn(tale)); }
+  if (tale) { carryOn(); if (missedIn(tale) == null) { if (!tale.B && nowIn(tale).pages) hum(nowIn(tale)); rouse(nowIn(tale)); } }
   if (page === 'multi') board_(); if (MENUS.includes(page)) ringUp();
   if (code) call({do: 'look', game: code}).then(r => { if (link !== code || page !== 'multi') return; if (!r.open) { acts.unlink(); toast(r.none ? 'That game is gone.' : 'You can’t join that one. It already started, or it’s full or locked.'); } else if ($('joinLink')) $('joinLink').textContent = `Join ${host = r.host + '’s game'}`; }).catch(e => toast(e.message));
 }

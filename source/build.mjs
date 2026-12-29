@@ -1,6 +1,6 @@
 // Builds the online game out of CLASH: its look, its cards and rules, and its screens, plus what's in this folder. node build.mjs
 import fs from 'node:fs'; import {createHash} from 'node:crypto'; import {parse} from 'acorn'; import {full} from 'acorn-walk';
-const html = fs.readFileSync('/home/claude/clash/index.html', 'utf8'), css = html.match(/<style>([\s\S]*?)<\/style>/)[1], js = html.match(/<script>\s*\{([\s\S]*)\}\s*<\/script>/)[1].replace('const CLIPS = true;', 'const CLIPS = false;').replace('const MINE = true;', 'const MINE = false;');      // his movie clips stay in his own CLASH
+const html = fs.readFileSync('/home/claude/clash/index.html', 'utf8'), css = html.match(/<style>([\s\S]*?)<\/style>/)[1], js = html.match(/<script>\s*\{([\s\S]*)\}\s*<\/script>/)[1].replace(/const CLIPS = \{[^}]*\};/, 'const CLIPS = false;').replace('const MINE = true;', 'const MINE = false;');      // his movie clips stay in his own CLASH
 if (!js.includes('const CLIPS = false;') || !js.includes('const MINE = false;')) throw new Error('the clips are still on');
 const cut = (a, b) => { const i = js.indexOf(a), j = js.indexOf(b); if (i < 0 || j < i) throw new Error('missing: ' + a); return js.slice(i, j); };
 const rules = cut('/* ---- Card game: the cards and the rules', '/* ---- Card game: the screens'), names = parse(rules, {ecmaVersion: 'latest'}).body.flatMap(n => n.id ? [n.id.name] : n.declarations.map(d => d.id.name));
@@ -21,7 +21,7 @@ fs.copyFileSync('node_modules/@fontsource/comic-neue/files/comic-neue-latin-700-
 
 // ---- the page: whatever online.js uses out of CLASH, and whatever that uses in turn
 // The campaign's buttons sit in CLASH's own list of buttons, so they come over by name.
-const buttons = parse(js, {ecmaVersion: 'latest'}).body.flatMap(n => n.declarations || []).find(d => d.id.name === 'acts').init.properties, TALE = 'openTale startOver nextPanel prevPanel skipScene who lean decide rewind playToy skipToy lore bench mate foe skill learn pack forget wear patch toFight arm stunt onward risen'.split(' '), taleActs = TALE.map(k => { const p = buttons.find(p => p.key.name === k); if (!p) throw new Error('no such button: ' + k); return js.slice(p.start, p.end); });
+const buttons = parse(js, {ecmaVersion: 'latest'}).body.flatMap(n => n.declarations || []).find(d => d.id.name === 'acts').init.properties, TALE = 'openTale startOver nextPanel prevPanel skipScene who lean decide rewind playToy skipToy lore bench mate foe skill learn pack forget wear patch toFight arm stunt onward risen tellIt'.split(' '), taleActs = TALE.map(k => { const p = buttons.find(p => p.key.name === k); if (!p) throw new Error('no such button: ' + k); return js.slice(p.start, p.end); });
 const all = `${js}\nconst taleActs = {${taleActs.join(',\n')}};`; for (const d of ['story', 'voice', 'music']) { fs.rmSync('page/' + d, {recursive: true, force: true}); if (fs.existsSync('/home/claude/clash/' + d)) fs.cpSync('/home/claude/clash/' + d, 'page/' + d, {recursive: true}); }
 const own = fs.readFileSync('online.js', 'utf8'), ids = node => { const out = new Set(); full(node, n => { if (n.type === 'Identifier') out.add(n.name); }); return out; };
 const named = n => n.id ? [n.id.name] : n.type === 'VariableDeclaration' ? n.declarations.flatMap(d => d.id.type === 'Identifier' ? [d.id.name] : []) : [];
