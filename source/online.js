@@ -4,10 +4,10 @@ if (top !== self) { document.body.textContent = 'Open CLASH on its own page to p
 const QUIET = 45e3, VETO = 5e3;                               // the same waits as on the server
 const kept = k => { try { return JSON.parse(localStorage.getItem('clash-' + k)); } catch { return null; } };
 const keep = (k, x) => { try { x == null ? localStorage.removeItem('clash-' + k) : localStorage.setItem('clash-' + k, JSON.stringify(x)); } catch {} };
-let page = 'home', me = kept('seat'), v = 0, heard = 0, asked = 0, sending = false, playing = false, line = null, tuned = false;   // me: which game, which seat, its key and its live line. v: which version of the game is on screen. tuned: live updates are coming in
-let link = (location.hash.slice(1).toUpperCase().match(/^[A-Z]{4}$/) || [''])[0], host = '';                                      // the game a friend's link points at, and who's in it
+let page = 'home', me = kept('seat'), v = 0, heardAt = 0, asked = 0, sending = false, playing = false, line = null, tuned = false;   // me: which game, which seat, its key and its live line. v: which version of the game is on screen. tuned: live updates are coming in
+const codeIn = x => (x.toUpperCase().match(/^[A-Z]{4}$/) || [''])[0]; let link = codeIn(location.hash.slice(1)), host = '';                                      // the game a friend's link points at, and who's in it
 let finger = false; const queue = [], wire = new RealtimeClient(API.replace('http', 'ws') + '/realtime/v1', {params: {apikey: KEY}});
-Object.assign(data, DECK); mySeat = -1; data.runs = Object.keys(BOOKS).map(id => kept('tale-' + id)).filter(Boolean);
+Object.assign(data, DECK); mySeat = -1; data.runs = Object.entries(BOOKS).flatMap(([id, b]) => b.chapters.map((_, n) => kept('tale-' + keyOf(id, n)))).filter(Boolean);
 
 async function call(body) {
   let r; try { r = await fetch(API + '/functions/v1/table', {method: 'POST', headers: {apikey: KEY, 'content-type': 'application/json'}, body: JSON.stringify({a: APP, ...body})}); } catch { throw new Error('No connection. Check your internet and try again.'); }
@@ -50,7 +50,7 @@ async function run() {
     if (!me) break;                                           // left while it played
     if (G?.want && mark(G) === mark(m.g)) m.g.want = G.want;   // a trade someone is still putting together
     if (!G || mark(G) !== mark(m.g)) chosen = {code: 'hit'};
-    G = m.g; v = m.v; heard = m.at; mySeat = G.players.findIndex(p => p.id === me.me);
+    G = m.g; v = m.v; heardAt = m.at; mySeat = G.players.findIndex(p => p.id === me.me);
     if (mySeat < 0) { forget(me.left ? '' : 'You were taken off that game.'); break; }
     $('nudge').hidden = true;
     if (page !== 'game') continue;
@@ -71,10 +71,10 @@ function listen() {
 }
 function sit(r) {                                             // takes a seat, new or from last time
   me = {game: r.game, me: r.me, key: r.key, wire: r.wire}; keep('seat', me); history.replaceState(null, '', '#' + me.game);
-  G = null; v = 0; page = 'game'; link = ''; toast(''); listen(); if (r.g) got(r); else draw(true);
+  G = null; v = 0; page = 'game'; tale = null; link = ''; toast(''); listen(); if (r.g) got(r); else draw(true);
 }
 function forget(text) {
-  me = null; keep('seat', null); G = null; v = 0; mySeat = -1; line?.unsubscribe(); line = null; if (page !== 'story') { history.replaceState(null, '', location.pathname); if ($('sheet').open) $('sheet').close(); page = 'home'; draw(true); } if (text) toast(text);
+  me = null; keep('seat', null); G = null; v = 0; mySeat = -1; line?.unsubscribe(); line = null; if (page !== 'story') { history.replaceState(null, '', '#multiplayer'); route(); } if (text) toast(text);
 }
 let boardIn = false;
 async function board_() {
@@ -82,7 +82,7 @@ async function board_() {
 }
 // Others get a few seconds to veto the pick before this one. If they do, this one is off.
 function hold(go) {
-  const left = G.last && G.players.some((p, i) => i !== mySeat && !together(G, i, G.last.p) && p.veto && !p.away) ? VETO + 300 - (Date.now() - heard) : 0, was = mark(G), b = $('s-go');
+  const left = G.last && G.players.some((p, i) => i !== mySeat && !together(G, i, G.last.p) && p.veto && !p.away) ? VETO + 300 - (Date.now() - heardAt) : 0, was = mark(G), b = $('s-go');
   if (left <= 0) return go();
   if (b) { b.disabled = true; b.textContent = 'Giving them a second to veto'; } else toast('Giving them a second to veto.');
   setTimeout(() => { if (G && mark(G) === was) go(); else if ($('sheet').open) $('sheet').close(); }, left);
@@ -93,27 +93,38 @@ function touch(t) {
   t.updated = Date.now(); data.runs = [...data.runs.filter(x => x.id !== t.id), structuredClone(t)]; keep('tale-' + t.id, t);
   const ok = kept('tale-' + t.id)?.updated === t.updated; note(ok ? 'Saved' : 'Not saving'); if (!ok && !touch.told) { touch.told = true; toast('This browser won’t keep your progress. Leave the page open until you’re done.'); }
 }
-function go(to) { location.hash = to; route(); }
+function go(to) { to ? location.hash = to : history.pushState(null, '', location.pathname); route(); }
 function route() {
-  at = location.hash.slice(1); page = 'story'; const id = at.startsWith('story-') && at.slice(6), read = at.match(/^lore-(.+)-(\d+)$/);
-  toy?.stop?.(); toy = null; tale = id ? structuredClone(data.runs.find(t => t.id === id)) ?? null : null; step = 0; armed = spoils = null;
-  if (id && !(tale && nowIn(tale)) || read && !Object.keys(data.runs.find(t => t.id === read[1])?.ends || {}).length) return go('story');
-  saved = ''; if ($('sheet').open) $('sheet').close(); scrollTo(0, 0);
+  at = location.hash.slice(1); const code = codeIn(at), id = at.startsWith('story-') && at.slice(6), read = at.match(/^lore-(.+)-(\d+)$/);
+  if (code && code === me?.game) return sit(me);
+  toy?.stop?.(); toy = null; quiet(); unheard = ''; tale = id ? structuredClone(data.runs.find(t => t.id === id)) ?? null : null; step = 0; armed = spoils = null;
+  if (id && !(tale && nowIn(tale)) || read && !Object.keys(runOf(read[1], +read[2])?.ends || {}).length) return go('story');
+  link = code; host = ''; page = inTale() ? 'story' : {multiplayer: 'multi', tiers: 'tiers'}[at] || (code ? 'multi' : 'home'); saved = ''; if ($('sheet').open) $('sheet').close(); scrollTo(0, 0);
+  if (tale ? held(boxesFor(nowIn(tale)), route) : read && held([+read[2] + 1 + '-lore'], route)) return;
   if (tale?.B?.over) endFight(); else draw(true);
   if (tale) { carryOn(); if (!tale.B && nowIn(tale).pages) hum(nowIn(tale)); }
+  if (page === 'multi') board_();
+  if (code) call({do: 'look', game: code}).then(r => { if (link !== code || page !== 'multi') return; if (!r.open) { acts.unlink(); toast(r.none ? 'That game is gone.' : 'You can’t join that one. It already started, or it’s full or locked.'); } else if ($('joinLink')) $('joinLink').textContent = `Join ${host = r.host + '’s game'}`; }).catch(e => toast(e.message));
 }
 const inTale = () => /^#(story|lore)/.test(location.hash);
-const shelfOf = () => `<div class="tabs gtop"><button class="back" id="back" data-do="go" data-to="home" aria-label="Back">${ICON.back}</button><strong>Story</strong></div>${storyHome()}<p class="small" style="text-align:center">You play this one alone. Your progress is saved in this browser.</p>`;
+const shelfOf = () => `<div class="tabs gtop"><button class="back" id="back" data-do="go" data-to="home" aria-label="Back to the main menu">${ICON.back}</button><strong>Single player</strong></div>${storyHome()}<p class="small" style="text-align:center">You play this one alone. Your progress is saved in this browser.</p>${CREDIT}`;
 
 /* Screens the shared phone doesn't have */
 const winners = () => played().length ? boardList() : `<p class="small">${boardIn ? 'Whoever wins shows up here, by name.' : 'Loading…'}</p>`;
-const home = () => `<header class="head"><h1 class="logo">CLASH<i></i></h1>${noteHTML()}</header><div class="front"><div><div class="spread" aria-hidden="true">${DECK.fighters.filter(c => c.url && c.tag !== 'army').sort((a, b) => TIERS[tierOf(b)][1] - TIERS[tierOf(a)][1]).slice(0, 3).map(c => hero(c, TIERS[tierOf(c)][0], esc(cardOf(c).special))).join('')}</div>
+const CREDIT = '<p class="small" style="margin-top:28px">Emblems adapted from icons by Lorc, Delapouite and contributors at <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a>, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>.</p>';
+const menu = () => {
+  const {id, n} = lastPlayed(), b = BOOKS[id], on = data.runs.length;
+  return `<section class="title"><picture><source media="(min-aspect-ratio:1/1)" srcset="title-wide.webp"><img src="title.webp" alt=""></picture><h1><small>Marvel</small><span class="logo">CLASH<i></i></span></h1>
+${page === 'game' ? `<div class="pick"><p>Getting your game…</p>${noteHTML()}</div>` : `<div class="pick" role="group" aria-label="Main menu">${me ? '<button class="go" id="resume" data-do="resume"><b>Back to your game</b></button>' : ''}
+<button class="one" id="toStory" data-do="go" data-to="story"><b>Single player</b><span>${on ? `Chapter ${n + 1}: ${b.chapters[n].name}` : `The story, ${b.chapters.filter(c => c.beats).length} chapters so far`}</span></button>
+<button class="all" id="toMulti" data-do="go" data-to="multiplayer"><b>Multiplayer</b><span>Battle your friends, or fight a boss together</span></button></div>`}<p class="fine">Made by a fan. Not connected to Marvel.</p></section>`;
+};
+const lobby = () => `<div class="tabs gtop"><button class="back" id="back" data-do="go" data-to="home" aria-label="Back to the main menu">${ICON.back}</button><strong>Multiplayer</strong>${noteHTML()}</div><div class="front"><div><div class="spread" aria-hidden="true">${DECK.fighters.filter(c => c.url && c.tag !== 'army').sort((a, b) => TIERS[tierOf(b)][1] - TIERS[tierOf(a)][1]).slice(0, 3).map(c => hero(c, TIERS[tierOf(c)][0], esc(cardOf(c).special))).join('')}</div>
 <p style="text-align:center;margin-top:22px">Draft your cards, fight over the items, then battle it out. Every team for itself, or everyone against a boss.</p>
 <div class="door">${me ? '<button class="go wide" id="resume" data-do="resume">Back to your game</button>' : ''}<label for="nm">Your name</label><input id="nm" maxlength="24" autocomplete="off" value="${esc($('nm')?.value ?? kept('name') ?? '')}" placeholder="Same one every time, so your wins add up">
 ${link ? `<button class="go wide" id="joinLink" data-do="join" data-game="${link}">Join ${esc(host) || 'the game'}</button><button class="quiet" data-do="unlink">Start your own instead</button>` : `<button class="${me ? '' : 'go '}wide" id="host" data-do="host">Start a game</button><label for="cd">Got a code from a friend?</label><div class="nm"><input id="cd" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Four letters" value="${esc($('cd')?.value ?? '')}"><button id="joinCode" data-do="join">Join</button></div>`}</div></div>
-<div><button class="solo" id="toStory" data-do="go" data-to="story"><img src="story/fjord.webp" alt=""><span><b>Play the story</b>Chapter 1: The Invaders. By yourself, about 35 minutes.</span></button>
-<h2>Leaderboard</h2><div id="board">${winners()}</div>
-<button class="wide" id="toTiers" data-do="go" data-to="tiers">See the cards and power tiers</button><p class="small" style="margin-top:28px">Emblems adapted from icons by Lorc, Delapouite and contributors at <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a>, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>.</p></div></div>`;
+<div><h2>Leaderboard</h2><div id="board">${winners()}</div>
+<button class="wide" id="toTiers" data-do="go" data-to="tiers">See the cards and power tiers</button>${CREDIT}</div></div>`;
 steps.names = () => {
   const n = G.players.length, host = mySeat === 0;
   return `<section class="big" style="padding-top:5vh"><p class="lab">Your code</p><h2 class="code">${esc(me.game)}</h2><p>${G.locked ? 'Locked. Nobody else can join.' : 'Send your friends the link, or read them the code.'}</p></section>${G.locked ? '' : `<button class="${n > 1 ? '' : 'go '}wide" style="margin-top:0" id="share1" data-do="share">${canShare() ? 'Send the link' : 'Copy the link'}</button>`}
@@ -123,8 +134,8 @@ ${host ? `${modes()}<button class="quiet" id="lock" data-do="lock">${G.locked ? 
 };
 const canShare = () => !!navigator.share && matchMedia('(pointer:coarse)').matches;      // a computer's share window is more trouble than a copied link
 
-function draw(enter) { paint(app, page === 'story' ? tale ? taleView() : at.startsWith('lore-') ? lorePage() : shelfOf() : page === 'tiers' ? tierPage() : page === 'home' || !G ? home() : game()); app.className = enter ? 'enter' : ''; }
-const drawSheet = () => paint($('sheet'), {gear: gearSheet, team: teamSheet, look: lookSheet, mate: mateSheet, foe: foeSheet}[sheet.kind]());
+function draw(enter) { paint(app, page === 'story' ? tale ? taleView() : at.startsWith('lore-') ? lorePage() : shelfOf() : page === 'tiers' ? tierPage() : page === 'multi' ? lobby() : page === 'home' || !G ? menu() : game()); app.className = enter ? 'enter' : ''; }
+const drawSheet = () => paint($('sheet'), {gear: gearSheet, team: teamSheet, look: lookSheet, mate: mateSheet, foe: foeSheet, who: whoSheet}[sheet.kind]());
 function openSheet(s) { sheet = s; drawSheet(); $('sheet').open || $('sheet').showModal(); $('sheet').scrollTop = 0; }
 
 const enter = async (b, body) => {                            // starting or joining, from the front page
@@ -134,20 +145,16 @@ const enter = async (b, body) => {                            // starting or joi
 };
 const acts = {
   ...taleActs,
-  go(d) {
-    if (d.to === 'story') return go('story');
-    if (page === 'story') { history.replaceState(null, '', location.pathname); tale = null; at = ''; }
-    page = d.to === 'tiers' ? 'tiers' : 'home'; scrollTo(0, 0); draw(true); if (page === 'home') board_();
-  },
+  go(d) { go({home: '', cards: 'multiplayer'}[d.to] ?? d.to); },
   close() { $('sheet').close(); },
   retry() { look(); },
   host(d, b) { enter(b, {do: 'new'}); },
   join(d, b) { const game = d.game || $('cd').value.trim(); if (game.length < 4) { $('cd').focus(); return toast('The code is four letters.'); } enter(b, {do: 'join', game}); },
-  unlink() { link = ''; history.replaceState(null, '', location.pathname); draw(); },
+  unlink() { link = ''; at = 'multiplayer'; history.replaceState(null, '', '#' + at); draw(); },
   resume() { sit(me); },
   async share() {
     const url = location.origin + location.pathname + '#' + me.game;
-    try { if (canShare()) return await navigator.share({title: 'CLASH', text: `${player(mySeat)} wants to fight. The code is ${me.game}.`, url}); await navigator.clipboard.writeText(url); toast('Link copied. Paste it to your friends.'); }
+    try { if (canShare()) return await navigator.share({title: 'Marvel Clash', text: `${player(mySeat)} wants to fight. The code is ${me.game}.`, url}); await navigator.clipboard.writeText(url); toast('Link copied. Paste it to your friends.'); }
     catch (e) { if (e.name !== 'AbortError') toast(url); }
   },
   async leave() { if (!await ask('Leave this game?', 'Leave')) return; me.left = true; send('cut', {id: me.me}).then(() => me && forget()); },
@@ -189,17 +196,14 @@ document.addEventListener('change', e => { if (!e.target.dataset.squad) return; 
 $('sheet').addEventListener('cancel', e => { e.preventDefault(); acts.back(); });      // the phone's own back gesture does what the arrow does
 $('sheet').addEventListener('close', () => { sheet = null; if (page === 'story') draw(); });
 $('reveal').addEventListener('close', e => { e.target.innerHTML = ''; });
-document.addEventListener('visibilitychange', () => { if (!document.hidden) look(); });
+document.addEventListener('visibilitychange', () => document.hidden ? quiet() : look());
 addEventListener('online', look);
-addEventListener('hashchange', () => { if (inTale()) { if (location.hash.slice(1) !== at) route(); } else if (page === 'story') acts.go({}); });      // the phone's back gesture
+addEventListener('hashchange', () => { if (page !== 'game' && location.hash.slice(1) !== at) route(); });      // the phone's back gesture
 addEventListener('pointerdown', () => finger = true); for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => finger = false);
 setInterval(() => {
-  const w = page === 'game' && G && !playing ? waiting(G) : [], slow = w.length && !w.includes(mySeat) && Date.now() - heard > QUIET ? w.filter(i => !G.players[i].away) : [];
+  const w = page === 'game' && G && !playing ? waiting(G) : [], slow = w.length && !w.includes(mySeat) && Date.now() - heardAt > QUIET ? w.filter(i => !G.players[i].away) : [];
   if ($('nudge').hidden === !!slow.length) { $('nudge').hidden = !slow.length; if (slow.length) $('nudge').innerHTML = `<p>${esc(slow.map(player).join(' and '))} went quiet.</p><button data-do="nudge">Play for them</button>`; }
   if (!document.hidden && Date.now() - asked > (tuned ? 12000 : 6000)) look();                                                   // in case a live update never arrived
 }, 1000);
 
-if (inTale()) route(); else if (me && (!link || link === me.game)) sit(me); else {
-  draw(true); board_();
-  if (link) call({do: 'look', game: link}).then(r => { if (page !== 'home') return; if (!r.open) { link = ''; toast(r.none ? 'That game is gone.' : 'You can’t join that one. It already started, or it’s full or locked.'); draw(); } else if ($('joinLink')) $('joinLink').textContent = `Join ${host = r.host + '’s game'}`; }).catch(e => toast(e.message));
-}
+route();
