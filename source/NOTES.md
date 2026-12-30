@@ -240,3 +240,14 @@ Told him the order: team-ups live, then these.
 - `story.py` has roads `ph` and `ph2` for it. A fight that takes a second try counts once now.
 - Seven picture bundles of chapters 1, 4, 5 and 6 are new, because of who goes into which fight since this morning. Same pictures, packed differently.
 - Checks: played through here on both roads at 412x840 and 360x640, in CLASH on five more, every fight a few dozen times by the computer, every picture looked at for hands and legs, on a phone and on a computer screen.
+
+## Dec 30, afternoon: Book 2, chapter 4: Doom Makes Pancakes
+- It’s in CLASH (1798667479-ea37) and here. Tale number 15, save `clash-tale-earth-2244245-16`, picture bundles `story/16-*.json`, sources `p26/book16*.js`, `rules16.part.js`, `look16.*`, `toys16.js`, `lore16.part.js`. Nothing in this note says what happens in it: he plays it himself.
+- 7 fights, 6 minigames, 7 choices, four endings, a bit over an hour. The lighter one of this book. No voices yet: the credits come back on January 29.
+- It asks how chapter 3 of this book and the rest went if there's no save, like the others.
+- New in the story's rules: a fight can be about losing (`lose`), about being quiet (`hushed`), with borrowed moves (`swap`), or with numbers a thousand times as big (`tall`). A fight that's lost with somebody still standing used to show the page for a won one; that's fixed (`endFight` in p26/ui.js).
+- `where` on a beat or a page: a line at the top that says where you are. On wide screens it now sits over the picture instead of between the picture and the words (Pass Her Here has a line like that, too).
+- `sounds.mp3` has two more sounds at its end. Six picture bundles of Infinity War are new.
+- `story.py` has roads `dm` and `dm2` for it, `shelf.py` knows four chapters.
+- Checks: played through in CLASH on six roads at 360x640, 412x840 and 1280x800, with and without earlier saves, every fight a few dozen times by the computer, every picture looked at for hands and legs, on a phone and on a computer screen.
+- Still ahead: CLASH as an artifact holds 512 files at most and this makes it 492. Before the next chapters the music has to move to uploads there, like the picture bundles did. This site doesn't have that limit.
