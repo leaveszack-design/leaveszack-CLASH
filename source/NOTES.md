@@ -180,3 +180,10 @@ Told him the order: team-ups live, then these.
 - `noOf(id, k)` is a chapter's number inside its book, `tomeOf(id, k)` is the book it's in. "Back to the book" goes to that one.
 - A side campaign still puts its own cover on by looking for its name in what `storyHome()` returns. Keep `<img src="story/cover.webp" alt=""><div><p>…</p><h1>Name` like that, or their covers are gone.
 - Ragnarok chapter 5 is in CLASH, but not on here yet: this build used the four chapters from before (`PAGE=<file> node build.mjs` builds from another copy of the page). Its own chat still has to bring its pictures.
+
+## Dec 30, 3:35 am: Ragnarok, chapter 5 (the last one)
+- The whole campaign is here now, five chapters, the same block as in CLASH (1798629294-3577). Don't tell him what happens in it.
+- Built with this build.mjs from CLASH 1798629294-3577. Its four-chapter version came out byte for byte the same as commit 8969a31 first, so nothing else has changed.
+- New files: `story/rk5-*.json` (16) and `story/rkch5.webp`; `story/rk-cards.json` has changed. **Before the next build, copy `story/rk*` from this repo into /home/claude/rework/side/story**, or that build puts the old cards back and leaves the new pictures out. `source/ragnarok.js` is the block as it is now.
+- No voices in it yet, on purpose. It uses CLASH's music.
+- Checks on this build: main menu to Side Campaign to Ragnarok to every chapter and back, with the page's security rules on, and chapter 5's whole ending. The build before it: chapter 5 from start to end. In CLASH: all four roads at 412x915, one at 360x640.
