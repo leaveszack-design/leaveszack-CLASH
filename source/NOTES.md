@@ -226,3 +226,9 @@ Told him the order: team-ups live, then these.
 - `build.mjs`: story buttons have to be in the list `TALE`, so `claimAll` is in there now.
 - Checks: everybody's tree with every number of points from 0 to 75 (10,792 tries), the page at three sizes, and two chapters and a Ragnarok chapter played through here with the button in use.
 - `sounds.mp3` has three more sounds at its end. Nothing uses them yet.
+
+## Dec 30, 10:35 am: the story picks who's in most fights
+- Zack: "for most of the fights, can you go ahead and make it so instead of me choosing who the characters are in the fight, you just choose who it is, so it's using, like, who makes the most sense? Still let me choose their abilities and stuff … If there's some fights where it doesn't really matter, then yeah, let me choose." It's in CLASH (1798655451-ebff) and here.
+- A fight's plan can have `who: [ids]`, first to last: with more people than places, the first ones that there's room for go (`able` in p26/ui.js), and nobody can be swapped. A fight without `who` lets him pick, as before. **New fights: use `only` or `who`, and leave both out only where it doesn't matter who goes.**
+- 46 fights in chapters 1 to 6 and 9 have it now. He still picks in five: the Danger Room, both big brawls at the table in Ultron, "Everybody" on the moon, and the street sweeper on Xandar. `node choice.mjs` in p26 lists all of them, on every road.
+- Checks: 43,000 fights walked through in the real page, on many roads, side campaigns too; win rates before and after with thousands of played fights (two fights in chapter 5 are a little easier now, because their new teams did worse); chapters 5 and 9 played through here.
