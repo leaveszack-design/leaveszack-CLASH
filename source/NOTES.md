@@ -219,3 +219,10 @@ Told him the order: team-ups live, then these.
 - `pkch4.webp` is changed in one thing: the night man had three hands. If the Spider-Man chat sends its own copy again, the third hand's back, so fix it in its source.
 - On a wide screen, the full pages were always cut out of the middle of a tall picture, and that took a lot of heads off. `p26/wide.py` now works out where to cut for each picture (`WIDE` in the page), and a page can still say so itself with `fy`. Phones aren't touched.
 - `story.py` has roads `jj` and `jj2` for this chapter, `shelf.py` and `side.py` know the shelf with two books. `side.py`: one at a time, both runs use the same port.
+
+## Dec 30, 9:50 am: "Claim all" on the skill trees
+- Zack: "can you just add a claim all button for when we have a lot of points?" It's next to the points on somebody's skill page, in every campaign, as soon as the points buy two skills or more. It's in CLASH (1798652293-3cf4) and here.
+- `claimFor` (p26/ui.js) says what gets learned: the path that the person has the most of already, all the way down, and then the next one, until nothing's left that the points would buy. `claimAll` (p26/acts.js) learns it. The moves that he picked himself stay; free places go to the best new ones. "Take every point back" undoes it, as before.
+- `build.mjs`: story buttons have to be in the list `TALE`, so `claimAll` is in there now.
+- Checks: everybody's tree with every number of points from 0 to 75 (10,792 tries), the page at three sizes, and two chapters and a Ragnarok chapter played through here with the button in use.
+- `sounds.mp3` has three more sounds at its end. Nothing uses them yet.
