@@ -232,3 +232,11 @@ Told him the order: team-ups live, then these.
 - A fight's plan can have `who: [ids]`, first to last: with more people than places, the first ones that there's room for go (`able` in p26/ui.js), and nobody can be swapped. A fight without `who` lets him pick, as before. **New fights: use `only` or `who`, and leave both out only where it doesn't matter who goes.**
 - 46 fights in chapters 1 to 6 and 9 have it now. He still picks in five: the Danger Room, both big brawls at the table in Ultron, "Everybody" on the moon, and the street sweeper on Xandar. `node choice.mjs` in p26 lists all of them, on every road.
 - Checks: 43,000 fights walked through in the real page, on many roads, side campaigns too; win rates before and after with thousands of played fights (two fights in chapter 5 are a little easier now, because their new teams did worse); chapters 5 and 9 played through here.
+
+## Dec 30, 11:20 am: Book 2, chapter 3: Pass Her Here (X-Men)
+- It's in CLASH (1798657045-66c2) and here. Tale number 14, save `clash-tale-earth-2244245-15`, picture bundles `story/15-*.json`, sources `p26/book15*.js`, `rules15.part.js`, `look15.*`, `toys15.js`, `lore15.part.js`. Nothing in this note says what happens in it: he plays it himself.
+- 12 fights, 8 minigames, 7 choices on the longer road, four endings, about an hour and a half. No voices yet: the credits come back on January 29.
+- It asks how chapter 2 of this book and the rest went if there's no save, like the others.
+- `story.py` has roads `ph` and `ph2` for it. A fight that takes a second try counts once now.
+- Seven picture bundles of chapters 1, 4, 5 and 6 are new, because of who goes into which fight since this morning. Same pictures, packed differently.
+- Checks: played through here on both roads at 412x840 and 360x640, in CLASH on five more, every fight a few dozen times by the computer, every picture looked at for hands and legs, on a phone and on a computer screen.
