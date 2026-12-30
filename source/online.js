@@ -108,7 +108,7 @@ function route() {
   if (code) call({do: 'look', game: code}).then(r => { if (link !== code || page !== 'multi') return; if (!r.open) { acts.unlink(); toast(r.none ? 'That game is gone.' : 'You can’t join that one. It already started, or it’s full or locked.'); } else if ($('joinLink')) $('joinLink').textContent = `Join ${host = r.host + '’s game'}`; }).catch(e => toast(e.message));
 }
 const inTale = () => /^#(story|lore)/.test(location.hash);
-const shelfOf = () => `<div class="tabs gtop"><button class="back" id="back" data-do="go" data-to="home" aria-label="Back to the main menu">${ICON.back}</button><strong>Single player</strong></div>${storyHome()}<p class="small" style="text-align:center">You play this one alone. Your progress is saved in this browser.</p>${CREDIT}`;
+const shelfOf = () => at !== 'story' ? storyHome() + CREDIT : `<div class="tabs gtop"><button class="back" id="back" data-do="go" data-to="home" aria-label="Back to the main menu">${ICON.back}</button><strong>Single player</strong></div>${storyHome()}<p class="small" style="text-align:center">You play this one alone. Your progress is saved in this browser.</p>${CREDIT}`;
 
 /* Screens the shared phone doesn't have */
 const winners = () => played().length ? boardList() : `<p class="small">${boardIn ? 'Whoever wins shows up here, by name.' : 'Loading…'}</p>`;
@@ -117,7 +117,7 @@ const menu = () => {
   const {id, n} = lastPlayed(), b = BOOKS[id], on = data.runs.length;
   return `<section class="title"><picture><source media="(min-aspect-ratio:1/1)" srcset="title-wide.webp"><img src="title.webp" alt=""></picture><h1><small>Marvel</small><span class="logo">CLASH<i></i></span></h1>
 ${page === 'game' ? `<div class="pick"><p>Getting your game…</p>${noteHTML()}</div>` : `<button class="back" id="hush" data-do="hush" aria-pressed="${!hush}" aria-label="Music and sound">${ICON[hush ? 'mute' : 'sound']}</button><div class="pick" role="group" aria-label="Main menu">${invitesHTML()}${me ? '<button class="go" id="resume" data-do="resume"><b>Back to your game</b></button>' : ''}
-<button class="one" id="toStory" data-do="go" data-to="story"><b>Single player</b><span>${on ? `Chapter ${n + 1}: ${b.chapters[n].name}` : `The story, ${b.chapters.filter(c => c.beats).length} chapters so far`}</span></button>
+<button class="one" id="toStory" data-do="go" data-to="story"><b>Single player</b><span>${on ? `Chapter ${noOf(id, n)}: ${b.chapters[n].name}` : `The story, ${b.chapters.filter(c => c.beats).length} chapters so far`}</span></button>
 <button class="all" id="toMulti" data-do="go" data-to="multiplayer"><b>Multiplayer</b><span>Battle your friends, or fight a boss together</span></button>
 <button class="pals" id="toPals" data-do="go" data-to="friends"><b>Friends</b><span>${circle?.pals.length ? `${count(circle.pals.length, 'friend')}${circle.pals.some(p => p.here) ? `, ${circle.pals.filter(p => p.here).length} here now` : ''}` : 'See how the story went for them'}</span></button></div>`}<p class="fine">Made by a fan. Not connected to Marvel.</p></section>`;
 };
@@ -164,7 +164,7 @@ const friendsPage = () => `<div class="tabs gtop"><button class="back" id="back"
 function palSheet() {
   const p = circle.pals.find(x => x.code === sheet.code), row = (a, b, same) => `<li><span>${a}</span><b>${b}${same ? '<small>Same as you</small>' : ''}</b></li>`;
   return `${bar(esc(p.name), '')}<div class="pad"><button class="go wide" id="askPal" data-do="invite" data-code="${p.code}" ${me && asked_[p.code] === me.game ? 'disabled' : ''}>${me && asked_[p.code] === me.game ? 'Asked' : 'Invite to a battle'}</button>
-${ONSHELF().map(({c, k}) => { const s = p.story[k + 1], t = saveOf(k), my = t?.last || t?.picks || {}, end = endsOf(c), named = (b, key) => b.choice.options.find(o => o.k === key)?.name; return `<section class="did"><p class="lab">Chapter ${k + 1}</p><h3>${c.name}</h3>${!s ? '<p class="small">Hasn’t started it.</p>' : !done_(k) ? `<p class="small">${s.first ? 'Finished it' : 'In the middle of it'}. Finish it yourself and you’ll see what they did.</p>` : `<ul>${s.first ? row('First ending', named(end, s.first) || 'Finished it', t.first === s.first) : ''}${row('True ending', s.truth ? 'Found it' : 'Not yet')}${c.beats.filter(b => b.choice && b !== end && named(b, s.picks[b.id])).map(b => row(`${b.name}: ${b.choice.ask}`, named(b, s.picks[b.id]), my[b.id] === s.picks[b.id])).join('')}</ul>`}</section>`; }).join('')}
+${ONSHELF().map(({c, k}) => { const s = p.story[k + 1], t = saveOf(k), my = t?.last || t?.picks || {}, end = endsOf(c), named = (b, key) => b.choice.options.find(o => o.k === key)?.name; return `<section class="did"><p class="lab">Chapter ${noOf(MAIN(), k)}</p><h3>${c.name}</h3>${!s ? '<p class="small">Hasn’t started it.</p>' : !done_(k) ? `<p class="small">${s.first ? 'Finished it' : 'In the middle of it'}. Finish it yourself and you’ll see what they did.</p>` : `<ul>${s.first ? row('First ending', named(end, s.first) || 'Finished it', t.first === s.first) : ''}${row('True ending', s.truth ? 'Found it' : 'Not yet')}${c.beats.filter(b => b.choice && b !== end && named(b, s.picks[b.id])).map(b => row(`${b.name}: ${b.choice.ask}`, named(b, s.picks[b.id]), my[b.id] === s.picks[b.id])).join('')}</ul>`}</section>`; }).join('')}
 <button class="quiet" id="dropPal" data-do="dropPal" data-code="${p.code}">Remove ${esc(p.name)}</button></div>`;
 }
 const canShare = () => !!navigator.share && matchMedia('(pointer:coarse)').matches;      // a computer's share window is more trouble than a copied link
@@ -180,7 +180,7 @@ const enter = async (b, body) => {                            // starting or joi
 };
 const acts = {
   ...taleActs,
-  go(d) { go({home: '', cards: 'multiplayer'}[d.to] ?? d.to); },
+  go(d) { const read = at.match(/^lore-(.+)-(\d+)$/); go(d.to === 'story' && (tale ? tomeOf(tale.book, tale.ch || 0) : read && tomeOf(read[1], +read[2]))?.at || ({home: '', cards: 'multiplayer'}[d.to] ?? d.to)); },      // back to the book is back to the one that's being read
   close() { $('sheet').close(); },
   retry() { look(); },
   host(d, b) { enter(b, {do: 'new'}); },

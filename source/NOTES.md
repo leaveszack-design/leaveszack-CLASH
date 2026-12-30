@@ -174,3 +174,9 @@ Told him the order: team-ups live, then these.
 
 ## Dec 30, 2:50 am: three pictures
 - Chapter 5 (Jean asleep in the gold light: one of her arms came out of the wrong shoulder), chapter 7 (the drawing on Stephen's desk) and chapter 8 (the glove on the knee is the plain gray one now, like everywhere else). Every picture of chapters 5 to 9 has been looked at one by one.
+
+## Dec 30, 3:25 am: single player starts with a question
+- Zack asked for it: Main Campaign or Side Campaign first, then the books, then the chapters. It's all in CLASH's own `storyHome` (ui.js), so the website gets it from there. The address says where you are: `#story`, `#story~main`, `#story~side`, `#story~<book id>`, and `~1` on the end for the second book in the same world (`tomes` on a BOOKS entry).
+- `noOf(id, k)` is a chapter's number inside its book, `tomeOf(id, k)` is the book it's in. "Back to the book" goes to that one.
+- A side campaign still puts its own cover on by looking for its name in what `storyHome()` returns. Keep `<img src="story/cover.webp" alt=""><div><p>…</p><h1>Name` like that, or their covers are gone.
+- Ragnarok chapter 5 is in CLASH, but not on here yet: this build used the four chapters from before (`PAGE=<file> node build.mjs` builds from another copy of the page). Its own chat still has to bring its pictures.
