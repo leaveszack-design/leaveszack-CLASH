@@ -171,3 +171,6 @@ Told him the order: team-ups live, then these.
 - The second side campaign, built in its own chat. It joins by itself like Ragnarok does; only its pictures had to come along (`story/pk*`, 27 bundles and four covers, kept in /home/claude/rework/side). In CLASH they are files of the artifact, not uploads.
 - `sound()` in CLASH leaves out a sound that doesn't exist. This campaign asks for two that aren't there (`flare`, `train`), and with the sound on that would have stopped the page.
 - `side.py <WxH> <book id> <chapter> [last]` walks through one chapter of any side campaign on this page's own build: every scene, every fight, every minigame's start, the lore page. Ran it for pkspider 1, 2, 3 and ragnarok 1, 0 failed.
+
+## Dec 30, 2:50 am: three pictures
+- Chapter 5 (Jean asleep in the gold light: one of her arms came out of the wrong shoulder), chapter 7 (the drawing on Stephen's desk) and chapter 8 (the glove on the knee is the plain gray one now, like everywhere else). Every picture of chapters 5 to 9 has been looked at one by one.
