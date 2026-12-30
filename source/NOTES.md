@@ -187,3 +187,10 @@ Told him the order: team-ups live, then these.
 - New files: `story/rk5-*.json` (16) and `story/rkch5.webp`; `story/rk-cards.json` has changed. **Before the next build, copy `story/rk*` from this repo into /home/claude/rework/side/story**, or that build puts the old cards back and leaves the new pictures out. `source/ragnarok.js` is the block as it is now.
 - No voices in it yet, on purpose. It uses CLASH's music.
 - Checks on this build: main menu to Side Campaign to Ragnarok to every chapter and back, with the page's security rules on, and chapter 5's whole ending. The build before it: chapter 5 from start to end. In CLASH: all four roads at 412x915, one at 360x640.
+
+## Dec 30, 5:20 am: Book 2, chapter 1: Ten Rings
+- Main Campaign now asks which book: Book 2's first chapter is here. Inside, it's chapter 13 (`story/13-*.json`, save `clash-tale-earth-2244245-13`), and `noOf` makes it chapter 1 on the screen. Don't tell him what happens in it.
+- Ten new tunes, six new sounds, no voices yet (his voice credits come back on January 29).
+- A name to stay away from in story code: `start`. It's one of CLASH's own, and using it for something else pulled the whole roster editor into this page. `build.mjs` stops with "buttons that would do nothing" when that happens.
+- `story.py` knows the new single player screens, and has roads `tr` and `tr2` for this chapter. `side.py` doesn't yet.
+- The friends page needs nothing: the server already takes chapters up to 24.
