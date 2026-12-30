@@ -1,9 +1,9 @@
 // One online card game, as the server sees it. Phones only say what they want to do; this decides whether it happens.
-import {FORMATS, WAYS, MOVES, MOST, bossOf, upOf, together, picks, kinds, unpick, trade, fair, draftable, fits, canUse, powerOf, newBattle, takeTurn, targets, charged, chances, duosNow, wrath, standings} from './rules.js';
+import {FORMATS, WAYS, MOVES, MOST, bossOf, upOf, together, picks, kinds, unpick, trade, fair, freely, rollFirst, trades, openDraft, enough, draftable, fits, canUse, powerOf, newBattle, takeTurn, targets, charged, chances, duosNow, wrath, standings} from './rules.js';
 import {DECK} from './deck.js';
 import {DOES} from './friends.js';
 
-export const APP = 8;                      // goes up when an open page from before an update couldn't play with this one. Those get told to refresh
+export const APP = 9;                      // goes up when an open page from before an update couldn't play with this one. Those get told to refresh
 export const CREW = 6;                     // the most people in a game
 export const WAIT = 45e3, VETO = 5e3;      // how long someone can go quiet before the game plays for them, and how long a pick can be vetoed before the next one
 export class Nope extends Error {}         // a no with a reason worth showing on the phone
@@ -19,7 +19,7 @@ const seat = (id, name, squad) => ({id, name, squad, roll: 0, team: [], items: [
 const lobby = players => ({step: 'names', players, raid: false, locked: false, format: '', order: [], pick: 0, out: [], last: null, trade: 0, offer: null, place: '', say: '', turns: [], count: 0, off: []});
 const up = g => picks(g)[g.pick];          // whose pick it is, and what it has to be
 const taken = g => new Set([...g.players.flatMap(p => [...p.team, ...p.items]), ...g.out]);
-const pool = g => { const {rule} = up(g), gone = taken(g); return CARDS.filter(c => fits(rule, c) && !gone.has(c.id)); };
+const pool = g => { const {rule} = up(g), gone = taken(g); return (freely(g) ? DECK.fighters : CARDS).filter(c => fits(rule, c) && !gone.has(c.id)); };      // when anybody goes, that's other versions of people, too
 const offered = g => { const gone = taken(g); return DECK.items.filter(x => !gone.has(x.id) && g.players.some(p => p.team.some(id => canUse(x.id, id)))); };
 const open = (g, p, now) => g.last && now - g.at < VETO && g.players.some((x, i) => i !== p && !together(g, i, g.last.p) && x.veto && !x.away);     // someone other than p, who is up next, can still veto the last pick
 // Where the game is. A phone sends this along with a move, so one meant for a turn that's over (a double tap, a slow connection, a copy of an old request) never counts for the next one.
@@ -31,15 +31,11 @@ export function waiting(g) {
   return {dice: () => every.filter(i => !g.players[i].roll), draft: () => [up(g).p], items: () => [up(g).p], trade: () => [g.offer ? g.offer.to : g.order[g.trade]],
     map: () => every.filter(i => !g.players[i].vote), battle: () => [g.B.units[g.B.now].p]}[g.step]?.() || [];
 }
-function format(g) {
-  const can = kinds(g.players.length, g.raid, CARDS), other = can.filter(k => k !== g.format);
-  g.format = any(other.length ? other : can); g.step = 'format';
-}
 const maps = g => Object.assign(g, {offer: null, step: 'map'});
 // A pick is done: whose turn is it, or is this part over? Nobody trades with a boss.
 function after(g) {
   const x = up(g);
-  if (x && x.rule !== 'item') g.step = 'draft'; else if (x && offered(g).length) g.step = 'items'; else if (bossOf(g) == null) Object.assign(g, {step: 'trade', trade: 0}); else maps(g);
+  if (x && x.rule !== 'item') g.step = 'draft'; else if (x && offered(g).length) g.step = 'items'; else if (trades(g)) Object.assign(g, {step: 'trade', trade: 0}); else maps(g);
 }
 function onward(g) { g.offer = g.last = null; if (++g.trade === g.players.length) maps(g); }      // the next person's trade, or the map
 function finish(g) {
@@ -50,20 +46,21 @@ function finish(g) {
 const DO = {
   start(g, p, {raid}) {
     need(g.step === 'names', LATE); need(!p, HOST); g.raid = raid === true;
-    need(g.players.length > (g.raid ? 2 : 1), g.raid ? 'A boss needs at least two people to fight.' : 'You need at least two people.'); need(g.raid || g.players.length <= MOST, `That’s only for up to ${MOST} people. Fight a boss instead.`); format(g);
+    need(g.players.length > (g.raid ? 2 : 1), g.raid ? 'A boss needs at least two people to fight.' : 'You need at least two people.'); need(g.raid || g.players.length <= MOST, `That’s only for up to ${MOST} people. Fight a boss instead.`); Object.assign(g, {format: kinds(g.players.length, g.raid, CARDS)[0], step: 'format'});
   },
-  reroll(g) { need(g.step === 'format', LATE); format(g); },
-  dice(g) { need(g.step === 'format', LATE); g.step = 'dice'; },
+  kind(g, p, {to}) { need(g.step === 'format', LATE); need(kinds(g.players.length, g.raid, CARDS).includes(to), 'You can’t play that one with this many people.'); g.format = to; },
+  dice(g) { need(g.step === 'format', LATE); rollFirst(g) ? g.step = 'dice' : openDraft(g); },
   roll(g, p) {
     const me = g.players[p]; need(g.step === 'dice' && !me.roll, LATE);
     me.roll = any(Array.from({length: 20}, (_, i) => i + 1).filter(x => !g.players.some(y => y.roll === x)));
     if (g.players.every(x => x.roll)) g.order = g.players.map((_, i) => i).sort((x, y) => g.players[y].roll - g.players[x].roll);
   },
-  draft(g) { need(g.step === 'dice' && g.order.length, LATE); g.step = 'draft'; },
+  draft(g) { need(g.step === 'dice' && g.order.length, LATE); openDraft(g); },
   take(g, p, {id}, now) {
     need(g.step === 'draft' && up(g).p === p, TURN); need(!open(g, p, now), SOON); need(pool(g).some(c => c.id === id), 'That card can’t be picked now.');
     g.players[p].team.push(id); g.last = {p, id}; g.pick++; after(g);
   },
+  enough(g, p) { need(g.step === 'draft' && up(g).p === p, TURN); need(freely(g) && g.players[p].team.length, 'Pick somebody first.'); enough(g); after(g); },      // that's everybody on this side
   item(g, p, {id}, now) {
     need(g.step === 'items' && up(g).p === p, TURN); need(!open(g, p, now), SOON); need(!id || offered(g).some(x => x.id === id), 'That item is taken.');
     if (id) g.players[p].items.push(id);
@@ -119,7 +116,7 @@ const DO = {
   lock(g, p) { need(g.step === 'names', LATE); need(!p, HOST); g.locked = !g.locked; },
   name(g, p, {squad}) { g.players[p].squad = clean(squad); },
 };
-const TIMED = ['take', 'item', 'offer', 'answer', 'pass', 'strike'];      // these have to be meant for the turn they arrive in
+const TIMED = ['take', 'enough', 'item', 'offer', 'answer', 'pass', 'strike'];      // these have to be meant for the turn they arrive in
 const ASIDE = ['name', 'lock', 'again'];                                  // and these don't restart anyone's clock
 // What the game does for someone who isn't there.
 function idle(g) {

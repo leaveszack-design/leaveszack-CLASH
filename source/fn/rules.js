@@ -1077,7 +1077,10 @@ any|wipe`.split('\n').map(l => { const [id, code, name, noise] = l.split('|'); r
 const bossMove = id => BOSSES[id] || BOSSES[baseOf(id)] || BOSSES.any;
 const FEED = .1;                                   // how much of their full health a boss gets back for everyone they knock out
 // Kinds of game. Each has what every pick of the draft has to be. In the ones with a boss that list is for everyone else, and how much of it they get depends on how many they are.
+// A true at the end means that anybody goes: one side gets filled at a time, and it can stop before it's full. The first one the boss picks is the boss then, and the rest fight next to them.
 const FORMATS = {
+  free: ['Whatever I want', 'Anybody you like on every side, one to five each. No tiers and no vetoes, and other versions of people count, too.', ['any', 'any', 'any', 'any', 'any'], null, true],
+  freeboss: ['Whatever I want', 'Anybody can be the boss, and anybody can take them on. No tiers and no vetoes, and other versions of people count, too.', ['any', 'any', 'any', 'any'], {picks: ['any', 'any', 'any'], hp: [0, 0, 2.8, 3.25, 2.85, 3.2], pow: 2.2}, true],
   brawl: ['Street Brawl', 'No gods and no city levelers. Street level only.', ['street', 'street', 'street', 'street', 'street']],
   god: ['One God', 'One powerhouse, and four regular people to keep them alive.', ['god', 'street', 'street', 'street', 'street']],
   bad: ['Bad Guys Only', 'Villains and anti-heroes. Nobody here is saving anyone.', ['bad', 'bad', 'bad', 'bad', 'bad']],
@@ -1095,18 +1098,22 @@ const fits = (rule, c) => rule === 'any' || (rule === 'army' ? c.tag === 'army' 
 const MOST = 4, EACH = [0, 0, 4, 3, 2, 2];       // the most people in a game without a boss, and how many cards each person gets against one, by how many they are
 // Who the boss is: whoever rolled highest, in a game that has one. Nobody otherwise, or before the dice.
 const bossOf = g => FORMATS[g.format]?.[3] ? g.order[0] ?? null : null;
+const freely = g => !!FORMATS[g.format]?.[4], rollFirst = g => !freely(g) || !!FORMATS[g.format][3], trades = g => bossOf(g) == null && !freely(g);      // when anybody goes, the dice only say who the boss is, and there's nothing to trade for
 const RISE = 1.12;                                 // how much harder a boss hits each round
-const upOf = g => { const raid = FORMATS[g.format]?.[3]; return raid && {hp: raid.hp[g.order.length - 1], pow: raid.pow, rise: RISE}; };
+const upOf = g => { const raid = FORMATS[g.format]?.[3]; return raid && {hp: raid.hp[g.order.length - 1], pow: raid.pow, rise: RISE, ...freely(g) && {along: true}}; };
 const together = (g, a, b) => a === b || bossOf(g) != null && a !== bossOf(g) && b !== bossOf(g);
 // Every pick of a game, in order: whose it is and what it has to be. The order snakes, so whoever goes last goes twice. A boss goes first.
 function picks(g) {
-  const [, , each, raid] = FORMATS[g.format], snake = (who, rules) => rules.flatMap((rule, r) => (r % 2 ? [...who].reverse() : who).map(p => ({p, rule})));
-  if (!raid) return snake(g.order, [...each, 'item', 'item']);
+  const [, , each, raid] = FORMATS[g.format], full = (who, rules) => who.flatMap(p => rules.map(rule => ({p, rule}))), snake = (who, rules) => rules.flatMap((rule, r) => (r % 2 ? [...who].reverse() : who).map(p => ({p, rule})));
+  if (!raid) return freely(g) ? [...full(g.order, each), ...snake(g.order, ['item', 'item'])] : snake(g.order, [...each, 'item', 'item']);
   const [boss, ...crew] = g.order;
-  return [...raid.picks.map(rule => ({p: boss, rule})), ...snake(crew, each.slice(0, EACH[crew.length])), ...g.order.map(p => ({p, rule: 'item'}))];
+  return [...raid.picks.map(rule => ({p: boss, rule})), ...(freely(g) ? full : snake)(crew, each.slice(0, EACH[crew.length])), ...g.order.map(p => ({p, rule: 'item'}))];
 }
 // The kinds of game this many people can play with these cards: one for every pick, and one more each in case it gets vetoed.
 const kinds = (n, raid, cards) => Object.keys(FORMATS).filter(k => !!FORMATS[k][3] === raid && picks({format: k, order: Array.from({length: n}, (_, i) => i)}).every((x, _, all) => x.rule === 'item' || cards.filter(c => fits(x.rule, c)).length >= all.filter(y => y.rule === x.rule).length + n));
+// The draft starts. And when anybody goes, whoever's picking can say that that's everybody, and then it's the next side.
+function openDraft(g) { if (!g.order.length) g.order = g.players.map((_, i) => i); g.players.forEach(p => p.veto = !freely(g)); g.step = 'draft'; }
+function enough(g) { const l = picks(g), {p} = l[g.pick]; while (l[g.pick]?.p === p && l[g.pick].rule !== 'item') g.pick++; g.last = null; }
 // Nobody gets the last pick after all, and whoever took it picks again.
 function unpick(g) {
   const {p, id} = g.last, t = g.players[p]; t.team = t.team.filter(x => x !== id); t.items = t.items.filter(x => x !== id);
@@ -1133,10 +1140,10 @@ function newBattle(teams, {raid, place = '', find = id => ({id})} = {}) {
   const forms = {}, B = {units: [], forms, place, round: 0, queue: [], now: null, over: false, used: []};
   if (raid) Object.assign(B, {boss: raid.p, up: raid.up});
   teams.forEach((team, p) => {
-    const [first, later] = p === B.boss ? team.filter(c => c.tag !== 'army') : [];
+    const [first, later] = p !== B.boss ? [] : B.up.along ? [team[0]] : team.filter(c => c.tag !== 'army');
     if (later) forms[later.id] = cardOf(later);
     for (const c of team) if (c !== later) {
-      const boss = c === first, u = {...suited(B, cardOf(c), boss), p, i: B.units.length, charge: 0, dealt: 0, fx: {}, luck: Math.random(), ways: versions(c.id).map(w => w.to).filter(find), ...boss && {boss, wind: 0, next: later?.id}};
+      const boss = c === first, u = {...suited(B, cardOf(c), boss), p, i: B.units.length, charge: 0, dealt: 0, fx: {}, luck: Math.random(), ways: versions(c.id).map(w => w.to).filter(id => find(id) && !teams.some(t => t.some(x => x.id === id))), ...boss && {boss, wind: 0, next: later?.id}};
       u.max = u.hp; u.ways.forEach(id => forms[id] = cardOf(find(id))); B.units.push(u);
     }
   });
@@ -1319,4 +1326,4 @@ function standings(B, players) {
 }
 
 
-export {KIT, TIERS, BUILD, TEAM, ROUNDS, tierOf, cardOf, MOVES, GEAR, canUse, powerOf, HOME, atHome, turfs, WAYS, versions, HULKS, GOO, DUOS, baseOf, duosOf, partnerOf, draftable, BOSSES, bossMove, FEED, FORMATS, RULE, fits, MOST, EACH, bossOf, RISE, upOf, together, picks, kinds, unpick, trade, FULL, BAG, fair, newBattle, ALONE, suited, sideOf, alive, settled, inOrder, dmg, targets, become, drop, mates, foesOf, down, TESTS, soFar, passed, chances, unlock, duosNow, act, takeTurn, advance, charged, wrath, standings};
+export {KIT, TIERS, BUILD, TEAM, ROUNDS, tierOf, cardOf, MOVES, GEAR, canUse, powerOf, HOME, atHome, turfs, WAYS, versions, HULKS, GOO, DUOS, baseOf, duosOf, partnerOf, draftable, BOSSES, bossMove, FEED, FORMATS, RULE, fits, MOST, EACH, bossOf, freely, rollFirst, trades, RISE, upOf, together, picks, kinds, openDraft, enough, unpick, trade, FULL, BAG, fair, newBattle, ALONE, suited, sideOf, alive, settled, inOrder, dmg, targets, become, drop, mates, foesOf, down, TESTS, soFar, passed, chances, unlock, duosNow, act, takeTurn, advance, charged, wrath, standings};

@@ -195,7 +195,8 @@ const acts = {
   async leave() { if (!await ask('Leave this game?', 'Leave')) return; me.left = true; send('cut', {id: me.me}).then(() => me && forget()); },
   cutPlayer(d) { send('cut', {id: G.players[d.p].id}); },
   lock() { send('lock'); },
-  rollFormat(d) { send(G.step === 'names' ? 'start' : 'reroll', {raid: !!d.raid}); },
+  pickMode(d) { send('start', {raid: !!d.raid}); },
+  kind(d) { send('kind', {to: d.to}); },
   toDice() { send('dice'); },
   async rollDie(d) {
     playing = true; send('roll');                             // the answer waits until the die stops
@@ -203,10 +204,11 @@ const acts = {
     run();
   },
   toDraft() { send('draft'); },
+  enough() { send('enough'); },
   look(d) { openSheet({kind: d.item ? 'gear' : 'look', id: d.id, prev: sheet}); },
   team(d) { if (!playing) openSheet({kind: 'team', p: +d.p}); },
   peek(d) { if (!playing) openSheet({kind: 'look', id: d.id}); },
-  take(d) { hold(() => send('take', {id: d.id}).then(() => $('sheet').close())); },
+  take(d) { hold(() => send('take', {id: d.id}).then(() => { $('sheet').close(); if (G && freely(G)) scrollTo(0, 0); })); },      // back up to where it says how many there are, and to the way to stop
   takeItem(d) { hold(() => send('item', {id: d.id}).then(() => $('sheet').close())); },
   veto() { send('veto'); },
   random: tapAny,
@@ -249,7 +251,7 @@ const acts = {
 noSlips();
 document.addEventListener('click', e => { const b = e.target.closest('[data-do]'); wake(); soundtrack(); if (b) acts[b.dataset.do](b.dataset, b); });
 document.addEventListener('keydown', e => { if (e.key !== 'Enter') return; if (e.target.matches('#cd')) $('joinCode').click(); else if (e.target.matches('#fc')) $('addPal').click(); else if (e.target.matches('#nm')) ($('makeMe') || $('joinLink') || $('cd')?.value && $('joinCode') || $('host')).click(); else if (e.target.dataset.squad) e.target.blur(); });
-document.addEventListener('change', e => { if (!e.target.dataset.squad) return; const squad = e.target.value.trim(); keep('squad', squad); if (squad !== G?.players[mySeat]?.squad) send('name', {squad}); });
+document.addEventListener('change', e => { if (e.target.id === 'kind') return acts.kind({to: e.target.value}); if (!e.target.dataset.squad) return; const squad = e.target.value.trim(); keep('squad', squad); if (squad !== G?.players[mySeat]?.squad) send('name', {squad}); });
 $('sheet').addEventListener('cancel', e => { e.preventDefault(); acts.back(); });      // the phone's own back gesture does what the arrow does
 $('sheet').addEventListener('close', () => { sheet = null; if (page === 'story') draw(); });
 $('reveal').addEventListener('close', e => { e.target.innerHTML = ''; });
