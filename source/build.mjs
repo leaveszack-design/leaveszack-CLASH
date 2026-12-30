@@ -1,6 +1,6 @@
 // Builds the online game out of CLASH: its look, its cards and rules, and its screens, plus what's in this folder. node build.mjs
 import fs from 'node:fs'; import {createHash} from 'node:crypto'; import {parse} from 'acorn'; import {full} from 'acorn-walk';
-const html = fs.readFileSync('/home/claude/clash/index.html', 'utf8'), css = html.match(/<style>([\s\S]*?)<\/style>/)[1], js = html.match(/<script>\s*\{([\s\S]*)\}\s*<\/script>/)[1].replace(/const CLIPS = \{[^}]*\};/, 'const CLIPS = false;').replace('const MINE = true;', 'const MINE = false;');      // his movie clips stay in his own CLASH
+const html = fs.readFileSync('/home/claude/clash/index.html', 'utf8'), css = html.match(/<style>([\s\S]*?)<\/style>/)[1], js = html.match(/<script>\s*\{([\s\S]*)\}\s*<\/script>/)[1].replace(/const CLIPS = \{[^}]*\};/, 'const CLIPS = false;').replace('const MINE = true;', 'const MINE = false;').replace(/const AWAY = \{[^}]*\};/, 'const AWAY = {};');      // his movie clips stay in his own CLASH
 if (!js.includes('const CLIPS = false;') || !js.includes('const MINE = false;')) throw new Error('the clips are still on');
 const cut = (a, b) => { const i = js.indexOf(a), j = js.indexOf(b); if (i < 0 || j < i) throw new Error('missing: ' + a); return js.slice(i, j); };
 const rules = cut('/* ---- Card game: the cards and the rules', '/* ---- Card game: the screens'), names = parse(rules, {ecmaVersion: 'latest'}).body.flatMap(n => n.id ? [n.id.name] : n.declarations.map(d => d.id.name));
