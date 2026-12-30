@@ -146,6 +146,12 @@ Told him the order: team-ups live, then these.
 - The voice bundles are sorted by chapter number now, so a new chapter only adds bundles at the end and the old files stay the same in git.
 - Checks: story.py bp (412x840, "yes, somewhere else") and bp2 (360x640, "no, tell me"), 0 failed.
 
+## Dec 29, 10:05 pm: chapter 11, Thor
+- The whole chapter, nothing new on the server. One big choice in the middle, four endings, 15 fights and 7 minigames on the main road, a lore page. No voices yet (about 20,000 ElevenLabs credits, they're back on January 29).
+- The narrator's boxes have the class `mas11`: `phone` was taken by the card game, and turned every full page of the story black.
+- One minigame (`line`) has `hush: 1`: no prize and no result page, the story goes straight on.
+- Checks: story.py th (412x840, "yes, somewhere else") and th2 (360x640, "no, tell me"), 0 failed.
+
 ## Dec 30, 2 am: Ragnarok, the first side campaign (chapters 1 to 4)
 - Built in its own chat. He asked for it to go into the app, so keep it in every update. Don't tell him what happens in it.
 - It's one `{ block }` of script in CLASH's page, from `/* ==== Ragnarok, a side campaign.` to `/* ==== end of Ragnarok ==== */`, right before `/* ---- Start ---- */`. A copy of it is `source/ragnarok.js`. CLASH 1798623523-7b3a has it (and Spider-Man's block next to it). If CLASH is built from its own source files, put the block back in at that spot before anything goes up.
@@ -153,3 +159,10 @@ Told him the order: team-ups live, then these.
 - `build.mjs` takes any side campaign: a block right after a comment with "a side campaign." in it. It goes in at the end of online.js, where it says "Side campaigns join here", because it needs the page's own `acts`. The saves are read after that now, so a side campaign's are read too. New package: `npm i acorn-globals`.
 - No voices in it, on purpose. It uses CLASH's music.
 - Checks: without a side campaign the new build gives the same page as before. With it: every tab, all four chapters opened with the page's security rules on, saving and reloading, and chapters 1 and 4 played from start to end on the website's own build. Spider-Man's campaign isn't on this page yet.
+
+## Dec 30, 2:15 am: chapter 12, Infinity War, and Book 1 is complete
+- The whole chapter, nothing new on the server. About 3 h 45, two big choices in the middle, four endings, 30 fights and 14 minigames on the main road, a lore page. No voices yet (his ElevenLabs credits are back on January 29). His clips play in his own CLASH only: here those scenes are comic pages with their own words.
+- For every chapter: somebody who comes back from an earlier chapter brings the best moves they'd learned there (`carry` in rules.js), not only the three basic ones. Somebody who turns up in the middle of a fight that starts over keeps their health. A fight without a bonus for "nobody went down" doesn't break the points any more.
+- Checks: story.py iw (412x840, "yes, somewhere else") and iw2 (360x640, "no, tell me"), 0 failed; th2 once more, because of the shared changes.
+- CLASH's own page has the side campaigns' blocks in it (Ragnarok, and Say Something, the Spider-Man one). Other chats build them and put them in there, so before every update `/home/claude/rework/graft.py <the live index.html>` takes them out of the live page into `p26/side.js`, and `patch26.py` puts them back in right before Start.
+- Their files for this page are kept in /home/claude/rework/side, and `build.mjs` copies them into the page. A side campaign in `NOT_YET` (build.mjs) stays off this page until its pictures are in there.

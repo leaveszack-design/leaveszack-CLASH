@@ -1,0 +1,21 @@
+{
+  "name": "online",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource-variable/gelasio": "6.0.1",
+    "@fontsource-variable/oswald": "6.0.1",
+    "@fontsource/comic-neue": "^6.0.0",
+    "@supabase/realtime-js": "2.121.0",
+    "acorn": "8.19.2",
+    "acorn-globals": "7.0.1",
+    "acorn-walk": "8.3.5",
+    "esbuild": "0.28.2",
+    "ws": "8.23.4"
+  },
+  "private": true
+}
