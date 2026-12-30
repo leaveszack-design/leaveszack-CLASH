@@ -166,3 +166,8 @@ Told him the order: team-ups live, then these.
 - Checks: story.py iw (412x840, "yes, somewhere else") and iw2 (360x640, "no, tell me"), 0 failed; th2 once more, because of the shared changes.
 - CLASH's own page has the side campaigns' blocks in it (Ragnarok, and Say Something, the Spider-Man one). Other chats build them and put them in there, so before every update `/home/claude/rework/graft.py <the live index.html>` takes them out of the live page into `p26/side.js`, and `patch26.py` puts them back in right before Start.
 - Their files for this page are kept in /home/claude/rework/side, and `build.mjs` copies them into the page. A side campaign in `NOT_YET` (build.mjs) stays off this page until its pictures are in there.
+
+## Dec 30, 3 am: Say Something, the Spider-Man campaign (chapters 1 to 3)
+- The second side campaign, built in its own chat. It joins by itself like Ragnarok does; only its pictures had to come along (`story/pk*`, 27 bundles and four covers, kept in /home/claude/rework/side). In CLASH they are files of the artifact, not uploads.
+- `sound()` in CLASH leaves out a sound that doesn't exist. This campaign asks for two that aren't there (`flare`, `train`), and with the sound on that would have stopped the page.
+- `side.py <WxH> <book id> <chapter> [last]` walks through one chapter of any side campaign on this page's own build: every scene, every fight, every minigame's start, the lore page. Ran it for pkspider 1, 2, 3 and ragnarok 1, 0 failed.

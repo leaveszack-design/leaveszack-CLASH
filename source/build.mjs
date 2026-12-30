@@ -30,7 +30,7 @@ const mine = parse(own, {ecmaVersion: 'latest', sourceType: 'module'}), owned = 
 const take = new Set(), todo = [...ids(mine)].filter(x => !owned.has(x)), story = ['/* ---- Story mode', '/* ---- What the buttons do'].map(x => all.indexOf(x));
 for (const t of tops) if (!t.names.length && t.n.start > story[0] && t.n.start < story[1]) { take.add(t); todo.push(...[...ids(t.n)].filter(x => !owned.has(x))); }      // the few lines that add to something already made
 // A side campaign (Ragnarok is one) is one { block } right after this comment. It joins itself up once everything else is here, so it goes in whole at the end of online.js, and what it uses comes over with it.
-const NOT_YET = ['Say Something'];      // their pictures aren't in /home/claude/rework/side yet
+const NOT_YET = [];      // side campaigns whose pictures aren't in /home/claude/rework/side yet, by name
 const JOIN = '/* ---- Side campaigns join here ---- */', side = tops.filter(t => { const m = t.n.type === 'BlockStatement' && all.slice(Math.max(0, t.n.start - 500), t.n.start).match(/\/\* ==== ([^*,]*)[^*]*a side campaign\.[^*]*\*\/\s*$/); return m && !NOT_YET.includes(m[1]); }), sides = side.map(t => all.slice(t.n.start, t.n.end)).join('\n'), sideButtons = [];
 for (const t of side) { todo.push(...outsideOf({type: 'Program', body: [t.n]}).map(x => x.name).filter(x => !owned.has(x))); full(t.n, n => { if (n.type === 'CallExpression' && n.arguments[0]?.name === 'acts') sideButtons.push(...n.arguments[1].properties.map(p => p.key.name)); }); }
 if (!own.includes(JOIN)) throw new Error('online.js has lost the place where side campaigns join');
