@@ -7,7 +7,7 @@ const keep = (k, x) => { try { x == null ? localStorage.removeItem('clash-' + k)
 let page = 'home', me = kept('seat'), v = 0, heardAt = 0, asked = 0, sending = false, playing = false, line = null, tuned = false;   // me: which game, which seat, its key and its live line. v: which version of the game is on screen. tuned: live updates are coming in
 const codeIn = x => (x.toUpperCase().match(/^[A-Z]{4}$/) || [''])[0]; let link = codeIn(location.hash.slice(1)), host = '';                                      // the game a friend's link points at, and who's in it
 let finger = false; const queue = [], wire = new RealtimeClient(API.replace('http', 'ws') + '/realtime/v1', {params: {apikey: KEY}});
-Object.assign(data, DECK); MUSIC.menu = MENU; mySeat = -1; data.runs = Object.entries(BOOKS).flatMap(([id, b]) => b.chapters.map((_, n) => kept('tale-' + keyOf(id, n)))).filter(Boolean);
+Object.assign(data, DECK); MUSIC.menu = MENU; mySeat = -1;
 
 async function call(body) {
   let r; try { r = await fetch(API + '/functions/v1/table', {method: 'POST', headers: {apikey: KEY, 'content-type': 'application/json'}, body: JSON.stringify({a: APP, ...body})}); } catch { throw new Error('No connection. Check your internet and try again.'); }
@@ -264,4 +264,6 @@ setInterval(() => {
   if (!document.hidden && badge && MENUS.includes(page) && !(page === 'game' && G?.step !== 'names') && Date.now() - metAt > 15000) { metAt = Date.now(); ringUp(); }
 }, 1000);
 
+/* ---- Side campaigns join here ---- */
+data.runs = Object.entries(BOOKS).flatMap(([id, b]) => b.chapters.map((_, n) => kept('tale-' + keyOf(id, n)))).filter(Boolean);      // after them, so that their saves are read too
 route();

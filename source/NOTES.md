@@ -145,3 +145,11 @@ Told him the order: team-ups live, then these.
 - Voices on the main road only (856 lines in 94 scenes, 48k). The other road's and endings' lines have none yet: his ElevenLabs credits ran out for the month (about 7,500 are missing, they're back on January 29).
 - The voice bundles are sorted by chapter number now, so a new chapter only adds bundles at the end and the old files stay the same in git.
 - Checks: story.py bp (412x840, "yes, somewhere else") and bp2 (360x640, "no, tell me"), 0 failed.
+
+## Dec 30, 2 am: Ragnarok, the first side campaign (chapters 1 to 4)
+- Built in its own chat. He asked for it to go into the app, so keep it in every update. Don't tell him what happens in it.
+- It's one `{ block }` of script in CLASH's page, from `/* ==== Ragnarok, a side campaign.` to `/* ==== end of Ragnarok ==== */`, right before `/* ---- Start ---- */`. A copy of it is `source/ragnarok.js`. CLASH 1798623523-7b3a has it (and Spider-Man's block next to it). If CLASH is built from its own source files, put the block back in at that spot before anything goes up.
+- Pictures: `story/rk*.json` (42 bundles, every card picture is in `rk-cards.json`) and five `story/rk*.webp`. In CLASH's artifact the bundles are uploads, named in the first line of the block (`Object.assign(AWAY, …)`). `build.mjs` drops that line, because here they're files. They have to be in /home/claude/clash/story, or the next build leaves them out.
+- `build.mjs` takes any side campaign: a block right after a comment with "a side campaign." in it. It goes in at the end of online.js, where it says "Side campaigns join here", because it needs the page's own `acts`. The saves are read after that now, so a side campaign's are read too. New package: `npm i acorn-globals`.
+- No voices in it, on purpose. It uses CLASH's music.
+- Checks: without a side campaign the new build gives the same page as before. With it: every tab, all four chapters opened with the page's security rules on, saving and reloading, and chapters 1 and 4 played from start to end on the website's own build. Spider-Man's campaign isn't on this page yet.
