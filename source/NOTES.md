@@ -194,3 +194,13 @@ Told him the order: team-ups live, then these.
 - A name to stay away from in story code: `start`. It's one of CLASH's own, and using it for something else pulled the whole roster editor into this page. `build.mjs` stops with "buttons that would do nothing" when that happens.
 - `story.py` knows the new single player screens, and has roads `tr` and `tr2` for this chapter. `side.py` doesn't yet.
 - The friends page needs nothing: the server already takes chapters up to 24.
+
+## Dec 30, 5:50 am: Ragnarok, the mead hall and what he left out
+- Zack asked for both. The mead hall (`#story~ragnarok~hall`) is where every minigame from the campaign that's got something to win can be played again for a high score, with names. Six things are hidden in the chapters' pictures, and each of them opens a short memory (`#story~ragnarok~left`). Don't tell him what's in them.
+- It's all inside Ragnarok's block (CLASH 1798637364-6a05), as one more book, `ragmem`, that never gets onto the shelf. Saves: `clash-tale-ragmem` to `-6` are the memories, `-7` is the hall (what's been found, which tables are open, every score).
+- **Friends see each other's best scores.** They ride along in the profile's `story` as chapter `99`, so nothing's new on the server: `storyOf` keeps it as it is. It keeps 24 chapters, and 99 comes last, so raise that 24 before Books 1 and 2 have more than 23 between them. The block also changes the sentence under "Make my profile", so that it says what gets sent.
+- `Who's who` was empty in all of Ragnarok, and now it isn't.
+- New files: `story/rk-hall.json`, `story/rk6-*.json` (6), `story/rkhall.webp`, `story/rkmem.webp`; eight other `story/rk*.json` have changed. **Before the next build, copy `story/rk*` from this repo into /home/claude/rework/side/story.**
+- Built with this build.mjs. CLASH 1798635957-c9ab gave this repo's last page byte for byte first, but only after a local name in chapter 13's minigames was changed: `const start = e =>` is still in CLASH's live page (the handler for `pointerdown`), and it pulls the roster editor in, the way the note above says. It's the CLASH chat's, so I left it alone in CLASH.
+- The lore page's last heading ("What carries into the next book") says "What carries on" for Ragnarok again.
+- Checks: on this build, with the security rules on: the hall, a game with a score that's still there after a reload, finding something, its memory. On a build that a test can reach into: all six memories, the end of chapter 5, and two friends on two phones with the stand-in server. In CLASH: all five chapters, every table, every memory, at 412x915; the hall and the memories at 360x640 too. No real phone.
