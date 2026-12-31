@@ -296,3 +296,10 @@ Told him the order: team-ups live, then these.
 - The sound sprite was rebuilt (149 sounds), so `sounds.mp3` and the page belong together.
 - The Tower's newest pictures and its list of texts.
 - Tests: `story.py <WxH> dg` and `dg2` (new roads), `str`, `hk`, `iw`, `shelf.py` (seven chapters), `tower.py`, `side.py`, `sim.mjs`, `attack.mjs`, `friends.mjs`: all passed.
+
+## Dec 30, 11:35 pm: Hold Back, chapter 2 (from Hold Back's own chat)
+- Built from CLASH 1798701396-acf9, which is 1798700826-6e12 plus chapter 2. Only Hold Back's block, its files (`story/hb-*.mp3`, `hb2-*.json`, `hbch2.webp`, `hb-cards.json`) and the page are different.
+- In CLASH one scene plays a clip of his. Here the same scene is a painted page; the clips' ids aren't in this page (`AWAY` and the clips are filled in on one line that `build.mjs` empties).
+- `source/holdback.js` is the block as it went into CLASH.
+- Checks: `site.py` in Hold Back's own folder, from the start of chapter 2 to its first fight and from after the last fight to the lore page.
+
