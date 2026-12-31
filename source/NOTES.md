@@ -285,3 +285,14 @@ Told him the order: team-ups live, then these.
 - Deadpool's swords are drawn differently in 20 older pictures (chapters 12 and Book 2, chapter 5): the grips looked like hands.
 - Tests: `story.py <WxH> hk` and `hk2`, `shelf.py`, `tower.py`, `side.py`, `e2e.py 4 412x840 ffa 5`, `sim.mjs`, `attack.mjs`, `friends.mjs`: all passed.
 
+
+## Dec 30, 11 pm: Book 2, chapter 7: Who's a Good Boy
+- CLASH 1798700826-6e12. Chapter files `book19*.js`, save `runs/earth-2244245-19`, bundles `19-*`, 14 new tunes. Six fights, five minigames, four endings, about an hour.
+- New fight fields: `smell` (the other side's cards only show what they smell of) and `mugs` (three things that mustn't break). Comments at the top of `rules19.part.js`.
+- **The drawings of the signs aren't in the page any more:** `story/signs.json` (1.5 MB), fetched the first time that one's needed. `SIGNS` holds numbers for CLASH's own signs, and side campaigns can still put a drawing in as a string. A new sign means a new `signs.json`.
+- CLASH has got an Origins shelf now (books with `origin: 1`). It doesn't show here until there's one in it.
+- Three chapters have got a short page after the last one. In CLASH he sees a clip there, and here it's a painted page.
+- All of the roster's photos are uploads in CLASH now (`PHOTO`, empty here as before).
+- The sound sprite was rebuilt (149 sounds), so `sounds.mp3` and the page belong together.
+- The Tower's newest pictures and its list of texts.
+- Tests: `story.py <WxH> dg` and `dg2` (new roads), `str`, `hk`, `iw`, `shelf.py` (seven chapters), `tower.py`, `side.py`, `sim.mjs`, `attack.mjs`, `friends.mjs`: all passed.
