@@ -338,3 +338,11 @@ Told him the order: team-ups live, then these.
 - `storyOf` on the server takes up to 24 chapters of the main campaign's two books. There are 21 now, so raise that before the last three are in.
 - Checks: `shelf.py`, `story.py … ao` and `ao2` (new roads, from start to end), `side.py` for lanterns 3, oriinhumans 1 and orinova 1, `sim.mjs 600`, `attack.mjs`, `friends.mjs`.
 
+## Dec 31, 7:30 am: Book 2, chapter 10: Somebody Else's Wanda
+- Built from CLASH 1798730881-3115. Chapter files `book22*.js`, save `runs/earth-2244245-22`, bundles `22-*`, 28 new tunes. Seven fights, eight minigames, nine choices, four endings, about an hour and a half.
+- New state in fights: `lig30` (as light as he likes: most hits go straight through until his next turn). `rules22.part.js` has it.
+- The line that says where and when a page is has a soft dark label behind it now, in every chapter, so that it can be read on bright pictures.
+- **CLASH itself has its voices as Opus now** (`voice/*.webm`, `rework/opus.py` and `voicepack.mjs`), because one version of an artifact holds 256 MiB. This site keeps the mp3s: older iPhones can't play the others, and `build.mjs` still reads `p26/out/voice`.
+- In CLASH the chapter ends with a clip of his. Here the same scene is a painted page.
+- `storyOf` on the server takes up to 24 chapters of the main campaign's two books, and there are 22 now.
+- Checks: `shelf.py`, `story.py … wv` and `wv2` (new roads, from start to end), `sim.mjs 600`, `attack.mjs`, `friends.mjs`.
