@@ -308,3 +308,12 @@ Told him the order: team-ups live, then these.
 - Only Hold Back's block, its files (`story/hb-*.mp3`, `hb3-*.json`, `hbch3.webp`, `hb-cards.json`) and the page are different.
 - In CLASH two scenes of this chapter play a clip of his. Here the same scenes are painted pages, and the clips' ids aren't in this page.
 - Checks: `site.py` in Hold Back's own folder, from the start of chapter 3 to its first fight and from after the last fight to the lore page.
+
+## Dec 31, 2 am: Book 2, chapter 8: The First One, the Lanterns, and Origins
+- CLASH 1798709607-d1ad. Chapter files `book20*.js`, save `runs/earth-2244245-20`, bundles `20-*`, 19 new tunes. Nine fights, eight minigames, five choices, four endings, about an hour and twenty minutes.
+- New fight fields: `body: 1` (three people in one body with one health bar, and whoever went last is the one who can be hit) and `body: 2` (all three at once), and `blank28` (the other side's names, faces and numbers go while you fight). Comments at the top of `rules20.part.js`. The faces that you tap to let somebody else go first are the button `hand28`, so it's in `TALE` in `build.mjs`.
+- `story/signs.json` is new (97 more signs).
+- A minigame's start card can say where its picture is cropped (`crop` on the game).
+- **Lanterns** (book id `lanterns`, prefix `lnt`, chapter 1) and **Origins** (book id `orinamor`, prefix `ori`), as their own chats put them into CLASH. The Origins shelf shows up on this site from now on.
+- Hold Back's chapter 3 as its own chat brought it here.
+- Tests: `story.py <WxH> fo` and `fo2` (new roads), `shelf.py` (eight chapters), `side.py 412x840 lanterns 1`, `side.py 412x840 orinamor 1`, `sim.mjs`, `attack.mjs`, `friends.mjs`: all passed.
