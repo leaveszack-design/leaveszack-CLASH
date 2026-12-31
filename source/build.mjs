@@ -17,7 +17,7 @@ if (!fs.existsSync('online.js')) process.exit();
 fs.copyFileSync('/home/claude/clash/sounds.mp3', 'page/sounds.mp3');
 const FONTS = {oswald: ['Oswald', '200 700'], gelasio: ['Gelasio', '400 700']}; fs.mkdirSync('page/fonts', {recursive: true});      // its own copies, so nobody else hears about who opens the page
 for (const f in FONTS) { const from = `node_modules/@fontsource-variable/${f}/`; fs.copyFileSync(`${from}files/${f}-latin-wght-normal.woff2`, `page/fonts/${f}.woff2`); fs.copyFileSync(from + 'LICENSE', `page/fonts/${f}-license.txt`); }
-const HANDS = {comic: ['comic-neue', 'Comic Neue', 700], kalam: ['kalam', 'Kalam', 700], marker: ['permanent-marker', 'Permanent Marker', 400], elite: ['special-elite', 'Special Elite', 400]}; for (const f in HANDS) { const [k, , w] = HANDS[f], from = `node_modules/@fontsource/${k}/`; fs.copyFileSync(`${from}files/${k}-latin-${w}-normal.woff2`, `page/fonts/${f}.woff2`); fs.copyFileSync(from + 'LICENSE', `page/fonts/${f}-license.txt`); }
+const HANDS = {comic: ['comic-neue', 'Comic Neue', 700], kalam: ['kalam', 'Kalam', 700], marker: ['permanent-marker', 'Permanent Marker', 400], elite: ['special-elite', 'Special Elite', 400], grand: ['grandstander', 'Grandstander', 500], grandb: ['grandstander', 'Grandstander', 800]}; for (const f in HANDS) { const [k, , w] = HANDS[f], from = `node_modules/@fontsource/${k}/`; fs.copyFileSync(`${from}files/${k}-latin-${w}-normal.woff2`, `page/fonts/${f}.woff2`); fs.copyFileSync(from + 'LICENSE', `page/fonts/${f}-license.txt`); }
 
 // ---- the page: whatever online.js uses out of CLASH, and whatever that uses in turn
 // The campaign's buttons sit in CLASH's own list of buttons, so they come over by name.

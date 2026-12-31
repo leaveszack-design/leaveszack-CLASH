@@ -275,3 +275,13 @@ Told him the order: team-ups live, then these.
 - **A name inside a minigame that's also the name of something in CLASH drags that part of CLASH in here,** and the build stops with "buttons that would do nothing". Call it something else (`chips` in toys17.js was one).
 - `story.py` has roads `cw` and `cw2`, `shelf.py` knows five chapters.
 - Checks: played through in CLASH on nine roads at 360x640, 412x840 and 1280x800, with and without earlier saves, all eight endings, every minigame won and lost, every fight a few dozen times by the computer, every picture looked at for hands and legs. Here: both roads, the shelves, the Tower and the start of Hold Back on a phone-size screen, and the card game's own tests.
+
+## Dec 30, late evening: Book 2, chapter 6: World War Hulk
+- CLASH 1798691040-0e18. Chapter files `book18*.js`, save `runs/earth-2244245-18`, bundles `18-*`, 13 new tunes. Twelve fights, seven minigames, two roads with four endings each, about an hour and a half a road.
+- New fight fields: `chained`, `wakes`, `mind`, `grab`, `five` (comments at the top of `rules18.part.js`). After a fight that's only for fun or can't be won (`spar`, `lose`, `grab`), nobody stays hurt.
+- Every sign is in the page once now, not once per skill: the page is 1.4 MB smaller. `SIGNS` is still an ordinary object with the drawings in it.
+- Self-hosted fonts: Grandstander 500 and 800 as well.
+- The Tower, as its own chat has it in CLASH now (seasons, more people, more jobs), with its own cover from `side-web`.
+- Deadpool's swords are drawn differently in 20 older pictures (chapters 12 and Book 2, chapter 5): the grips looked like hands.
+- Tests: `story.py <WxH> hk` and `hk2`, `shelf.py`, `tower.py`, `side.py`, `e2e.py 4 412x840 ffa 5`, `sim.mjs`, `attack.mjs`, `friends.mjs`: all passed.
+
