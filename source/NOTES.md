@@ -323,3 +323,9 @@ Told him the order: team-ups live, then these.
 - CLASH itself (1798714482-9f4f) also has Origins' second chapter (Nova) and Lanterns' second by now. Neither is in this page: their own chats haven't put them on the website yet.
 - In CLASH two scenes of this chapter play a clip of his. Here the same scenes are painted pages, and the clips' ids aren't in this page.
 - Checks: `site.py` in Hold Back's own folder, from the start of chapter 4 to its first fight and from after the last fight to the lore page.
+
+## Dec 31, 4:55 am: Hold Back, chapter 5, the last one (from Hold Back's own chat)
+- Only Hold Back's block, its files (`story/hb-*.mp3`, `hb5-*.json`, `hbch5.webp`, `hb-cards.json`) and the page are different. The page is built from the same source as `acfcadd` was, with only that block changed.
+- CLASH itself (1798721387-a9bc) now loads its Book 2 chapters from a second file (`code/story-….js`). This page is still built from the version before that. Whoever brings the newer CLASH here next has to put that file back into the page first, because `build.mjs` only reads the page's own script.
+- One of the minigames plays its song in a loop (`story/hb-loop5sl.mp3`, `…lo`, `…sc`: which one depends on what you picked in chapter 3).
+- Checks: `site.py` in Hold Back's own folder, from the start of chapter 5 to its first fight, from there to the last fight, and from after that to the lore page.
