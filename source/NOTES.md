@@ -317,3 +317,9 @@ Told him the order: team-ups live, then these.
 - **Lanterns** (book id `lanterns`, prefix `lnt`, chapter 1) and **Origins** (book id `orinamor`, prefix `ori`), as their own chats put them into CLASH. The Origins shelf shows up on this site from now on.
 - Hold Back's chapter 3 as its own chat brought it here.
 - Tests: `story.py <WxH> fo` and `fo2` (new roads), `shelf.py` (eight chapters), `side.py 412x840 lanterns 1`, `side.py 412x840 orinamor 1`, `sim.mjs`, `attack.mjs`, `friends.mjs`: all passed.
+
+## Dec 31, 3:20 am: Hold Back, chapter 4 (from Hold Back's own chat)
+- Only Hold Back's block, its files (`story/hb-*.mp3`, `hb4-*.json`, `hbch4.webp`, `hb-cards.json`) and the page are different. Everything else is what `8f4c763` had: the page was rebuilt from the same source first, and it came out identical, byte for byte.
+- CLASH itself (1798714482-9f4f) also has Origins' second chapter (Nova) and Lanterns' second by now. Neither is in this page: their own chats haven't put them on the website yet.
+- In CLASH two scenes of this chapter play a clip of his. Here the same scenes are painted pages, and the clips' ids aren't in this page.
+- Checks: `site.py` in Hold Back's own folder, from the start of chapter 4 to its first fight and from after the last fight to the lore page.
