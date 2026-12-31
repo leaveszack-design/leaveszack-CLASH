@@ -346,3 +346,12 @@ Told him the order: team-ups live, then these.
 - In CLASH the chapter ends with a clip of his. Here the same scene is a painted page.
 - `storyOf` on the server takes up to 24 chapters of the main campaign's two books, and there are 22 now.
 - Checks: `shelf.py`, `story.py … wv` and `wv2` (new roads, from start to end), `sim.mjs 600`, `attack.mjs`, `friends.mjs`.
+
+## Dec 31, 10:30 am: Book 2, chapter 11: Four Horsemen
+- Built from CLASH 1798739394-4458. Chapter files `book23*.js`, save `runs/earth-2244245-23`, bundles `23-*`, 32 new tunes. Eight fights, thirteen minigames, eight choices, four endings, about an hour and a half.
+- `HEROES.x.lock` can be a list now (`[[1, 2], 'why']`): those paths of the skill tree are shut for good, and turning into that person gives them the whole of the one that's left (`turnInto` in `rules.js`). Whoever's shut in like that doesn't get any more points.
+- A rise can say where its picture sits on a wide screen (`fy`).
+- `story/signs.json` is new (51 more signs).
+- In CLASH the chapter ends with a clip of his. Here the same scene is a painted page.
+- `storyOf` on the server takes up to 24 chapters of the main campaign's two books, and there are 23 now.
+- Checks: `shelf.py`, `story.py … hm` and `hm2` (new roads, from start to end), `sim.mjs 600`, `attack.mjs`, `friends.mjs`.
