@@ -261,3 +261,16 @@ Told him the order: team-ups live, then these.
 - **Before the next build, copy `story/hb*` from this repo into /home/claude/rework/side/story**, or that build leaves its pictures and films out.
 - `build.mjs` hasn't changed. It wants a side campaign's buttons written out inside `Object.assign(acts, {…})`, not in a constant of their own.
 - Checks: the page from before came out byte for byte first. On this build, with the security rules on: from the start to the first fight, and from the last fight to the lore page, by pressing buttons only. In CLASH: the whole chapter down all three roads at 360x640 and 412x915, all five minigames with real fingers, every fight a few hundred times by the computer, and the films measured for flashing (there's a way to play them without). No real phone, and nobody's listened to the music.
+
+## Dec 30, evening: Book 2, chapter 5: Civil War, and the Tower
+- **Civil War** is in CLASH (1798679095-08b4) and here. Tale number 16, save `clash-tale-earth-2244245-17`, picture bundles `story/17-*.json`, sources `p26/book17*.js`, `rules17.part.js`, `look17.*`, `toys17.js`, `lore17.part.js`. Nothing in this note says what happens in it: he plays it himself.
+- Two roads, and you pick yours early on: 10 fights, 5 minigames, 7 choices and four endings each, about an hour and a half a road. No voices yet: the credits come back on January 29.
+- It asks how chapter 4 of this book and the rest went if there's no save, like the others.
+- New in the story's rules: `umpire`, `walks` and `pals` on a fight (rules17.part.js says what they do). `whole` on a page: on a computer a picture with writing on it keeps its shape instead of being cropped. Three new fonts (Kalam, Permanent Marker, Special Elite) are in `fonts/` with their licenses, like the others.
+- Peter's age is the same in every chapter now (a few words in chapters 8, 12 and Book 2, 2).
+- **The Tower** is new here: the game where people from the campaign move into your building. Its own chat makes it and puts it into CLASH as one `{ block }`, like a side campaign, hidden from the shelf of stories (book id `twrtower`), with its own card on the first single player page. Save: `clash-tale-twrtower`. Files: `story/twr-*.json` and `story/twrcover.webp`. `tower.py <WxH> [taps]` opens it here, taps about, closes the page and comes back.
+- Hold Back's files are the ones that its own chat put here. Seven picture bundles of Say Something are newer (its chat had repainted a few things in CLASH).
+- In CLASH, 25 of the roster's photos are uploads now, to make room. `build.mjs` empties that list here (`PHOTO`), like it does with `AWAY`.
+- **A name inside a minigame that's also the name of something in CLASH drags that part of CLASH in here,** and the build stops with "buttons that would do nothing". Call it something else (`chips` in toys17.js was one).
+- `story.py` has roads `cw` and `cw2`, `shelf.py` knows five chapters.
+- Checks: played through in CLASH on nine roads at 360x640, 412x840 and 1280x800, with and without earlier saves, all eight endings, every minigame won and lost, every fight a few dozen times by the computer, every picture looked at for hands and legs. Here: both roads, the shelves, the Tower and the start of Hold Back on a phone-size screen, and the card game's own tests.

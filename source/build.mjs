@@ -1,6 +1,6 @@
 // Builds the online game out of CLASH: its look, its cards and rules, and its screens, plus what's in this folder. node build.mjs
 import fs from 'node:fs'; import {createHash} from 'node:crypto'; import {parse} from 'acorn'; import {full} from 'acorn-walk'; import outsideOf from 'acorn-globals';
-const html = fs.readFileSync(process.env.PAGE || '/home/claude/clash/index.html', 'utf8'), css = html.match(/<style>([\s\S]*?)<\/style>/)[1], js = html.match(/<script>\s*\{([\s\S]*)\}\s*<\/script>/)[1].replace(/const CLIPS = \{[^}]*\};/, 'const CLIPS = false;').replace('const MINE = true;', 'const MINE = false;').replace(/const AWAY = \{[^}]*\};/, 'const AWAY = {};').replace(/Object\.assign\(AWAY, \{[^}]*\}\);[^\n]*/g, '');      // his movie clips stay in his own CLASH
+const html = fs.readFileSync(process.env.PAGE || '/home/claude/clash/index.html', 'utf8'), css = html.match(/<style>([\s\S]*?)<\/style>/)[1], js = html.match(/<script>\s*\{([\s\S]*)\}\s*<\/script>/)[1].replace(/const CLIPS = \{[^}]*\};/, 'const CLIPS = false;').replace('const MINE = true;', 'const MINE = false;').replace(/const AWAY = \{[^}]*\};/, 'const AWAY = {};').replace(/const PHOTO = \{[^}]*\};/, 'const PHOTO = {};').replace(/Object\.assign\(AWAY, \{[^}]*\}\);[^\n]*/g, '');      // his movie clips stay in his own CLASH
 if (!js.includes('const CLIPS = false;') || !js.includes('const MINE = false;')) throw new Error('the clips are still on');
 const cut = (a, b) => { const i = js.indexOf(a), j = js.indexOf(b); if (i < 0 || j < i) throw new Error('missing: ' + a); return js.slice(i, j); };
 const rules = cut('/* ---- Card game: the cards and the rules', '/* ---- Card game: the screens'), names = parse(rules, {ecmaVersion: 'latest'}).body.flatMap(n => n.id ? [n.id.name] : n.declarations.map(d => d.id.name));
@@ -17,7 +17,7 @@ if (!fs.existsSync('online.js')) process.exit();
 fs.copyFileSync('/home/claude/clash/sounds.mp3', 'page/sounds.mp3');
 const FONTS = {oswald: ['Oswald', '200 700'], gelasio: ['Gelasio', '400 700']}; fs.mkdirSync('page/fonts', {recursive: true});      // its own copies, so nobody else hears about who opens the page
 for (const f in FONTS) { const from = `node_modules/@fontsource-variable/${f}/`; fs.copyFileSync(`${from}files/${f}-latin-wght-normal.woff2`, `page/fonts/${f}.woff2`); fs.copyFileSync(from + 'LICENSE', `page/fonts/${f}-license.txt`); }
-fs.copyFileSync('node_modules/@fontsource/comic-neue/files/comic-neue-latin-700-normal.woff2', 'page/fonts/comic.woff2'); fs.copyFileSync('node_modules/@fontsource/comic-neue/LICENSE', 'page/fonts/comic-license.txt');
+const HANDS = {comic: ['comic-neue', 'Comic Neue', 700], kalam: ['kalam', 'Kalam', 700], marker: ['permanent-marker', 'Permanent Marker', 400], elite: ['special-elite', 'Special Elite', 400]}; for (const f in HANDS) { const [k, , w] = HANDS[f], from = `node_modules/@fontsource/${k}/`; fs.copyFileSync(`${from}files/${k}-latin-${w}-normal.woff2`, `page/fonts/${f}.woff2`); fs.copyFileSync(from + 'LICENSE', `page/fonts/${f}-license.txt`); }
 
 // ---- the page: whatever online.js uses out of CLASH, and whatever that uses in turn
 // The campaign's buttons sit in CLASH's own list of buttons, so they come over by name.
@@ -59,7 +59,7 @@ fs.writeFileSync(process.env.OUT || 'page/index.html', `<!DOCTYPE html>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23110b0c'/%3E%3Cpath d='M6 21 26 11M8 9l16 14' stroke='%23e3b04f' stroke-width='4'/%3E%3C/svg%3E">
 <meta property="og:title" content="Marvel Clash">
 <meta property="og:description" content="Play the story by yourself, or draft your cards and battle your friends. Made by a fan.">
-<style>${Object.entries(FONTS).map(([f, [name, range]]) => `@font-face{font-family:${name};font-weight:${range};font-display:swap;src:url(fonts/${f}.woff2) format("woff2")}`).join('')}@font-face{font-family:"Comic Neue";font-weight:700;font-display:swap;src:url(fonts/comic.woff2) format("woff2")}${css}
+<style>${Object.entries(FONTS).map(([f, [name, range]]) => `@font-face{font-family:${name};font-weight:${range};font-display:swap;src:url(fonts/${f}.woff2) format("woff2")}`).join('')}${Object.entries(HANDS).map(([f, [, name, w]]) => `@font-face{font-family:"${name}";font-weight:${w};font-display:swap;src:url(fonts/${f}.woff2) format("woff2")}`).join('')}${css}
 .code{letter-spacing:.14em;margin-right:-.14em!important;color:var(--gold)}
 .nm p{flex:1;margin:0;padding:11px 12px;border:2px solid var(--t);border-radius:4px;background:var(--panel);font:600 20px/1.3 var(--disp)}
 .nm p small{float:right;font:400 16px/1.6 var(--disp);color:var(--dim)}
