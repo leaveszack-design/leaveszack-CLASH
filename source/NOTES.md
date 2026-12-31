@@ -355,3 +355,9 @@ Told him the order: team-ups live, then these.
 - In CLASH the chapter ends with a clip of his. Here the same scene is a painted page.
 - `storyOf` on the server takes up to 24 chapters of the main campaign's two books, and there are 23 now.
 - Checks: `shelf.py`, `story.py … hm` and `hm2` (new roads, from start to end), `sim.mjs 600`, `attack.mjs`, `friends.mjs`.
+
+## Dec 31, 12:05 pm: cast lists, and new names for Book 1's chapters
+- Every chapter of every campaign shows its cast on its card, above the Start button. The lists are written by hand in `who.js` (CLASH's side): `id`, `id:Another name`, and `id@11` for somebody who only shows up once chapter 11 (counted from 0) of the same book is finished. Whoever would give something away isn't on them at all.
+- The small faces come in one bundle, `story/cast.json`. Heroes from the roster use their emblem cards.
+- Book 1's chapters that were only called after somebody have names now. Avengers vs X-Men and Infinity War keep theirs.
+- A new chapter needs a line in `who.js`, and its new people need `castpics.py` to be run again.
