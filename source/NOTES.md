@@ -303,3 +303,8 @@ Told him the order: team-ups live, then these.
 - `source/holdback.js` is the block as it went into CLASH.
 - Checks: `site.py` in Hold Back's own folder, from the start of chapter 2 to its first fight and from after the last fight to the lore page.
 
+## Dec 31, 1:15 am: Hold Back, chapter 3 (from Hold Back's own chat)
+- Built from CLASH 1798701396-acf9 plus Hold Back's chapter 3. CLASH itself (1798707800-b407) also has Lanterns in it by now. That one isn't in this page: its own chat hasn't put it on the website yet, so its pictures aren't here.
+- Only Hold Back's block, its files (`story/hb-*.mp3`, `hb3-*.json`, `hbch3.webp`, `hb-cards.json`) and the page are different.
+- In CLASH two scenes of this chapter play a clip of his. Here the same scenes are painted pages, and the clips' ids aren't in this page.
+- Checks: `site.py` in Hold Back's own folder, from the start of chapter 3 to its first fight and from after the last fight to the lore page.
