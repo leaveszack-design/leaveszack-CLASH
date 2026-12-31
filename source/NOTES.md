@@ -329,3 +329,12 @@ Told him the order: team-ups live, then these.
 - CLASH itself (1798721387-a9bc) now loads its Book 2 chapters from a second file (`code/story-….js`). This page is still built from the version before that. Whoever brings the newer CLASH here next has to put that file back into the page first, because `build.mjs` only reads the page's own script.
 - One of the minigames plays its song in a loop (`story/hb-loop5sl.mp3`, `…lo`, `…sc`: which one depends on what you picked in chapter 3).
 - Checks: `site.py` in Hold Back's own folder, from the start of chapter 5 to its first fight, from there to the last fight, and from after that to the lore page.
+
+## Dec 31, 5 am: Book 2, chapter 9: The Age of Apocalypse, the rest of the Lanterns, and Origins: Nova and the Inhumans
+- Built from CLASH 1798721387-a9bc (Hold Back with its last chapter in it). New: chapter 9 of Book 2 (13 fights, 12 minigames, 4 endings, its lore page and 24 tunes), chapters 2 and 3 of the Lanterns, two more origins, and the button-sized signs for all of them.
+- **CLASH itself comes in two files now** (`index.html` and `code/story-….js`), so that other chats can still read its page. `build.mjs` reads the same game in one piece, from `/home/claude/rework/whole.html`, which `rework/put.sh` writes. This page stays one file.
+- An effect that asks for a kind of particle that doesn't exist only gets a dot now (it used to stop the rest of the effect).
+- The side campaigns' pictures come from `/home/claude/rework/side`, and what's different here from `/home/claude/rework/side-web`: the Tower's cover, and two pictures in `ori-v2` and `ori-v3` (the crosses are teal).
+- `storyOf` on the server takes up to 24 chapters of the main campaign's two books. There are 21 now, so raise that before the last three are in.
+- Checks: `shelf.py`, `story.py … ao` and `ao2` (new roads, from start to end), `side.py` for lanterns 3, oriinhumans 1 and orinova 1, `sim.mjs 600`, `attack.mjs`, `friends.mjs`.
+
