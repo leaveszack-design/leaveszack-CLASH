@@ -361,3 +361,13 @@ Told him the order: team-ups live, then these.
 - The small faces come in one bundle, `story/cast.json`. Heroes from the roster use their emblem cards.
 - Book 1's chapters that were only called after somebody have names now. Avengers vs X-Men and Infinity War keep theirs.
 - A new chapter needs a line in `who.js`, and its new people need `castpics.py` to be run again.
+
+## Jan 1, 2027, evening: Keep Up, a story for two people
+- New: a side campaign that two people play together, each on their own phone: `#keepup`, a card on the Side campaigns shelf and one in Multiplayer. Five chapters in one go, seventeen in all: whoever wins a chapter decides what the next one is, so chapters 2 to 5 have four versions each. Every chapter is reading, a minigame against each other, more reading, and a fight against each other.
+- Where it lives: `duo/story1.js` to `story3.js` (the words), `duo/rules.js` (which chapter comes after which, and the numbers of the fights), `duo/room.js` (the server's side), `duo/ui.js`, `duo/toys.js` and `duo/style.css` (what you see), `duo/fair.mjs` (how often each side wins). Pictures are in `page/duo/`, and its nine tunes start with `ku`.
+- The story is saved on the phone of whoever starts it (`localStorage['clash-duo']`) and nowhere else. A room on the server only holds where the two of them are, and goes after 72 hours like every other game. Going on with the story opens a new room and closes the old one.
+- The server never tells one phone what the other one has picked before both have (`see` in `duo/room.js`). A minigame's score is whatever the phone says it is: fine between friends, not for strangers.
+- `APP` is 10 now, so the page and the server have to go live together.
+- **Fixed: the voices didn't play here** from Dec 31, 7:30 am (the update with chapter 10 of Book 2) until now. The build had taken CLASH's own voice files, which are `.webm`, and this page asks for `.mp3`. `build.mjs` takes the mp3s again, and stops if one is missing.
+- Enter in the name field works on that page, too, and an invite says "wants to play".
+- Checks: `keepup.py` on four sizes (all 17 chapters, all five endings, twice with the minigames played for real), `keepup2.py` (leaving, being taken out, a third person, a new room, inviting a friend), `attack.mjs` (77 more, for rooms of two), 400 stories straight on the server's code, `fair.mjs`, `shelf.py`, `story.py … cube`, `side.py … oriinhumans 1`, `tower.py`, `e2e.py` twice, `sim.mjs 600`, `friends.mjs`.

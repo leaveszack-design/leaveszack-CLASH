@@ -2,8 +2,9 @@
 import {FORMATS, WAYS, MOVES, MOST, bossOf, upOf, together, picks, kinds, unpick, trade, fair, freely, rollFirst, trades, openDraft, enough, draftable, fits, canUse, powerOf, newBattle, takeTurn, targets, charged, chances, duosNow, wrath, standings} from './rules.js';
 import {DECK} from './deck.js';
 import {DOES} from './friends.js';
+import {PAIR, begin, knows, play2, mark2, see} from '../duo/room.js';
 
-export const APP = 9;                      // goes up when an open page from before an update couldn't play with this one. Those get told to refresh
+export const APP = 10;                     // goes up when an open page from before an update couldn't play with this one. Those get told to refresh
 export const CREW = 6;                     // the most people in a game
 export const WAIT = 45e3, VETO = 5e3;      // how long someone can go quiet before the game plays for them, and how long a pick can be vetoed before the next one
 export class Nope extends Error {}         // a no with a reason worth showing on the phone
@@ -23,7 +24,7 @@ const pool = g => { const {rule} = up(g), gone = taken(g); return (freely(g) ? D
 const offered = g => { const gone = taken(g); return DECK.items.filter(x => !gone.has(x.id) && g.players.some(p => p.team.some(id => canUse(x.id, id)))); };
 const open = (g, p, now) => g.last && now - g.at < VETO && g.players.some((x, i) => i !== p && !together(g, i, g.last.p) && x.veto && !x.away);     // someone other than p, who is up next, can still veto the last pick
 // Where the game is. A phone sends this along with a move, so one meant for a turn that's over (a double tap, a slow connection, a copy of an old request) never counts for the next one.
-export const mark = g => [g.step, g.pick, g.trade, g.count].join('.');
+export const mark = g => g.duo ? mark2(g) : [g.step, g.pick, g.trade, g.count].join('.');
 
 // The seats the game is waiting on. When anyone may tap the button, it's waiting on nobody in particular.
 export function waiting(g) {
@@ -123,7 +124,12 @@ function idle(g) {
   return {dice: () => ({do: 'roll'}), draft: () => ({do: 'take', id: any(pool(g)).id}), items: () => ({do: 'item', id: ''}), trade: () => g.offer ? {do: 'answer', yes: false} : {do: 'pass'}, map: () => ({do: 'vote', id: any(DECK.places).id}),
     battle: () => ({do: 'strike', code: 'hit', t: targets(g.B, g.B.units[g.B.now], 'hit').sort((a, b) => a.hp - b.hp)[0].i})}[g.step]();
 }
+export const roomFor = g => g.duo ? PAIR : CREW, shown = (g, id) => g.duo ? see(g, g.players.findIndex(x => x.id === id)) : g;      // the story for two never tells one phone what the other one picked
 export function play(g, p, a, now) {
+  if (g.duo) {
+    if (a.do === 'cut') { need(g.players.some(x => x.id === a.id), LATE); need(!p || g.players[p].id === a.id, HOST); if (a.id === g.players[0].id) g.players = []; else { g.players.pop(); g.step = 'names'; if (g.duo.ph === 'stairs') g.duo.ph = 'duel'; } g.at = now; return; }      // the story's on the phone of whoever started it, so without them there isn't one
+    need(knows(a.do), 'That’s not a move.'); need(a.on === mark(g), 'The story went on before that got there.'); return play2(g, p, a, now);
+  }
   need(Object.hasOwn(DO, a.do), 'That’s not a move.'); need(!TIMED.includes(a.do) || a.on === mark(g), 'The game moved on before that got there.');
   const {step} = g; g.say = ''; g.turns = g.turns.slice(-8); delete g.players[p].away;         // a few turns stay on, for a phone that missed one
   DO[a.do](g, p, a, now);
@@ -149,8 +155,8 @@ export async function handle(b, db, now = Date.now()) {
   const fresh = async () => { const me = id6(), key = crypto.randomUUID(); return {me, key, lock: await hash(key)}; };
   if (b.do === 'new') {
     const name = clean(b.name); need(name, 'Type your name first.'); need(await db.knock('new', 8, 10), SLOW); need(await db.tidy() < 200, 'Too many games are going right now. Try again in a bit.');
-    const {me, key, lock} = await fresh(), g = {...lobby([seat(me, name, clean(b.squad))]), at: now};
-    for (let i = 0; i < 9; i++) { const code = letters(), row = await db.add(code, g, {[me]: lock}); if (row) return {game: code, me, key, wire: row.wire, g, v: 1, t: now}; }
+    const {me, key, lock} = await fresh(), g = {...lobby([seat(me, name, clean(b.squad))]), at: now, ...b.duo && {duo: begin(b.duo)}};
+    for (let i = 0; i < 9; i++) { const code = letters(), row = await db.add(code, g, {[me]: lock}); if (row) return {game: code, me, key, wire: row.wire, g: shown(g, me), v: 1, t: now}; }
   }
   const code = typeof b.game === 'string' && b.game.length === 4 ? b.game.toUpperCase() : '', locked = typeof b.key === 'string' && b.key.length < 80 ? await hash(b.key) : '';
   for (let i = 0; i < 9 && b.do !== 'new'; i++) {
@@ -160,19 +166,19 @@ export async function handle(b, db, now = Date.now()) {
     if (!row) { need(b.do === 'look', 'There’s no game with that code.'); return {none: true}; }
     const step = g.step; let mine = {};
     if (b.do === 'join') {
-      const name = clean(b.name); need(name, 'Type your name first.'); need(await db.knock('join', 30, 10), SLOW); need(g.step === 'names', 'That game already started.'); need(!g.locked, 'That game is locked.'); need(g.players.length < CREW, 'That game is full.');
+      const name = clean(b.name); need(name, 'Type your name first.'); need(await db.knock('join', 30, 10), SLOW); need(g.step === 'names', 'That game already started.'); need(!g.locked, 'That game is locked.'); need(g.players.length < roomFor(g), 'That game is full.');
       need(!g.players.some(x => same(x.name, name)), 'Someone in there already has that name.');
       const {lock, ...seated} = await fresh(); mine = seated; g.players.push(seat(mine.me, name, clean(b.squad))); keys[mine.me] = lock; g.say = ''; g.at = now;
-    } else if (p < 0) { need(b.do === 'look', 'You’re not in that game any more.'); return b.me ? {out: true} : {host: g.players[0].name, open: g.step === 'names' && !g.locked && g.players.length < CREW}; }      // a link says whose game it is, and nothing else about it
+    } else if (p < 0) { need(b.do === 'look', 'You’re not in that game any more.'); return b.me ? {out: true} : {host: g.players[0].name, open: g.step === 'names' && !g.locked && g.players.length < roomFor(g), ...g.duo && {duo: g.duo.side === 't' ? 'f' : 't'}}; }      // a link says whose game it is, and nothing else about it
     else if (b.do === 'look') {
-      if (!g.players[p].away) return version === b.v ? {v: version} : {g, v: version, t: now, wire};
+      if (!g.players[p].away) return version === b.v ? {v: version} : {g: shown(g, b.me), v: version, t: now, wire};
       delete g.players[p].away; g.say = '';                // back from being quiet
     } else play(g, p, b, now);
     if (!g.players.length) { await db.drop(code); return {none: true}; }
     for (const id in keys) if (!g.players.some(x => x.id === id)) delete keys[id];      // a seat someone was taken off stops working
     if (await db.save(code, version, g, keys)) {
       if (g.step === 'done' && step !== 'done') await db.record({names: g.players.map(x => x.name), won: g.won, format: g.format, place: g.place, best: g.best});
-      return {g, v: version + 1, t: now, game: code, wire, ...mine};
+      return {g: shown(g, mine.me || b.me), v: version + 1, t: now, game: code, wire, ...mine};
     }
   }
   throw new Nope('That didn’t go through. Try again.');
