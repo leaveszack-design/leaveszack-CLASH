@@ -121,3 +121,4 @@ main:has(.ku-front){max-width:none;padding:0 0 40px}
 @media(min-width:700px){.ku-hero img{object-position:50% 19%}.ku-line{font-size:25px;max-width:42ch}.ku-opts:not(.bare){grid-template-columns:1fr 1fr}.ku-opts img{height:clamp(130px,26vh,260px)}.ku-moves button,.ku-moves button:nth-child(n+4){grid-column:auto}.ku-moves{grid-template-columns:repeat(5,1fr);padding-inline:16px}.ku-opts.bare{grid-template-columns:1fr 1fr}}
 @media(max-height:620px){.ku-told{min-height:58px}.ku-moves button{min-height:66px;padding-block:6px}.ku-lines{min-height:120px}.ku-mid{gap:9px}.ku-mid h1{font-size:44px}.ku-opts img{height:64px}}
 @media(prefers-reduced-motion:reduce){.ku-pics img,.ku-line,.ku-title h1,.ku-orbit::before,.ku-orbit::after{animation:none}}
+#to-keepup img{object-position:50% 4%}

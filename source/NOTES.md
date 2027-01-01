@@ -371,3 +371,6 @@ Told him the order: team-ups live, then these.
 - **Fixed: the voices didn't play here** from Dec 31, 7:30 am (the update with chapter 10 of Book 2) until now. The build had taken CLASH's own voice files, which are `.webm`, and this page asks for `.mp3`. `build.mjs` takes the mp3s again, and stops if one is missing.
 - Enter in the name field works on that page, too, and an invite says "wants to play".
 - Checks: `keepup.py` on four sizes (all 17 chapters, all five endings, twice with the minigames played for real), `keepup2.py` (leaving, being taken out, a third person, a new room, inviting a friend), `attack.mjs` (77 more, for rooms of two), 400 stories straight on the server's code, `fair.mjs`, `shelf.py`, `story.py … cube`, `side.py … oriinhumans 1`, `tower.py`, `e2e.py` twice, `sim.mjs 600`, `friends.mjs`.
+
+## Jan 1, 2027, 2:20 pm: Keep Up is where people can find it
+- Its card was the last thing on Side Campaigns and on Multiplayer, below everything else. It's the first one on Side Campaigns now, above the leaderboard on Multiplayer, and the main menu mentions it. `shelf.py` checks that it's first.
