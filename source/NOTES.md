@@ -374,3 +374,11 @@ Told him the order: team-ups live, then these.
 
 ## Jan 1, 2027, 2:20 pm: Keep Up is where people can find it
 - Its card was the last thing on Side Campaigns and on Multiplayer, below everything else. It's the first one on Side Campaigns now, above the leaderboard on Multiplayer, and the main menu mentions it. `shelf.py` checks that it's first.
+
+## Jan 1, 2027, evening: Book 2, chapter 12: What Are You For? Book 2 is complete
+- Built from CLASH 1798852652-7c5d. Chapter files `book24*.js`, save `runs/earth-2244245-24`, bundles `24-*`, 37 new tunes. Twenty fights, eighteen minigames, seven choices, four endings.
+- Fixed: two people who get called into a fight from Infinity War on came without a picture. `bundle.mjs` packs them now.
+- In CLASH the last scenes have two clips of his. Here the same scenes are painted pages.
+- CLASH's own music files are `.webm` now. This page keeps `.mp3`, and `build.mjs` takes them from the sources instead of from CLASH's folder.
+- `storyOf` on the server takes up to 24 chapters of the main campaign, and there are 24 now: raise it before a chapter of Book 3 goes live.
+- Checks: `shelf.py`, `story.py … wy` (phone and computer) and `wy2` (small phone), from start to end, `side.py … ragnarok 1`, `tower.py`, `e2e.py` with three phones, `keepup.py` twice, `sim.mjs 600`, `attack.mjs`, `friends.mjs`.
